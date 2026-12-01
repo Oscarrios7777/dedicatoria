@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f3">
+  <meta name="description" content="Un pequeño jardín de mariposas y palabras bonitas para Camis.">
+  <title>Para Camis, con cariño</title>
+  <style>
+    :root {
+      --ink: #4b385a;
+      --muted: #846f8d;
+      --rose: #d56f91;
+      --paper: rgba(255, 255, 255, .78);
+      --line: rgba(124, 87, 134, .13);
+      --shadow: 0 28px 80px rgba(116, 76, 113, .14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(255, 222, 222, .72), transparent 31rem),
+        radial-gradient(ellipse at 90% 82%, rgba(218, 210, 255, .72), transparent 35rem),
+        linear-gradient(145deg, #fff9f3 0%, #fff5f5 48%, #f6f1ff 100%);
+    }
+    body::before, body::after {
+      position: fixed; z-index: -1; content: ""; border-radius: 50%; filter: blur(2px); pointer-events: none;
+    }
+    body::before { width: 15rem; height: 15rem; left: -8rem; bottom: 8%; background: rgba(250, 198, 196, .2); }
+    body::after { width: 20rem; height: 20rem; right: -12rem; top: 11%; background: rgba(198, 187, 246, .2); }
+    button { font: inherit; }
+    .page { width: min(100% - 32px, 900px); margin: 0 auto; padding: 35px 0 30px; }
+    .topline { display: flex; justify-content: center; align-items: center; gap: 9px; color: #98768f; font-size: .76rem; letter-spacing: .19em; text-transform: uppercase; }
+    .topline::before, .topline::after { content: ""; width: 30px; height: 1px; background: #d9b9ca; }
+    .card {
+      position: relative; margin: 18px auto 0; padding: clamp(26px, 6vw, 54px);
+      overflow: hidden; border: 1px solid rgba(255,255,255,.8); border-radius: 32px;
+      background: var(--paper); box-shadow: var(--shadow); backdrop-filter: blur(12px);
+    }
+    .card::before, .card::after { position: absolute; color: #e9b8c8; opacity: .58; pointer-events: none; }
+    .card::before { content: "✦"; top: 35px; left: 8%; font-size: 1.2rem; }
+    .card::after { content: "✧"; top: 76px; right: 9%; font-size: 1.6rem; }
+    header { position: relative; z-index: 1; text-align: center; }
+    .eyebrow { margin: 0 0 12px; color: #b06d89; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 700px; margin: 0 auto; font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(2.3rem, 7vw, 4.5rem); line-height: 1.06; letter-spacing: -.045em; }
+    h1 span { color: #cc7091; font-style: italic; }
+    .intro { max-width: 540px; margin: 19px auto 0; color: var(--muted); font-size: clamp(.98rem, 2.4vw, 1.12rem); line-height: 1.75; }
+    .garden { position: relative; margin: 34px auto 0; padding: 25px 14px 20px; border: 1px solid rgba(204, 162, 190, .23); border-radius: 25px; background: linear-gradient(135deg, rgba(255,245,248,.78), rgba(246,242,255,.66)); }
+    .garden::before { position: absolute; inset: 12px; content: ""; border: 1px dashed rgba(194, 145, 179, .25); border-radius: 18px; pointer-events: none; }
+    .garden-label { position: relative; z-index: 1; margin: 0 0 12px; text-align: center; color: #9d809c; font-family: Georgia, serif; font-size: .96rem; font-style: italic; }
+    .butterflies { position: relative; z-index: 1; width: min(100%, 700px); height: 290px; margin: auto; }
+    .butterfly {
+      --wing1: #f6a7b8; --wing2: #d693ce; --wing3: #ffd18c;
+      position: absolute; display: grid; place-items: center; width: clamp(76px, 12vw, 102px); height: clamp(78px, 12vw, 102px);
+      padding: 8px; border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+      -webkit-tap-highlight-color: transparent; transition: background .25s ease, filter .25s ease, scale .25s ease, translate .25s ease;
+      animation: flight var(--flight-time, 8s) ease-in-out infinite alternate; animation-delay: var(--delay, 0s);
+    }
+    .butterfly:nth-child(1) { left: 5%; top: 8%; --dx: 72px; --dy: 38px; --endx: 24px; --endy: 92px; --turn: 16deg; --endturn: -8deg; --flight-time: 8.4s; }
+    .butterfly:nth-child(2) { left: 35%; top: 1%; --dx: -34px; --dy: 78px; --endx: 62px; --endy: 116px; --turn: -18deg; --endturn: 12deg; --flight-time: 10s; }
+    .butterfly:nth-child(3) { left: 70%; top: 10%; --dx: -68px; --dy: 56px; --endx: -26px; --endy: 118px; --turn: 14deg; --endturn: -13deg; --flight-time: 9.2s; }
+    .butterfly:nth-child(4) { left: 17%; top: 34%; --dx: 66px; --dy: -48px; --endx: 16px; --endy: 62px; --turn: -16deg; --endturn: 11deg; --flight-time: 8.8s; }
+    .butterfly:nth-child(5) { left: 50%; top: 33%; --dx: 42px; --dy: 64px; --endx: -32px; --endy: 30px; --turn: 18deg; --endturn: -10deg; --flight-time: 10.5s; }
+    .butterfly:nth-child(6) { left: 3%; top: 66%; --dx: 76px; --dy: -36px; --endx: 38px; --endy: -68px; --turn: 16deg; --endturn: -15deg; --flight-time: 9.7s; }
+    .butterfly:nth-child(7) { left: 37%; top: 64%; --dx: -22px; --dy: -62px; --endx: 56px; --endy: -36px; --turn: -17deg; --endturn: 10deg; --flight-time: 8.1s; }
+    .butterfly:nth-child(8) { left: 70%; top: 67%; --dx: -54px; --dy: -58px; --endx: -16px; --endy: -28px; --turn: 15deg; --endturn: -12deg; --flight-time: 11s; }
+    .butterfly:nth-child(2n) { --wing1: #b9a5f1; --wing2: #8bc6cf; --wing3: #f9c6a3; }
+    .butterfly:nth-child(3n) { --wing1: #ffc27d; --wing2: #ed8fb1; --wing3: #c0a2ee; }
+    .butterfly:nth-child(4n) { --wing1: #87c9b4; --wing2: #a7a1e8; --wing3: #ffd18c; }
+    .butterfly:hover, .butterfly:focus-visible { translate: 0 -5px; scale: 1.12; background: rgba(255,255,255,.72); filter: drop-shadow(0 9px 11px rgba(159, 99, 143, .17)); outline: none; animation-play-state: paused; }
+    .butterfly:focus-visible { box-shadow: 0 0 0 3px #d788a4; }
+    .butterfly svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 5px rgba(107, 75, 111, .12)); }
+    .wing-a { fill: var(--wing1); }
+    .wing-b { fill: var(--wing2); }
+    .wing-c { fill: var(--wing3); opacity: .92; }
+    .wing-mark { fill: rgba(255,255,255,.82); }
+    .body-shape { fill: #75556f; }
+    .wing-left { transform-origin: 50px 49px; animation: flutter-left 1.6s ease-in-out infinite alternate; }
+    .wing-right { transform-origin: 50px 49px; animation: flutter-right 1.6s ease-in-out infinite alternate; }
+    @keyframes flight {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(.96); }
+      50% { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--turn)) scale(1.08); }
+      100% { transform: translate3d(var(--endx), var(--endy), 0) rotate(var(--endturn)) scale(1); }
+    }
+    @keyframes flutter-left { from { transform: scaleX(1); } to { transform: scaleX(.83); } }
+    @keyframes flutter-right { from { transform: scaleX(1); } to { transform: scaleX(.83); } }
+    .hint { position: relative; margin: 6px 0 0; text-align: center; color: #a58da3; font-size: .85rem; }
+    .message {
+      display: grid; place-items: center; min-height: 137px; margin: 22px auto 0; padding: 23px 24px;
+      border: 1px solid rgba(207, 158, 183, .3); border-radius: 21px;
+      background: rgba(255,255,255,.65); text-align: center; transition: transform .3s ease, background .3s ease;
+    }
+    .message.pop { animation: message-pop .45s ease; }
+    @keyframes message-pop { 50% { transform: scale(1.025); background: #fff; } }
+    .message-kicker { margin: 0 0 8px; color: #bc7692; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; }
+    .message-text { max-width: 650px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.15rem, 3vw, 1.55rem); line-height: 1.5; }
+    .message-text.placeholder { color: #907c95; font-size: 1.07rem; font-style: italic; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 21px 0 0; }
+    .action {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 0 19px;
+      border: 1px solid rgba(193, 127, 158, .33); border-radius: 999px; color: #925d7b;
+      background: rgba(255,255,255,.62); cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .action:hover, .action:focus-visible { transform: translateY(-2px); background: #fff; box-shadow: 0 8px 18px rgba(157, 103, 145, .13); outline: none; }
+    .action.primary { border-color: transparent; color: white; background: linear-gradient(110deg, #d9819d, #ae8bd3); box-shadow: 0 7px 18px rgba(186, 111, 151, .22); }
+    .action.primary:hover, .action.primary:focus-visible { background: linear-gradient(110deg, #ce708f, #9d78c5); }
+    .counter { margin: 20px 0 0; color: #9a849b; text-align: center; font-size: .83rem; }
+    .counter strong { color: #bd7592; font-weight: 700; }
+    .closing { max-width: 600px; margin: 31px auto 0; text-align: center; color: #89758e; font-size: .94rem; line-height: 1.8; }
+    .closing b { color: #bf6f8d; font-family: Georgia, serif; font-weight: 500; font-size: 1.12rem; }
+    .signature { margin-top: 13px; color: #bd7a97; font-family: Georgia, serif; font-size: 1.05rem; font-style: italic; }
+    footer { padding: 20px 0 0; color: #b09cac; text-align: center; font-size: .77rem; letter-spacing: .04em; }
+    .heart {
+      position: fixed; z-index: 5; left: var(--x); top: var(--y); pointer-events: none; color: var(--heart-color, #dc7f9f);
+      font-size: var(--size, 20px); animation: heart-rise 1s ease-out forwards;
+    }
+    @keyframes heart-rise { 0% { opacity: 0; transform: translate(-50%, 0) scale(.5) rotate(-10deg); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--drift)), -90px) scale(1.2) rotate(20deg); } }
+    @media (max-width: 520px) {
+      .page { width: min(100% - 18px, 900px); padding-top: 22px; }
+      .card { margin-top: 13px; padding: 29px 17px 25px; border-radius: 25px; }
+      .card::before { top: 22px; left: 6%; }
+      .card::after { top: 55px; right: 6%; }
+      .garden { margin-top: 25px; padding: 21px 8px 16px; }
+      .butterflies { height: 250px; }
+      .butterfly { width: 23vw; height: 23vw; max-width: 82px; max-height: 82px; }
+      .butterfly:nth-child(1) { --dx: 28px; --dy: 32px; --endx: 12px; --endy: 68px; }
+      .butterfly:nth-child(2) { --dx: -16px; --dy: 48px; --endx: 24px; --endy: 78px; }
+      .butterfly:nth-child(3) { --dx: -28px; --dy: 34px; --endx: -12px; --endy: 72px; }
+      .butterfly:nth-child(4) { --dx: 28px; --dy: -24px; --endx: 10px; --endy: 35px; }
+      .butterfly:nth-child(5) { --dx: 18px; --dy: 35px; --endx: -14px; --endy: 17px; }
+      .butterfly:nth-child(6) { --dx: 30px; --dy: -27px; --endx: 13px; --endy: -48px; }
+      .butterfly:nth-child(7) { --dx: -10px; --dy: -35px; --endx: 24px; --endy: -20px; }
+      .butterfly:nth-child(8) { --dx: -25px; --dy: -31px; --endx: -8px; --endy: -14px; }
+      .message { min-height: 145px; padding: 20px 15px; }
+      .actions { gap: 9px; }
+      .action { padding: 0 15px; font-size: .9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">un jardín hecho para ti</div>
+    <section class="card" aria-labelledby="title">
+      <header>
+        <p class="eyebrow">Para mi persona favorita</p>
+        <h1 id="title">Camis, <span>mi mariposa favorita</span></h1>
+        <p class="intro">Hice florecer este rinconcito solo para recordarte algo: hay personas que hacen más bonito todo lo que tocan. Tú eres una de ellas.</p>
+      </header>
+
+      <section class="garden" aria-label="Jardín interactivo de mariposas">
+        <p class="garden-label">Elige una mariposa y descubre lo que guarda para ti</p>
+        <div class="butterflies">
+          <button class="butterfly" style="--delay:-.4s" data-message="Camis, qué suerte la mía que la vida me haya regalado una mejor amiga como tú… y qué bonito que, además, me hayas robado el corazón." aria-label="Mariposa rosa: toca para leer tu mensaje" title="Tócame para una sorpresa">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><g class="wing-left"><path class="wing-a" d="M48 47C39 27 20 13 12 20 1 30 13 48 32 53 18 57 13 72 24 78 35 84 47 68 50 54Z"/><path class="wing-c" d="M39 45C31 32 19 26 17 31 14 37 25 46 39 49Z"/><circle class="wing-mark" cx="28" cy="64" r="3"/></g><g class="wing-right"><path class="wing-b" d="M52 47C61 27 80 13 88 20 99 30 87 48 68 53 82 57 87 72 76 78 65 84 53 68 50 54Z"/><path class="wing-c" d="M61 45C69 32 81 26 83 31 86 37 75 46 61 49Z"/><circle class="wing-mark" cx="72" cy="64" r="3"/></g><path class="body-shape" d="M48 43c-3-7-9-8-11-7 4 0 7 4 8 9l3 9-3 13 5 5 5-5-3-13 3-9c1-5 4-9 8-9-2-1-8 0-11 7Z"/><path d="M47 43c-4-9-11-10-13-8m19 8c4-9 11-10 13-8" fill="none" stroke="#75556f" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="butterfly" style="--delay:-1.2s" data-message="Admiro tu manera de estar para los demás. Tienes un corazón tan lindo que hasta los días grises se sienten un poquito más suaves contigo." aria-label="Mariposa violeta: toca para leer tu mensaje" title="Tócame para una sorpresa">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><g class="wing-left"><path class="wing-a" d="M48 47C39 27 20 13 12 20 1 30 13 48 32 53 18 57 13 72 24 78 35 84 47 68 50 54Z"/><path class="wing-c" d="M39 45C31 32 19 26 17 31 14 37 25 46 39 49Z"/><circle class="wing-mark" cx="28" cy="64" r="3"/></g><g class="wing-right"><path class="wing-b" d="M52 47C61 27 80 13 88 20 99 30 87 48 68 53 82 57 87 72 76 78 65 84 53 68 50 54Z"/><path class="wing-c" d="M61 45C69 32 81 26 83 31 86 37 75 46 61 49Z"/><circle class="wing-mark" cx="72" cy="64" r="3"/></g><path class="body-shape" d="M48 43c-3-7-9-8-11-7 4 0 7 4 8 9l3 9-3 13 5 5 5-5-3-13 3-9c1-5 4-9 8-9-2-1-8 0-11 7Z"/><path d="M47 43c-4-9-11-10-13-8m19 8c4-9 11-10 13-8" fill="none" stroke="#75556f" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="butterfly" style="--delay:-.8s" data-message="Contigo puedo reírme por cualquier tontería y también hablar de todo lo que me pesa. Gracias por ser hogar, aventura y abrazo, todo en una misma persona." aria-label="Mariposa dorada: toca para leer tu mensaje" title="Tócame para una sorpresa">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><g class="wing-left"><path class="wing-a" d="M48 47C39 27 20 13 12 20 1 30 13 48 32 53 18 57 13 72 24 78 35 84 47 68 50 54Z"/><path class="wing-c" d="M39 45C31 32 19 26 17 31 14 37 25 46 39 49Z"/><circle class="wing-mark" cx="28" cy="64" r="3"/></g><g class="wing-right"><path class="wing-b" d="M52 47C61 27 80 13 88 20 99 30 87 48 68 53 82 57 87 72 76 78 65 84 53 68 50 54Z"/><path class="wing-c" d="M61 45C69 32 81 26 83 31 86 37 75 46 61 49Z"/><circle class="wing-mark" cx="72" cy="64" r="3"/></g><path class="body-shape" d="M48 43c-3-7-9-8-11-7 4 0 7 4 8 9l3 9-3 13 5 5 5-5-3-13 3-9c1-5 4-9 8-9-2-1-8 0-11 7Z"/><path d="M47 43c-4-9-11-10-13-8m19 8c4-9 11-10 13-8" fill="none" stroke="#75556f" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="butterfly" style="--delay:-1.7s" data-message="Si alguna vez dudas de lo especial que eres, acuérdate de esto: el mundo tiene tu risa, y yo tengo la fortuna inmensa de conocerla de cerquita." aria-label="Mariposa verde: toca para leer tu mensaje" title="Tócame para una sorpresa">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><g class="wing-left"><path class="wing-a" d="M48 47C39 27 20 13 12 20 1 30 13 48 32 53 18 57 13 72 24 78 35 84 47 68 50 54Z"/><path class="wing-c" d="M39 45C31 32 19 26 17 31 14 37 25 46 39 49Z"/><circle class="wing-mark" cx="28" cy="64" r="3"/></g><g class="wing-right"><path class="wing-b" d="M52 47C61 27 80 13 88 20 99 30 87 48 68 53 82 57 87 72 76 78 65 84 53 68 50 54Z"/><path class="wing-c" d="M61 45C69 32 81 26 83 31 86 37 75 46 61 49Z"/><circle class="wing-mark" cx="72" cy="64" r="3"/></g><path class="body-shape" d="M48 43c-3-7-9-8-11-7 4 0 7 4 8 9l3 9-3 13 5 5 5-5-3-13 3-9c1-5 4-9 8-9-2-1-8 0-11 7Z"/><path d="M47 43c-4-9-11-10-13-8m19 8c4-9 11-10 13-8" fill="none" stroke="#75556f" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="butterfly" style="--delay:-.2s" data-message="No importa cuántas vueltas dé la vida: yo siempre voy a estar de tu lado, celebrando tus alas y recordándote lo increíble que eres." aria-label="Mariposa coral: toca para leer tu mensaje" title="Tócame para una sorpresa">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><g class="wing-left"><path class="wing-a" d="M48 47C39 27 20 13 12 20 1 30 13 48 32 53 18 57 13 72 24 78 35 84 47 68 50 54Z"/><path class="wing-c" d="M39 45C31 32 19 26 17 31 14 37 25 46 39 49Z"/><circle class="wing-mark" cx="28" cy="64" r="3"/></g><g class="wing-right"><path class="wing-b" d="M52 47C61 27 80 13 88 20 99 30 87 48 68 53 82 57 87 72 76 78 65 84 53 68 50 54Z"/><path class="wing-c" d="M61 45C69 32 81 26 83 31 86 37 75 46 61 49Z"/><circle class="wing-mark" cx="72" cy="64" r="3"/></g><path class="body-shape" d="M48 43c-3-7-9-8-11-7 4 0 7 4 8 9l3 9-3 13 5 5 5-5-3-13 3-9c1-5 4-9 8-9-2-1-8 0-11 7Z"/><path d="M47 43c-4-9-11-10-13-8m19 8c4-9 11-10 13-8" fill="none" stroke="#75556f" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="butterfly" style="--delay:-1.4s" data-message="A veces pienso que “te quiero” se queda cortito para todo el cariño que te tengo. Pero igual te lo digo: te quiero muchísimo, Camis." aria-label="Mariposa lila: toca para leer tu mensaje" title="Tócame para una sorpresa">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><g class="wing-left"><path class="wing-a" d="M48 47C39 27 20 13 12 20 1 30 13 48 32 53 18 57 13 72 24 78 35 84 47 68 50 54Z"/><path class="wing-c" d="M39 45C31 32 19 26 17 31 14 37 25 46 39 49Z"/><circle class="wing-mark" cx="28" cy="64" r="3"/></g><g class="wing-right"><path class="wing-b" d="M52 47C61 27 80 13 88 20 99 30 87 48 68 53 82 57 87 72 76 78 65 84 53 68 50 54Z"/><path class="wing-c" d="M61 45C69 32 81 26 83 31 86 37 75 46 61 49Z"/><circle class="wing-mark" cx="72" cy="64" r="3"/></g><path class="body-shape" d="M48 43c-3-7-9-8-11-7 4 0 7 4 8 9l3 9-3 13 5 5 5-5-3-13 3-9c1-5 4-9 8-9-2-1-8 0-11 7Z"/><path d="M47 43c-4-9-11-10-13-8m19 8c4-9 11-10 13-8" fill="none" stroke="#75556f" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="butterfly" style="--delay:-.6s" data-message="Eres de esas casualidades bonitas que una quisiera agradecer todos los días. Qué precioso es coincidir contigo y poder llamarte mi mejor amiga." aria-label="Mariposa rosada: toca para leer tu mensaje" title="Tócame para una sorpresa">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><g class="wing-left"><path class="wing-a" d="M48 47C39 27 20 13 12 20 1 30 13 48 32 53 18 57 13 72 24 78 35 84 47 68 50 54Z"/><path class="wing-c" d="M39 45C31 32 19 26 17 31 14 37 25 46 39 49Z"/><circle class="wing-mark" cx="28" cy="64" r="3"/></g><g class="wing-right"><path class="wing-b" d="M52 47C61 27 80 13 88 20 99 30 87 48 68 53 82 57 87 72 76 78 65 84 53 68 50 54Z"/><path class="wing-c" d="M61 45C69 32 81 26 83 31 86 37 75 46 61 49Z"/><circle class="wing-mark" cx="72" cy="64" r="3"/></g><path class="body-shape" d="M48 43c-3-7-9-8-11-7 4 0 7 4 8 9l3 9-3 13 5 5 5-5-3-13 3-9c1-5 4-9 8-9-2-1-8 0-11 7Z"/><path d="M47 43c-4-9-11-10-13-8m19 8c4-9 11-10 13-8" fill="none" stroke="#75556f" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="butterfly" style="--delay:-1s" data-message="Y si el amor también se parece a una amistad que te cuida, te hace reír y te deja ser tú… entonces sí: creo que te amo, mejor amiga mía." aria-label="Mariposa azul: toca para leer tu mensaje" title="Tócame para una sorpresa">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><g class="wing-left"><path class="wing-a" d="M48 47C39 27 20 13 12 20 1 30 13 48 32 53 18 57 13 72 24 78 35 84 47 68 50 54Z"/><path class="wing-c" d="M39 45C31 32 19 26 17 31 14 37 25 46 39 49Z"/><circle class="wing-mark" cx="28" cy="64" r="3"/></g><g class="wing-right"><path class="wing-b" d="M52 47C61 27 80 13 88 20 99 30 87 48 68 53 82 57 87 72 76 78 65 84 53 68 50 54Z"/><path class="wing-c" d="M61 45C69 32 81 26 83 31 86 37 75 46 61 49Z"/><circle class="wing-mark" cx="72" cy="64" r="3"/></g><path class="body-shape" d="M48 43c-3-7-9-8-11-7 4 0 7 4 8 9l3 9-3 13 5 5 5-5-3-13 3-9c1-5 4-9 8-9-2-1-8 0-11 7Z"/><path d="M47 43c-4-9-11-10-13-8m19 8c4-9 11-10 13-8" fill="none" stroke="#75556f" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="hint">Psst… cada alita guarda palabras solo tuyas</p>
+      </section>
+
+      <section class="message" id="messageBox" aria-live="polite" aria-atomic="true">
+        <div>
+          <p class="message-kicker" id="messageKicker">Una notita para ti</p>
+          <p class="message-text placeholder" id="messageText">Toca una mariposa, bonita. Tengo un montón de cariño esperando salir.</p>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button class="action primary" id="surpriseButton" type="button"><span aria-hidden="true">✧</span> Dame una sorpresa</button>
+        <button class="action" id="resetButton" type="button"><span aria-hidden="true">↺</span> Volver al inicio</button>
+      </div>
+      <p class="counter" id="counter" aria-live="polite">Mariposas descubiertas: <strong>0 de 8</strong></p>
+
+      <div class="closing">Gracias por existir, por ser mi cómplice y por hacer que la vida tenga más colores.<br><b>Te quiero con todo mi corazón, Camis.</b>
+        <div class="signature">Con amor, tu mejor amiga ♡</div>
+      </div>
+    </section>
+    <footer>Hecho con un poquito de magia y muchísimo cariño</footer>
+  </main>
+  <script>
+    (() => {
+      const butterflies = [...document.querySelectorAll('.butterfly')];
+      const messageBox = document.getElementById('messageBox');
+      const messageText = document.getElementById('messageText');
+      const messageKicker = document.getElementById('messageKicker');
+      const counter = document.getElementById('counter');
+      const seen = new Set();
+      let lastSurprise = -1;
+
+      function updateCount() {
+        counter.innerHTML = `Mariposas descubiertas: <strong>${seen.size} de ${butterflies.length}</strong>`;
+      }
+      function showMessage(text, label, source) {
+        messageText.textContent = text;
+        messageText.classList.remove('placeholder');
+        messageKicker.textContent = label;
+        messageBox.classList.remove('pop');
+        void messageBox.offsetWidth;
+        messageBox.classList.add('pop');
+        if (source) makeHearts(source);
+      }
+      function makeHearts(source) {
+        const rect = source.getBoundingClientRect();
+        const symbols = ['♡', '♥', '✧'];
+        for (let i = 0; i < 5; i++) {
+          const heart = document.createElement('span');
+          heart.className = 'heart';
+          heart.textContent = symbols[i % symbols.length];
+          heart.style.setProperty('--x', `${rect.left + rect.width / 2 + (Math.random() - .5) * 42}px`);
+          heart.style.setProperty('--y', `${rect.top + rect.height / 2}px`);
+          heart.style.setProperty('--drift', `${(Math.random() - .5) * 70}px`);
+          heart.style.setProperty('--size', `${14 + Math.random() * 12}px`);
+          heart.style.setProperty('--heart-color', ['#dc7f9f', '#b998dc', '#e9ad78'][i % 3]);
+          document.body.appendChild(heart);
+          heart.addEventListener('animationend', () => heart.remove(), { once: true });
+        }
+      }
+      butterflies.forEach((butterfly, index) => {
+        butterfly.addEventListener('click', () => {
+          seen.add(index);
+          updateCount();
+          showMessage(butterfly.dataset.message, `Un mensajito de la mariposa ${index + 1}`, butterfly);
+        });
+      });
+      document.getElementById('surpriseButton').addEventListener('click', (event) => {
+        let index = Math.floor(Math.random() * butterflies.length);
+        if (butterflies.length > 1 && index === lastSurprise) index = (index + 1) % butterflies.length;
+        lastSurprise = index;
+        seen.add(index);
+        updateCount();
+        showMessage(butterflies[index].dataset.message, 'Una sorpresa voló hasta ti', event.currentTarget);
+      });
+      document.getElementById('resetButton').addEventListener('click', () => {
+        seen.clear();
+        updateCount();
+        messageKicker.textContent = 'Una notita para ti';
+        messageText.textContent = 'Toca una mariposa, bonita. Tengo un montón de cariño esperando salir.';
+        messageText.classList.add('placeholder');
+        messageBox.classList.remove('pop');
+      });
+    })();
+  </script>
+</body>
+</html>
