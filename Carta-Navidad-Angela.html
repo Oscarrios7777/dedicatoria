@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#29171d">
+  <meta name="description" content="Una carta de Navidad para Ángela, el amor de mi vida. Gracias por existir y por caminar a mi lado.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ángela, el amor de mi vida — Navidad">
+  <meta property="og:description" content="Una carta escrita por Oscar con todo su amor para Ángela, su persona favorita y el amor de su vida.">
+  <meta property="og:url" content="https://oscarrios7777.github.io/dedicatoria/Carta-Navidad-Angela.html">
+  <link rel="canonical" href="https://oscarrios7777.github.io/dedicatoria/Carta-Navidad-Angela.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+  <title>Ángela, el amor de mi vida — Navidad</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --night: #29171d;
+      --wine: #54232e;
+      --wine-light: #753340;
+      --rose: #d98989;
+      --rose-pale: #f4d7ce;
+      --gold: #d8b976;
+      --cream: #fff8ed;
+      --paper: #fffdf8;
+      --ink: #352a2a;
+      --muted: #80716b;
+      --line: #eadfd2;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-rounded, "Trebuchet MS", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; background: var(--night); }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 49% 17%, rgba(117,51,64,.52), transparent 35rem),
+        radial-gradient(ellipse at 2% 75%, rgba(216,185,118,.10), transparent 24rem),
+        linear-gradient(160deg, #21151a, #302026 54%, #1e1718);
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .night-sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .star { position: absolute; left: var(--x); top: var(--y); color: var(--gold); font-size: var(--s); opacity: .55; animation: twinkle var(--t) ease-in-out var(--d) infinite alternate; }
+    .snowflake { position: absolute; top: -14px; left: var(--x); color: rgba(255,248,237,.72); font-size: var(--s); animation: snow var(--t) linear var(--d) infinite; }
+    .page { position: relative; z-index: 1; width: min(100% - 30px, 980px); margin: auto; padding: 23px 0 30px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: rgba(255,248,237,.78); font-size: 10px; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
+    .brand-seal { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(216,185,118,.6); border-radius: 50%; color: var(--rose-pale); font-family: var(--serif); font-size: 18px; }
+    .season { padding: 8px 12px; border: 1px solid rgba(255,248,237,.16); border-radius: 999px; color: rgba(255,248,237,.68); font-size: 10px; letter-spacing: .08em; }
+    .hero { padding: clamp(49px, 9vw, 88px) 9px 38px; text-align: center; }
+    .eyebrow { margin: 0 0 18px; color: var(--gold); font-size: 10px; font-weight: 850; letter-spacing: .25em; text-transform: uppercase; }
+    h1 { max-width: 800px; margin: auto; font-family: var(--serif); font-size: clamp(47px, 10.6vw, 96px); font-weight: 400; letter-spacing: -.065em; line-height: .96; }
+    h1 .name { display: block; color: var(--rose-pale); font-style: italic; }
+    .hero-text { max-width: 520px; margin: 22px auto 0; color: rgba(255,248,237,.72); font-size: clamp(14px, 2.2vw, 17px); line-height: 1.75; }
+    .love-mark { display: flex; align-items: center; justify-content: center; gap: 13px; margin-top: 23px; color: var(--rose); }
+    .love-mark::before, .love-mark::after { width: 45px; height: 1px; background: rgba(216,185,118,.52); content: ""; }
+    .love-mark span { font-size: 18px; }
+    .card-wrap { width: min(100%, 740px); margin: 0 auto; perspective: 1200px; }
+    .invitation { position: relative; display: grid; min-height: 280px; overflow: hidden; place-items: center; padding: 30px 22px; border: 1px solid rgba(216,185,118,.5); border-radius: 28px; background:
+      radial-gradient(circle at 50% 0, rgba(255,255,255,.27), transparent 16rem),
+      linear-gradient(145deg, #773c45, #512632 72%); box-shadow: 0 28px 90px rgba(0,0,0,.32), inset 0 0 0 7px rgba(255,248,237,.035); text-align: center; }
+    .invitation::before, .invitation::after { position: absolute; width: 200px; height: 200px; border: 1px solid rgba(216,185,118,.20); border-radius: 50%; content: ""; }
+    .invitation::before { top: -140px; left: -72px; box-shadow: 0 0 0 18px rgba(216,185,118,.035), 0 0 0 36px rgba(216,185,118,.025); }
+    .invitation::after { right: -82px; bottom: -146px; box-shadow: 0 0 0 20px rgba(216,185,118,.035); }
+    .invitation-inner { position: relative; z-index: 1; max-width: 450px; }
+    .heart-seal { display: grid; width: 72px; height: 72px; margin: auto auto 17px; place-items: center; border: 1px solid rgba(244,215,206,.55); border-radius: 50%; color: var(--rose-pale); background: rgba(41,23,29,.27); font-size: 29px; box-shadow: 0 0 0 7px rgba(244,215,206,.05); }
+    .invitation h2 { margin: 0; color: var(--cream); font-family: var(--serif); font-size: clamp(27px, 6vw, 41px); font-weight: 400; }
+    .invitation p { margin: 10px 0 20px; color: rgba(255,248,237,.72); font-size: 13px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 0; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 850; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button:active { transform: scale(.98); }
+    .button-rose { color: #311e21; background: linear-gradient(135deg, #f1d0c7, #d98989); box-shadow: 0 7px 22px rgba(0,0,0,.19); }
+    .button-rose:hover { background: #f6ddd4; }
+    .button-clear { color: var(--cream); border: 1px solid rgba(216,185,118,.45); background: rgba(255,255,255,.055); }
+    .button-clear:hover { background: rgba(255,255,255,.12); }
+    .letter { display: none; padding: clamp(28px, 6vw, 58px); border: 1px solid rgba(216,185,118,.58); border-radius: 27px; color: var(--ink); background:
+      radial-gradient(circle at 100% 0%, rgba(217,137,137,.11), transparent 15rem),
+      linear-gradient(140deg, #fffdf7, #fff7eb); box-shadow: 0 30px 100px rgba(0,0,0,.34); }
+    .letter-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 17px; border-bottom: 1px solid var(--line); color: #8b776b; font-size: 9px; font-weight: 850; letter-spacing: .19em; text-transform: uppercase; }
+    .letter-heading .sprig { color: var(--wine-light); font-size: 18px; letter-spacing: 0; }
+    .letter h2 { margin: 26px 0 18px; color: var(--wine); font-family: var(--serif); font-size: clamp(33px, 6.2vw, 51px); font-weight: 400; letter-spacing: -.05em; }
+    .letter p { max-width: 610px; margin: 0 0 17px; color: #514747; font-family: var(--serif); font-size: clamp(16px, 2.7vw, 19px); line-height: 1.91; }
+    .letter p strong { color: var(--wine-light); font-weight: 700; }
+    .letter .promise { margin-top: 21px; padding: 16px 19px; border-left: 2px solid var(--rose); color: var(--wine) !important; background: rgba(217,137,137,.09); font-style: italic; }
+    .letter .signoff { margin-top: 24px; color: var(--wine); font-style: italic; }
+    .signature { margin: -1px 0 23px !important; color: var(--wine-light) !important; font-size: clamp(31px, 6vw, 44px) !important; font-style: italic; }
+    .final-line { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); color: #8a766a; font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .final-line span { color: var(--wine-light); font-size: 19px; }
+    .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px auto 0; }
+    .music-caption { margin: 11px auto 0; color: rgba(255,248,237,.58); font-size: 10px; text-align: center; }
+    .footer { margin: 27px auto 0; color: rgba(255,248,237,.52); font-size: 11px; text-align: center; }
+    .footer .heart { color: var(--rose); }
+    .toast { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 4; max-width: calc(100% - 32px); padding: 11px 15px; border: 1px solid rgba(216,185,118,.36); border-radius: 13px; color: var(--cream); background: #25181d; box-shadow: 0 10px 30px rgba(0,0,0,.24); font-size: 12px; opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .opened .invitation { display: none; }
+    .opened .letter { display: block; animation: reveal .8s cubic-bezier(.18,.78,.22,1) both; }
+    @keyframes twinkle { from { opacity: .23; transform: scale(.75); } to { opacity: .92; transform: scale(1.15); } }
+    @keyframes snow { to { transform: translate3d(var(--drift), 105vh, 0) rotate(280deg); } }
+    @keyframes reveal { from { opacity: 0; transform: translateY(20px) rotateX(-4deg); } to { opacity: 1; transform: translateY(0) rotateX(0); } }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 24px, 740px); padding-top: 15px; }
+      .brand { gap: 7px; font-size: 8px; letter-spacing: .15em; }
+      .brand-seal { width: 31px; height: 31px; font-size: 16px; }
+      .season { padding: 7px 9px; font-size: 8px; }
+      .hero { padding: 55px 3px 32px; }
+      .hero-text { max-width: 370px; }
+      .invitation { min-height: 250px; border-radius: 22px; }
+      .letter { padding: 27px 21px; border-radius: 21px; }
+      .letter p { line-height: 1.78; }
+      .letter-heading { font-size: 8px; }
+      .button { min-height: 46px; padding: 0 15px; font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="night-sky" aria-hidden="true">
+    <i class="star" style="--x:9%;--y:12%;--s:13px;--t:2.8s;--d:-1s">✦</i>
+    <i class="star" style="--x:21%;--y:29%;--s:8px;--t:3.4s;--d:-2s">✧</i>
+    <i class="star" style="--x:82%;--y:15%;--s:11px;--t:2.5s;--d:-.6s">✦</i>
+    <i class="star" style="--x:91%;--y:39%;--s:8px;--t:3.1s;--d:-1.4s">✧</i>
+    <i class="star" style="--x:14%;--y:76%;--s:9px;--t:3.7s;--d:-2.6s">✦</i>
+    <i class="star" style="--x:87%;--y:81%;--s:12px;--t:2.9s;--d:-.8s">✧</i>
+    <i class="snowflake" style="--x:31%;--s:6px;--t:18s;--d:-9s">●</i>
+    <i class="snowflake" style="--x:68%;--s:7px;--t:21s;--d:-13s">●</i>
+    <i class="snowflake" style="--x:96%;--s:5px;--t:17s;--d:-4s">●</i>
+  </div>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-seal" aria-hidden="true">A</span><span>Una noche para nosotros</span></div>
+      <span class="season">Navidad · con amor</span>
+    </header>
+
+    <section class="hero" aria-labelledby="main-title">
+      <p class="eyebrow">La carta que mi corazón tenía guardada</p>
+      <h1 id="main-title">Ángela, <span class="name">el amor de mi vida</span></h1>
+      <p class="hero-text">Entre tantas luces de Navidad, hay una que siempre ilumina más bonito mi mundo: tú. Hoy quiero regalarte estas palabras, y recordarte lo inmenso que es mi amor por ti.</p>
+      <div class="love-mark" aria-hidden="true"><span>♥</span></div>
+    </section>
+
+    <section class="card-wrap" id="letter-wrap" aria-label="Carta de Navidad para Ángela">
+      <div class="invitation" id="invitation">
+        <div class="invitation-inner">
+          <div class="heart-seal" aria-hidden="true">♡</div>
+          <h2>Para mi persona favorita</h2>
+          <p>Un pedacito de mi corazón, escrito solamente para ti.</p>
+          <button class="button button-rose" id="open-letter" type="button" aria-expanded="false"><span aria-hidden="true">✉</span> Abrir mi carta</button>
+        </div>
+      </div>
+      <article class="letter" id="letter" aria-labelledby="letter-title" aria-hidden="true">
+        <div class="letter-heading"><span>En esta Navidad, y en todas las que vienen</span><span class="sprig" aria-hidden="true">✦ ❧ ✦</span></div>
+        <h2 id="letter-title">Mi Ángela hermosa:</h2>
+        <p>Quería encontrar una forma bonita de decirte algo que siento todos los días, pero que nunca me voy a cansar de repetir: <strong>gracias por existir y por hacer que mi vida sea más linda desde que la comparto contigo.</strong></p>
+        <p>Gracias por cada momento, cada risa que se nos escapa, cada conversación que quisiera alargar un poquito más y cada instante en que, simplemente por estar a tu lado, todo se siente en su lugar. A veces me pongo a pensar en lo afortunado que soy de poder llamarte mi novia, y se me llena el corazón de una alegría que no me cabe en el pecho.</p>
+        <p>Te amo muchísimo, Ángela. Te amo por quien eres, por tu manera única de mirar el mundo y por todo lo bonito que despiertas en mí. <strong>Eres mi amor, mi lugar seguro, mi persona favorita y el amor de mi vida.</strong> No es una frase bonita para una carta: es la verdad que me acompaña y que elijo cuidar cada día.</p>
+        <p>Esta Navidad, mi deseo más grande no viene envuelto ni se pone debajo del árbol. Mi deseo eres tú: seguir caminando juntos, seguir aprendiendo a querernos mejor, celebrar tus alegrías, acompañarte en lo que venga y coleccionar a tu lado muchísimos momentos que algún día recordemos sonriendo.</p>
+        <p class="promise">Quiero seguir eligiéndote en los días luminosos y en los difíciles; cuidar este amor con ternura, paciencia y todo lo que soy. Ojalá la vida nos regale una historia larguísima, llena de abrazos, complicidad y muchas Navidades juntitos.</p>
+        <p>Gracias por ser mi compañera y por dejarme amarte. Si pudiera pedir una sola cosa para todas las Navidades que vienen, pediría poder seguir diciéndote, cerquita de ti, que eres lo mejor que me ha pasado.</p>
+        <p class="signoff">Te amo con todo mi corazón, más de lo que estas palabras alcanzan a contar.</p>
+        <p class="signature">Feliz Navidad, mi amor.</p>
+        <div class="final-line"><span aria-hidden="true">♥</span> Para siempre agradecido de tenerte en mi vida <span aria-hidden="true">♥</span></div>
+      </article>
+    </section>
+
+    <div class="controls">
+      <button class="button button-clear" id="music-toggle" type="button" aria-pressed="false"><span style="color:var(--gold)" aria-hidden="true">♫</span><span id="music-label">Poner nuestra musiquita</span></button>
+      <button class="button button-clear" id="share-button" type="button"><span aria-hidden="true">↗</span> Compartir esta carta</button>
+    </div>
+    <p class="music-caption" id="music-caption">Una melodía navideña original, suave, para acompañar lo que siento por ti.</p>
+    <footer class="footer">Con todo mi amor, <span class="heart">♥</span> Oscar</footer>
+  </main>
+  <audio id="song" src="assets/carta-camis-navidad.mp3" preload="metadata" loop></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const letter = document.getElementById('letter');
+      const openButton = document.getElementById('open-letter');
+      const audio = document.getElementById('song');
+      const musicButton = document.getElementById('music-toggle');
+      const musicLabel = document.getElementById('music-label');
+      const musicCaption = document.getElementById('music-caption');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      const say = (text) => {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+      };
+      openButton.addEventListener('click', () => {
+        document.body.classList.add('opened');
+        letter.setAttribute('aria-hidden', 'false');
+        openButton.setAttribute('aria-expanded', 'true');
+        setTimeout(() => document.getElementById('letter-wrap').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 100);
+      });
+      musicButton.addEventListener('click', async () => {
+        if (audio.paused) {
+          try {
+            await audio.play();
+            musicLabel.textContent = 'Pausar musiquita';
+            musicButton.setAttribute('aria-pressed', 'true');
+            musicCaption.textContent = '♫ Sonando bajito, como una serenata para nuestra Navidad.';
+          } catch {
+            musicCaption.textContent = 'No pude cargar la música ahora; revisa tu conexión e inténtalo de nuevo.';
+            say('La melodía no alcanzó a cargar. Prueba otra vez, mi amor.');
+          }
+        } else {
+          audio.pause();
+          musicLabel.textContent = 'Poner nuestra musiquita';
+          musicButton.setAttribute('aria-pressed', 'false');
+          musicCaption.textContent = 'La melodía queda en pausa; puedes volver a ponerla cuando quieras.';
+        }
+      });
+      document.getElementById('share-button').addEventListener('click', async () => {
+        const data = { title: 'Ángela, el amor de mi vida — Navidad', text: 'Una cartita de Navidad, escrita con todo mi amor para Ángela.', url: location.href };
+        try {
+          if (navigator.share) await navigator.share(data);
+          else if (navigator.clipboard && location.protocol === 'https:') {
+            await navigator.clipboard.writeText(location.href);
+            say('¡Link copiado! Ya puedes compartirle tu cartita.');
+          } else say('Copia el link de esta página y mándaselo a Ángela.');
+        } catch (error) {
+          if (error.name !== 'AbortError') say('Copia el link de esta página y mándaselo a Ángela.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
