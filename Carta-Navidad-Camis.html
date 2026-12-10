@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173b31">
+  <meta name="description" content="Una carta navideña llena de amor y gratitud para Camis, mi preciosota.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Para mi preciosota, Camis — Navidad">
+  <meta property="og:description" content="Gracias por cada momento juntos. Te amo, y quiero que sigamos compartiendo muchísimas Navidades.">
+  <meta property="og:url" content="https://oscarrios7777.github.io/dedicatoria/Carta-Navidad-Camis.html">
+  <link rel="canonical" href="https://oscarrios7777.github.io/dedicatoria/Carta-Navidad-Camis.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+  <title>Para mi preciosota, Camis — Navidad</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pine: #173b31;
+      --pine-2: #245244;
+      --cream: #fbf5e9;
+      --paper: #fffdf7;
+      --berry: #a9414b;
+      --berry-dark: #88333d;
+      --gold: #d9b86f;
+      --ink: #34352f;
+      --muted: #77766d;
+      --line: #e9dfca;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-rounded, "Trebuchet MS", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; background: var(--pine); }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--ink);
+      font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(255,255,255,.12), transparent 32rem),
+        radial-gradient(ellipse at 12% 25%, rgba(217,184,111,.12), transparent 22rem),
+        var(--pine);
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .snow { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .flake { position: absolute; top: -12px; left: var(--x); color: rgba(255,255,255,.72); font-size: var(--size); opacity: var(--alpha); animation: snowfall var(--speed) linear var(--delay) infinite; }
+    .page { position: relative; z-index: 1; width: min(100% - 32px, 980px); margin-inline: auto; padding: 26px 0 35px; }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: rgba(255,255,255,.83); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 850; letter-spacing: .19em; text-transform: uppercase; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(217,184,111,.55); border-radius: 50%; color: var(--gold); font-size: 17px; }
+    .holiday-label { padding: 8px 12px; border: 1px solid rgba(255,255,255,.20); border-radius: 999px; font-size: 11px; letter-spacing: .04em; }
+    .hero { padding: clamp(42px, 9vw, 90px) 12px 45px; text-align: center; }
+    .kicker { margin: 0 0 16px; color: var(--gold); font-size: 11px; font-weight: 850; letter-spacing: .24em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0 auto; color: var(--cream); font-family: var(--serif); font-size: clamp(46px, 10vw, 94px); font-weight: 400; letter-spacing: -.057em; line-height: .98; }
+    h1 em { color: #e7c891; font-weight: 400; }
+    .hero-copy { max-width: 480px; margin: 20px auto 0; color: rgba(255,255,255,.76); font-size: clamp(14px, 2.4vw, 17px); line-height: 1.7; }
+    .ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 23px auto 0; color: var(--gold); }
+    .ornament::before, .ornament::after { width: 54px; height: 1px; background: rgba(217,184,111,.52); content: ""; }
+    .ornament span { font-size: 19px; }
+    .letter-wrap { width: min(100%, 760px); margin: 0 auto; perspective: 1000px; }
+    .envelope { position: relative; display: grid; min-height: 260px; overflow: hidden; place-items: center; padding: 32px 22px; border: 1px solid rgba(255,255,255,.25); border-radius: 24px; background: linear-gradient(145deg, #f9eedb, #ead9bb); box-shadow: 0 32px 90px rgba(0,0,0,.25); transition: min-height .7s ease, padding .7s ease, opacity .45s ease, transform .65s ease; }
+    .envelope::before, .envelope::after { position: absolute; bottom: -82px; width: 210px; height: 210px; border: 1px solid rgba(169,65,75,.13); border-radius: 34px; content: ""; transform: rotate(45deg); }
+    .envelope::before { left: -65px; }
+    .envelope::after { right: -65px; }
+    .envelope-inner { position: relative; z-index: 1; max-width: 430px; text-align: center; }
+    .envelope-stamp { display: grid; width: 70px; height: 70px; margin: 0 auto 15px; place-items: center; border: 1px solid rgba(169,65,75,.28); border-radius: 50%; color: var(--berry); font-size: 31px; }
+    .envelope-title { margin: 0; color: var(--pine); font-family: var(--serif); font-size: clamp(27px, 6vw, 39px); font-weight: 400; letter-spacing: -.03em; }
+    .envelope-hint { margin: 9px 0 20px; color: #797266; font-size: 13px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 0; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 850; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button:active { transform: scale(.98); }
+    .button-berry { color: white; background: var(--berry); box-shadow: 0 6px 0 rgba(136,51,61,.18); }
+    .button-berry:hover { background: var(--berry-dark); }
+    .button-soft { color: var(--pine); border: 1px solid rgba(23,59,49,.2); background: rgba(255,255,255,.60); }
+    .letter { display: none; width: 100%; padding: clamp(26px, 6vw, 56px); border: 1px solid rgba(217,184,111,.52); border-radius: 24px; background:
+      radial-gradient(circle at 96% 5%, rgba(217,184,111,.11), transparent 13rem),
+      linear-gradient(135deg, rgba(255,255,255,.82), rgba(255,253,247,.98)), var(--paper);
+      box-shadow: 0 32px 90px rgba(0,0,0,.27); text-align: left; }
+    .letter-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: #887c68; font-size: 10px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    .letter-topline .holly { color: var(--berry); font-size: 21px; letter-spacing: 0; }
+    .letter h2 { margin: 26px 0 18px; color: var(--pine); font-family: var(--serif); font-size: clamp(32px, 6vw, 49px); font-weight: 400; letter-spacing: -.04em; }
+    .letter p { max-width: 620px; margin: 0 0 16px; color: #53534c; font-family: var(--serif); font-size: clamp(16px, 2.6vw, 19px); line-height: 1.86; }
+    .letter p strong { color: var(--berry-dark); font-weight: 700; }
+    .letter .signoff { margin-top: 24px; color: var(--pine); font-style: italic; }
+    .signature { margin-top: 5px !important; color: var(--berry) !important; font-family: var(--serif) !important; font-size: clamp(30px, 6vw, 42px) !important; font-style: italic; }
+    .postscript { margin-top: 22px !important; padding-top: 14px; border-top: 1px solid var(--line); color: #8a806f !important; font-family: var(--sans) !important; font-size: 12px !important; font-style: italic; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 21px auto 0; }
+    .music-note { color: rgba(255,255,255,.64); font-size: 11px; text-align: center; }
+    .music-button { color: var(--cream); border: 1px solid rgba(217,184,111,.5); background: rgba(255,255,255,.07); }
+    .music-button:hover { background: rgba(255,255,255,.14); }
+    .music-button .music-icon { color: var(--gold); }
+    .footer { margin-top: 31px; color: rgba(255,255,255,.56); font-size: 11px; text-align: center; }
+    .footer span { color: #e5c78e; }
+    .toast { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 4; max-width: calc(100% - 32px); padding: 11px 15px; border: 1px solid rgba(217,184,111,.36); border-radius: 13px; color: var(--cream); background: #102c24; box-shadow: 0 10px 30px rgba(0,0,0,.22); font-size: 12px; opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .opened .envelope { display: none; }
+    .opened .letter { display: block; animation: letter-in .72s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes snowfall { to { transform: translate3d(var(--drift), 105vh, 0) rotate(300deg); } }
+    @keyframes letter-in { from { opacity: 0; transform: translateY(18px) rotateX(-3deg); } to { opacity: 1; transform: translateY(0) rotateX(0); } }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 24px, 760px); padding-top: 16px; }
+      .brand { font-size: 9px; letter-spacing: .14em; }
+      .brand-mark { width: 30px; height: 30px; }
+      .holiday-label { padding: 7px 9px; font-size: 9px; }
+      .hero { padding: 55px 4px 32px; }
+      .hero-copy { max-width: 360px; }
+      .envelope { min-height: 245px; border-radius: 20px; }
+      .letter { padding: 26px 21px; border-radius: 20px; }
+      .letter p { line-height: 1.75; }
+      .letter-topline { font-size: 8px; }
+      .controls { gap: 9px; }
+      .button { min-height: 46px; padding: 0 15px; font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true">
+    <i class="flake" style="--x:7%;--size:12px;--alpha:.62;--speed:15s;--delay:-5s;--drift:25px">✦</i>
+    <i class="flake" style="--x:17%;--size:7px;--alpha:.8;--speed:19s;--delay:-13s;--drift:-20px">●</i>
+    <i class="flake" style="--x:29%;--size:10px;--alpha:.48;--speed:17s;--delay:-8s;--drift:34px">✧</i>
+    <i class="flake" style="--x:43%;--size:6px;--alpha:.7;--speed:22s;--delay:-17s;--drift:-16px">●</i>
+    <i class="flake" style="--x:58%;--size:11px;--alpha:.48;--speed:18s;--delay:-3s;--drift:22px">✦</i>
+    <i class="flake" style="--x:71%;--size:7px;--alpha:.76;--speed:20s;--delay:-11s;--drift:-27px">●</i>
+    <i class="flake" style="--x:84%;--size:12px;--alpha:.58;--speed:16s;--delay:-7s;--drift:15px">✧</i>
+    <i class="flake" style="--x:94%;--size:6px;--alpha:.8;--speed:21s;--delay:-15s;--drift:-31px">●</i>
+  </div>
+  <main class="page">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Una Navidad para recordar</span></div>
+      <span class="holiday-label">Con todo mi amor · 2026</span>
+    </header>
+
+    <section class="hero" aria-labelledby="title">
+      <p class="kicker">Una cartita desde el corazón</p>
+      <h1 id="title">Para mi <em>preciosota</em>, Camis</h1>
+      <p class="hero-copy">Esta Navidad quería darte algo más que un regalo: unas palabras para que siempre recuerdes lo inmensamente feliz que me hace compartir la vida contigo.</p>
+      <div class="ornament" aria-hidden="true"><span>❧</span></div>
+    </section>
+
+    <section class="letter-wrap" id="letter-wrap" aria-label="Carta navideña para Camis">
+      <div class="envelope" id="envelope">
+        <div class="envelope-inner">
+          <div class="envelope-stamp" aria-hidden="true">♥</div>
+          <h2 class="envelope-title">Hay algo que quiero decirte…</h2>
+          <p class="envelope-hint">Una carta escrita despacito y con todo mi amor.</p>
+          <button class="button button-berry" id="open-letter" type="button"><span aria-hidden="true">✉</span> Abrir tu cartita</button>
+        </div>
+      </div>
+      <article class="letter" id="letter" aria-labelledby="letter-title" aria-hidden="true">
+        <div class="letter-topline"><span>Una Navidad juntitos</span><span class="holly" aria-hidden="true">✦ ❧ ✦</span></div>
+        <h2 id="letter-title">Mi preciosota, Camis:</h2>
+        <p>En esta época tan bonita, con sus lucecitas, sus canciones y ese calorcito que hace que todo se sienta especial, no podía dejar pasar la oportunidad de decirte <strong>gracias por todo este tiempo que hemos compartido juntos.</strong></p>
+        <p>Gracias por cada risa, cada charla, cada abrazo y por esos momentos sencillos que, cuando estoy contigo, se vuelven mis favoritos. Gracias por dejarme estar cerquita de ti y por hacer que tantos días comunes tengan algo mágico. <strong>Qué regalo tan lindo es tenerte en mi vida.</strong></p>
+        <p>Camis, quiero que sepas cuánto te amo, de verdad. Amo tu forma de ser, amo lo que siento cuando estoy contigo y amo este pedacito de historia que hemos ido construyendo los dos. No hay arbolito ni lucecitas que brillen más bonito que la alegría que me da compartir mi tiempo contigo.</p>
+        <p>Y si hay algo que deseo para esta Navidad —además de verte sonreír— es que nos queden muchísimos momentos por vivir: más celebraciones, más abrazos, más aventuras y un montón de Navidades juntitos. <strong>Ojalá esto tan bonito que tenemos siga creciendo por muchísimo, muchísimo tiempo.</strong></p>
+        <p>Gracias por ser tú, mi preciosota. Esta Navidad, y todos los días, me siento muy afortunado de quererte y de tenerte conmigo.</p>
+        <p class="signoff">Te amo en verdad, hoy y con todas las ganas de seguir eligiéndote mañana.</p>
+        <p class="signature">Feliz Navidad, mi Camis.</p>
+        <p class="postscript">P. D. Mi deseo favorito no está debajo del árbol: está aquí, conmigo, leyendo esta cartita.</p>
+        <div class="letter-topline" style="margin-top:22px;padding-top:15px;padding-bottom:0;border-top:1px solid var(--line);border-bottom:0"><span>Siempre tuyo, con todo mi corazón</span><span class="holly" aria-hidden="true">♥</span></div>
+      </article>
+    </section>
+
+    <div class="controls">
+      <button class="button music-button" id="music-toggle" type="button" aria-pressed="false"><span class="music-icon" aria-hidden="true">♫</span><span id="music-label">Poner musiquita</span></button>
+      <button class="button button-soft" id="share-button" type="button"><span aria-hidden="true">↗</span> Compartir la carta</button>
+    </div>
+    <p class="music-note" id="music-note">Una melodía navideña original, suavecita, para leer sin apuro.</p>
+    <footer class="footer">Hecha con <span>♥</span> para la persona más preciosota de esta Navidad.</footer>
+  </main>
+  <audio id="song" src="assets/carta-camis-navidad.mp3" preload="metadata" loop></audio>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const page = document.body;
+      const openButton = document.getElementById('open-letter');
+      const letter = document.getElementById('letter');
+      const music = document.getElementById('song');
+      const musicButton = document.getElementById('music-toggle');
+      const musicLabel = document.getElementById('music-label');
+      const note = document.getElementById('music-note');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      const announce = (message) => {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      };
+      openButton.addEventListener('click', () => {
+        page.classList.add('opened');
+        letter.setAttribute('aria-hidden', 'false');
+        openButton.setAttribute('aria-expanded', 'true');
+        setTimeout(() => document.getElementById('letter-wrap').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 90);
+      });
+      musicButton.addEventListener('click', async () => {
+        if (music.paused) {
+          try {
+            await music.play();
+            musicLabel.textContent = 'Pausar musiquita';
+            musicButton.setAttribute('aria-pressed', 'true');
+            note.textContent = '♫ Sonando bajito, como lucecitas en una noche de Navidad.';
+          } catch {
+            note.textContent = 'No se pudo cargar la melodía. Revisa tu conexión e inténtalo otra vez.';
+            announce('La musiquita no alcanzó a cargar. Intenta de nuevo en un momentico.');
+          }
+        } else {
+          music.pause();
+          musicLabel.textContent = 'Poner musiquita';
+          musicButton.setAttribute('aria-pressed', 'false');
+          note.textContent = 'La melodía queda en pausa; cuando quieras, vuelve a ponerla.';
+        }
+      });
+      music.addEventListener('ended', () => {
+        musicLabel.textContent = 'Poner musiquita';
+        musicButton.setAttribute('aria-pressed', 'false');
+      });
+      document.getElementById('share-button').addEventListener('click', async () => {
+        const data = { title: 'Para mi preciosota, Camis — Navidad', text: 'Una cartita navideña hecha con todo mi amor para Camis.', url: location.href };
+        try {
+          if (navigator.share) await navigator.share(data);
+          else if (navigator.clipboard && location.protocol === 'https:') {
+            await navigator.clipboard.writeText(location.href);
+            announce('¡Link copiado! Ya puedes mandárselo a Camis.');
+          } else announce('Copia el link de esta página y mándaselo a Camis.');
+        } catch (error) {
+          if (error.name !== 'AbortError') announce('Copia el link de esta página y mándaselo a Camis.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
