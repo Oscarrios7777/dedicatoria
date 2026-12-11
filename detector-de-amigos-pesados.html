@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="Un detector nada científico para descubrir quién es el más payasito del grupo.">
+  <title>Detector de amigos pesados — estudio dudoso</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #24354b;
+      --muted: #718196;
+      --blue: #4777a1;
+      --blue-light: #eaf3fa;
+      --red: #e36b71;
+      --yellow: #f4cb65;
+      --paper: #fffefa;
+      --line: #e2e8ee;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-rounded, "Trebuchet MS", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; background: #f3f6fa; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--ink); font-family: var(--sans);
+      background: radial-gradient(ellipse at 82% 10%, #daeaf7 0, transparent 29rem),
+        radial-gradient(ellipse at 12% 38%, #fff0ee 0, transparent 28rem),
+        linear-gradient(180deg, #f6f8fb, #f3f6fa 63%, #fffaf1);
+    }
+    button, input { font: inherit; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #6295bc; outline-offset: 3px; }
+    .page { width: min(960px, calc(100% - 32px)); margin: auto; padding: 20px 0 32px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 9px; color: #5a7898; font-size: 10px; font-weight: 900; letter-spacing: .17em; text-transform: uppercase; }
+    .seal { display: grid; width: 37px; height: 37px; place-items: center; border: 1px solid #d9e4ed; border-radius: 50%; background: #fff; font-size: 19px; box-shadow: 0 6px 16px #46576c10; }
+    .badge { padding: 8px 11px; border: 1px solid #e5e8eb; border-radius: 999px; color: #8a96a4; background: rgba(255,255,255,.62); font-size: 9px; }
+    .hero { padding: clamp(38px, 8vw, 74px) 4px 26px; text-align: center; }
+    .kicker { margin: 0 0 13px; color: #8a9aab; font-size: 9px; font-weight: 900; letter-spacing: .22em; text-transform: uppercase; }
+    h1 { max-width: 740px; margin: auto; font-family: var(--serif); font-size: clamp(45px, 8.8vw, 82px); font-weight: 400; letter-spacing: -.07em; line-height: .96; }
+    h1 span { display: block; color: var(--red); font-style: italic; }
+    .intro { max-width: 520px; margin: 19px auto 0; color: #738196; font-size: 14px; line-height: 1.8; }
+    .stamp { display: inline-flex; align-items: center; gap: 7px; margin-top: 17px; padding: 8px 12px; border: 1px dashed #e8b7b8; border-radius: 999px; color: #a06468; background: #fff8f7; font-size: 10px; font-weight: 800; transform: rotate(-1deg); }
+    .panel { width: min(100%, 690px); margin: 0 auto; padding: clamp(20px, 5vw, 36px); border: 1px solid #e1e7ed; border-radius: 26px; background: rgba(255,254,250,.92); box-shadow: 0 22px 60px rgba(41,61,82,.1), 0 2px 6px rgba(41,61,82,.04); }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 15px; border-bottom: 1px solid #edf0f2; }
+    .panel-title { margin: 0; color: #637b95; font-size: 9px; font-weight: 900; letter-spacing: .19em; text-transform: uppercase; }
+    .panel-dots { display: flex; gap: 5px; }
+    .panel-dots i { width: 7px; height: 7px; border-radius: 50%; background: #e59a97; }
+    .panel-dots i:nth-child(2) { background: #f1cf70; }
+    .panel-dots i:nth-child(3) { background: #9bc4a6; }
+    .scanner { display: grid; grid-template-columns: 152px 1fr; align-items: center; gap: clamp(18px, 4vw, 34px); padding: 24px 0 19px; }
+    .lens { position: relative; display: grid; width: 142px; height: 142px; margin: auto; place-items: center; border: 1px solid #d9e7f2; border-radius: 50%; background: radial-gradient(circle, #fff 0 48%, #edf5fa 49% 69%, #f9fbfd 70%); box-shadow: inset 0 0 0 8px #ffffffbd, 0 0 0 9px #f1f5f8; }
+    .lens::before, .lens::after { position: absolute; border: 1px dashed #c7d6e3; border-radius: 50%; content: ""; }
+    .lens::before { inset: 15px; }
+    .lens::after { inset: 27px; border-style: solid; border-color: #e0e7ed; }
+    .lens-emoji { position: relative; z-index: 1; font-size: 51px; filter: drop-shadow(0 5px 4px #24354b20); }
+    .lens.scan .lens-emoji { animation: wobble .3s ease-in-out infinite alternate; }
+    .lens.scan::before { animation: spin 2s linear infinite; border-color: #6c97bb; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes wobble { to { transform: rotate(8deg) scale(1.06); } }
+    .scan-copy { text-align: left; }
+    .scan-copy h2 { margin: 0 0 9px; font-family: var(--serif); font-size: clamp(23px, 4vw, 32px); font-weight: 400; letter-spacing: -.04em; }
+    .scan-copy p { margin: 0; color: #8490a0; font-size: 12px; line-height: 1.75; }
+    .name-label { display: block; margin: 18px 0 7px; color: #61758d; font-size: 10px; font-weight: 850; }
+    .name-row { display: flex; gap: 8px; }
+    .name-input { width: 100%; min-width: 0; height: 44px; padding: 0 13px; border: 1px solid #e1e7ed; border-radius: 12px; color: var(--ink); background: #fff; font-size: 13px; }
+    .name-input::placeholder { color: #b2bac3; }
+    .primary { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 0; border-radius: 12px; color: white; background: linear-gradient(135deg, #456e94, #668caf); box-shadow: 0 8px 18px #456e9430; cursor: pointer; font-size: 11px; font-weight: 900; transition: transform .18s ease, box-shadow .18s ease; }
+    .primary:hover { transform: translateY(-2px); box-shadow: 0 11px 23px #456e9440; }
+    .primary:active { transform: scale(.98); }
+    .primary:disabled { opacity: .6; cursor: progress; transform: none; }
+    .progress-wrap { display: none; margin-top: 16px; }
+    .progress-wrap.show { display: block; animation: appear .25s ease both; }
+    .progress-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 7px; color: #8b98a5; font-size: 10px; }
+    .track { height: 9px; overflow: hidden; border-radius: 99px; background: #eaf0f4; }
+    .fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #74a3c8, #e78584); transition: width .12s linear; }
+    .result { display: none; margin-top: 16px; padding: 20px; border: 1px solid #eddada; border-radius: 18px; background: linear-gradient(140deg, #fff9f6, #f4f8fb); }
+    .result.show { display: block; animation: appear .4s ease both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .result-top { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+    .result-label { margin: 0 0 4px; color: #9b8990; font-size: 8px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
+    .result h3 { margin: 0; font-family: var(--serif); font-size: clamp(23px, 4vw, 32px); font-weight: 400; }
+    .score { flex: 0 0 auto; padding: 8px 10px; border-radius: 12px; color: #ac575d; background: #ffe7e4; font-size: 16px; font-weight: 950; transform: rotate(3deg); }
+    .reason { margin: 12px 0 16px; color: #728096; font-size: 12px; line-height: 1.7; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .soft { min-height: 39px; padding: 0 13px; border: 1px solid #dfe6ec; border-radius: 11px; color: #61768d; background: rgba(255,255,255,.75); cursor: pointer; font-size: 10px; font-weight: 850; }
+    .soft:hover { background: #fff; }
+    .mission { width: min(100%, 690px); margin: 17px auto 0; padding: 19px 21px; border: 1px solid #e3e9ef; border-radius: 20px; background: rgba(255,255,255,.72); text-align: center; }
+    .mission p { margin: 0 0 11px; color: #8291a2; font-size: 10px; }
+    .mission-out { min-height: 28px; margin: 12px 0 0 !important; color: #526981 !important; font-family: var(--serif); font-size: 17px !important; line-height: 1.5; }
+    .mission .soft { min-height: 40px; }
+    .disclaimer { margin: 16px auto 0; color: #a0a9b3; font-size: 9px; text-align: center; }
+    .footer { margin-top: 24px; color: #a0a9b3; font-size: 10px; text-align: center; }
+    .toast { position: fixed; right: 18px; bottom: 18px; z-index: 20; max-width: calc(100% - 36px); padding: 12px 15px; border: 1px solid #e1e7ed; border-radius: 13px; color: #526981; background: #fffefa; box-shadow: 0 12px 34px #24354b24; font-size: 11px; opacity: 0; transform: translateY(10px); transition: .2s ease; pointer-events: none; }
+    .toast.on { opacity: 1; transform: translateY(0); }
+    .confetti { position: fixed; z-index: 30; left: var(--x); bottom: -20px; font-size: var(--size); pointer-events: none; animation: fly var(--time) ease-out forwards; }
+    @keyframes fly { 0% { opacity: 0; transform: translateY(0) rotate(0) scale(.7); } 10% { opacity: .9; } 100% { opacity: 0; transform: translateY(-78vh) rotate(var(--turn)) scale(1.25); } }
+    @media (max-width: 650px) {
+      .page { width: min(100% - 22px, 960px); padding-top: 13px; }
+      .brand { font-size: 8px; letter-spacing: .12em; }
+      .seal { width: 33px; height: 33px; }
+      .badge { max-width: 150px; font-size: 8px; text-align: center; }
+      .hero { padding: 44px 0 22px; }
+      .scanner { grid-template-columns: 1fr; gap: 22px; }
+      .lens { width: 126px; height: 126px; }
+      .lens-emoji { font-size: 45px; }
+      .scan-copy { text-align: center; }
+      .name-row { flex-direction: column; }
+      .name-row .primary { width: 100%; }
+      .result-top { align-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <div class="brand"><span class="seal" aria-hidden="true">🕵️</span><span>Laboratorio de amistades</span></div>
+      <div class="badge">Estudio dudoso desde 2026</div>
+    </header>
+
+    <section class="hero" aria-labelledby="title">
+      <p class="kicker">Una prueba totalmente poco seria</p>
+      <h1 id="title">El detector de <span>amigos pesados</span></h1>
+      <p class="intro">¿Quién del grupo se cree comediante profesional? Pon su nombre, inicia el análisis y deja que la ciencia inventada haga lo suyo.</p>
+      <div class="stamp"><span aria-hidden="true">⚠</span> 100% falsa · 200% divertida · 0% evidencia</div>
+    </section>
+
+    <section class="panel" aria-label="Prueba de amistad">
+      <div class="panel-top"><p class="panel-title">Análisis de sospechoso</p><span class="panel-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="scanner">
+        <div class="lens" id="lens" aria-hidden="true"><span class="lens-emoji" id="lensEmoji">🧐</span></div>
+        <div class="scan-copy">
+          <h2>¿Listos para el diagnóstico?</h2>
+          <p>Nuestro equipo de expertos (un pato, un perrito y alguien del grupo) evaluará las señales más sospechosas.</p>
+          <label class="name-label" for="friendName">Nombre del sospechoso <span>(opcional)</span></label>
+          <div class="name-row">
+            <input class="name-input" id="friendName" type="text" maxlength="30" autocomplete="off" placeholder="Ej.: el que siempre manda memes">
+            <button class="primary" id="scanButton" type="button">Iniciar análisis <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="progress-wrap" id="progressWrap" aria-live="polite">
+        <div class="progress-top"><span id="status">Calibrando el detector de chistes malos…</span><span id="percent">0%</span></div>
+        <div class="track" role="progressbar" aria-label="Análisis de amistad" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div>
+      </div>
+      <div class="result" id="result" aria-live="polite">
+        <div class="result-top">
+          <div><p class="result-label">Veredicto absolutamente inventado</p><h3 id="verdictName">Amigo bajo investigación</h3></div>
+          <div class="score" id="score">99%</div>
+        </div>
+        <p class="reason" id="reason"></p>
+        <div class="result-actions">
+          <button class="primary" id="confess" type="button">Acepto mi destino 😎</button>
+          <button class="soft" id="appeal" type="button">Apelar el veredicto</button>
+          <button class="soft" id="copyVerdict" type="button">Copiar acusación</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission" aria-labelledby="missionTitle">
+      <p id="missionTitle">¿Hace falta molestar un poquito más?</p>
+      <button class="soft" id="missionButton" type="button">Asignar una misión absurda ✦</button>
+      <p class="mission-out" id="missionOut" aria-live="polite">Aquí aparecerá una misión inofensiva para el payasito del grupo.</p>
+    </section>
+
+    <p class="disclaimer">Todo pasa dentro de esta página: no guarda ni envía nombres o información a ningún lado.</p>
+    <footer class="footer">Hecho para echar relajo con cariño. Si se ríe, funcionó. ♡</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const excuses = [
+        'Se ríe de su propio chiste antes de terminarlo y luego dice: “no, espera, ahí viene lo bueno”.',
+        'Manda un meme al grupo y cinco minutos después pregunta si ya lo vieron.',
+        'Dice “ya voy saliendo” mientras todavía está buscando qué ponerse.',
+        'Hace una broma malísima, pero la defiende como si fuera patrimonio cultural.',
+        'Usa “una última cosa” y procede a mandar otros siete mensajes.',
+        'Se roba una papita y luego pregunta quién pidió papitas.'
+      ];
+      const missions = [
+        'Misión: mandar un audio de dos segundos diciendo “pi pi” con total seriedad.',
+        'Misión: reaccionar al próximo meme con una reseña de crítico de cine.',
+        'Misión: mandar un sticker dramático y no explicar nada por 30 segundos.',
+        'Misión: decir “procedo a hacer el ridículo” antes del próximo chiste.',
+        'Misión: escribir “confirmo que soy el payasito del grupo” con elegancia.',
+        'Misión: invitar al grupo a algo rico para apelar el veredicto.'
+      ];
+      let timer = null;
+      let toastTimer = null;
+      let lastMission = -1;
+      const $ = id => document.getElementById(id);
+
+      function toast(message) {
+        $('toast').textContent = message;
+        $('toast').classList.add('on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2400);
+      }
+      function confetti() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const bits = ['✦', '♡', '😂', '🐾', '🎉'];
+        for (let i = 0; i < 18; i++) {
+          const bit = document.createElement('span');
+          bit.className = 'confetti';
+          bit.setAttribute('aria-hidden', 'true');
+          bit.textContent = bits[Math.floor(Math.random() * bits.length)];
+          bit.style.setProperty('--x', `${3 + Math.random() * 94}%`);
+          bit.style.setProperty('--size', `${13 + Math.random() * 16}px`);
+          bit.style.setProperty('--time', `${1.7 + Math.random() * 1.4}s`);
+          bit.style.setProperty('--turn', `${-55 + Math.random() * 110}deg`);
+          document.body.appendChild(bit);
+          setTimeout(() => bit.remove(), 3300);
+        }
+      }
+      function startScan() {
+        if (timer) clearInterval(timer);
+        $('result').classList.remove('show');
+        $('progressWrap').classList.add('show');
+        $('scanButton').disabled = true;
+        $('scanButton').textContent = 'Analizando…';
+        $('lens').classList.add('scan');
+        $('lensEmoji').textContent = '🔎';
+        const bar = $('fill');
+        const label = $('status');
+        const value = $('percent');
+        const progressBar = document.querySelector('[role="progressbar"]');
+        let progress = 0;
+        timer = setInterval(() => {
+          progress = Math.min(progress + 4 + Math.floor(Math.random() * 8), 100);
+          bar.style.width = `${progress}%`;
+          value.textContent = `${progress}%`;
+          progressBar.setAttribute('aria-valuenow', String(progress));
+          if (progress > 22) label.textContent = 'Contando chistes repetidos…';
+          if (progress > 51) label.textContent = 'Midiendo el volumen de los audios…';
+          if (progress > 78) label.textContent = 'Consultando al comité de payasitos…';
+          if (progress >= 100) {
+            clearInterval(timer); timer = null;
+            $('lens').classList.remove('scan');
+            $('lensEmoji').textContent = '🤡';
+            $('scanButton').disabled = false;
+            $('scanButton').innerHTML = 'Analizar otra vez <span aria-hidden="true">↻</span>';
+            label.textContent = 'Diagnóstico concluido (más o menos)…';
+            const name = $('friendName').value.trim().slice(0, 30) || 'Tu amigo';
+            const score = 91 + Math.floor(Math.random() * 9);
+            $('verdictName').textContent = `${name}: payasito certificado`;
+            $('score').textContent = `${score}%`;
+            $('reason').textContent = `Resultado: ${excuses[Math.floor(Math.random() * excuses.length)]} La evaluación no tiene validez científica, pero sí mucha confianza.`;
+            $('result').classList.add('show');
+            $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            confetti();
+          }
+        }, 85);
+      }
+      $('scanButton').addEventListener('click', startScan);
+      $('friendName').addEventListener('keydown', event => { if (event.key === 'Enter') startScan(); });
+      $('appeal').addEventListener('click', () => {
+        $('reason').textContent = 'La apelación fue revisada por un comité integrado por dos patitos y una persona que tampoco leyó el informe. Se confirma el diagnóstico: payasito, pero querido.';
+        toast('Apelación denegada por exceso de chistes 😌');
+      });
+      $('confess').addEventListener('click', () => {
+        $('reason').textContent = 'Confesión registrada en el acta imaginaria. El grupo acepta tus disculpas y solicita memes de calidad moderada.';
+        toast('Caso cerrado: culpable de hacer reír 😎');
+        confetti();
+      });
+      $('copyVerdict').addEventListener('click', async () => {
+        const text = `${$('verdictName').textContent} — ${$('score').textContent}. ${$('reason').textContent}`;
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+          else {
+            const field = document.createElement('textarea'); field.value = text;
+            field.style.position = 'fixed'; field.style.opacity = '0';
+            document.body.appendChild(field); field.select(); document.execCommand('copy'); field.remove();
+          }
+          toast('¡Acusación copiada! Ve a molestar al grupo.');
+        } catch (_) { toast(text); }
+      });
+      $('missionButton').addEventListener('click', () => {
+        let pick = Math.floor(Math.random() * missions.length);
+        if (missions.length > 1) while (pick === lastMission) pick = Math.floor(Math.random() * missions.length);
+        lastMission = pick;
+        $('missionOut').textContent = missions[pick];
+        confetti();
+      });
+    })();
+  </script>
+</body>
+</html>
