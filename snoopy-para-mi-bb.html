@@ -8,8 +8,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Un rinconcito para mi amor — Snoopy">
   <meta property="og:description" content="Una pequeña sorpresa hecha con todo mi amor, para la mujer que hace más bonito cada día.">
-  <meta property="og:url" content="https://oscarrios7777.github.io/dedicatoria/snoopy-para-mi-esposa.html">
-  <link rel="canonical" href="https://oscarrios7777.github.io/dedicatoria/snoopy-para-mi-esposa.html">
+  <meta property="og:url" content="https://oscarrios7777.github.io/dedicatoria/snoopy-para-mi-bb.html">
+  <link rel="canonical" href="https://oscarrios7777.github.io/dedicatoria/snoopy-para-mi-bb.html">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
   <title>Un rinconcito para mi amor — Snoopy</title>
   <style>
@@ -116,6 +116,31 @@
     .memory-icon { display: grid; width: 35px; height: 35px; margin-bottom: 13px; place-items: center; border-radius: 12px; background: white; box-shadow: 0 3px 10px #364b6310; font-size: 17px; }
     .memory h3 { margin: 0 0 7px; font-family: var(--serif); font-size: 18px; font-weight: 400; }
     .memory p { margin: 0; color: #8390a0; font-size: 11px; line-height: 1.65; }
+    .snoopy-club { position: relative; overflow: hidden; padding: clamp(20px, 4vw, 34px); border: 1px solid #e4eaf0; border-radius: 25px; background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(239,246,251,.92)); box-shadow: 0 14px 38px rgba(42,62,83,.055); }
+    .snoopy-club::before { position: absolute; top: 13px; right: 18px; color: #d7e5f0; font-size: 32px; content: "🐾"; transform: rotate(16deg); }
+    .snoopy-club .section-head { position: relative; z-index: 1; }
+    .snoopy-stories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .snoopy-card { display: flex; min-height: 236px; flex-direction: column; align-items: flex-start; padding: 17px; border: 1px solid #e4e8ec; border-radius: 19px; cursor: pointer; text-align: left; background: #fffefa; box-shadow: 0 8px 18px rgba(44,64,84,.045); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .snoopy-card:hover { transform: translateY(-4px) rotate(-.4deg); border-color: #cddbe7; box-shadow: 0 13px 25px rgba(44,64,84,.09); }
+    .snoopy-card:active { transform: scale(.985); }
+    .snoopy-art { display: grid; width: 100%; height: 94px; margin-bottom: 12px; place-items: center; overflow: hidden; border-radius: 14px; background: linear-gradient(135deg, #edf5fa, #fff5f2); }
+    .doghouse { position: relative; width: 78px; height: 76px; }
+    .doghouse-roof { position: absolute; top: 4px; left: 3px; width: 72px; height: 41px; border: 2px solid #c45e62; background: #e97b7d; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    .doghouse-body { position: absolute; right: 9px; bottom: 0; left: 9px; height: 43px; border: 2px solid #d26d70; border-top: 0; border-radius: 2px 2px 9px 9px; background: #f19892; }
+    .doghouse-door { position: absolute; bottom: 0; left: 27px; width: 23px; height: 29px; border-radius: 13px 13px 0 0; background: #456987; }
+    .doghouse-heart { position: absolute; top: 38px; right: 15px; z-index: 1; color: #fff3e6; font-size: 13px; }
+    .woodstock-art { color: #d9a92c; font-size: 53px; filter: drop-shadow(0 5px 4px #aa841a26); transition: transform .3s ease; }
+    .woodstock-card:hover .woodstock-art { transform: translateY(-5px) rotate(-7deg); }
+    .dance-stage { display: flex; align-items: center; justify-content: center; gap: 11px; color: #d88b92; font-size: 20px; }
+    .dancer { display: inline-block; font-size: 43px; transform-origin: 50% 76%; }
+    .dance-stage.dancing .dancer { animation: snoopy-dance .42s ease-in-out 4 alternate; }
+    .dance-stage.dancing .dance-note { animation: note-pop .48s ease-in-out 3 alternate; }
+    @keyframes snoopy-dance { from { transform: rotate(-14deg) translateY(0); } to { transform: rotate(14deg) translateY(-9px); } }
+    @keyframes note-pop { from { transform: translateY(4px) rotate(-8deg); } to { transform: translateY(-7px) rotate(12deg); } }
+    .snoopy-card .peanuts-tag { margin: 0 0 6px; color: #8c9bab; font-size: 8px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    .snoopy-card h3 { margin: 0 0 6px; color: #384e66; font-family: var(--serif); font-size: 18px; font-weight: 400; }
+    .snoopy-card p { margin: 0; color: #7e8c9c; font-size: 11px; line-height: 1.6; }
+    .snoopy-tap { margin-top: auto; padding-top: 11px; color: #c56c72; font-size: 10px; font-weight: 850; }
     .closing { position: relative; overflow: hidden; margin-top: 39px; padding: clamp(27px, 5vw, 45px); border: 1px solid #dfe7ef; border-radius: 24px; background: linear-gradient(120deg, rgba(231,241,249,.9), rgba(255,248,244,.94)); text-align: center; }
     .closing::before, .closing::after { position: absolute; color: rgba(224,104,112,.14); font-size: 82px; content: "♡"; }
     .closing::before { top: -24px; left: 4%; transform: rotate(-15deg); }
@@ -157,6 +182,12 @@
       .memory { min-height: 116px; }
       .memory-icon { float: left; margin: 0 13px 5px 0; }
       .memory p { clear: both; }
+      .snoopy-stories { grid-template-columns: 1fr; }
+      .snoopy-card { min-height: 0; display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 0 13px; }
+      .snoopy-art { grid-row: span 4; height: 92px; margin: 0; }
+      .snoopy-card .peanuts-tag, .snoopy-card h3, .snoopy-card p, .snoopy-tap { grid-column: 2; }
+      .snoopy-card .peanuts-tag { align-self: end; }
+      .snoopy-tap { align-self: end; padding-top: 8px; }
       .closing { margin-top: 28px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -255,6 +286,33 @@
       </div>
     </section>
 
+    <section class="section snoopy-club" aria-labelledby="clubTitulo">
+      <div class="section-head">
+        <div><p class="section-kicker">El club de Snoopy & Woodstock</p><h2 id="clubTitulo">Un poquito más de su mundo</h2></div>
+        <p class="section-sub">Toca cada tarjeta: la casita guarda un secreto, Woodstock trae recaditos y Snoopy tiene un bailecito para ti.</p>
+      </div>
+      <div class="snoopy-stories">
+        <button class="snoopy-card" id="houseButton" type="button" aria-expanded="false">
+          <span class="snoopy-art" aria-hidden="true"><span class="doghouse"><span class="doghouse-roof"></span><span class="doghouse-body"></span><span class="doghouse-door"></span><span class="doghouse-heart">♡</span></span></span>
+          <span class="peanuts-tag">El hogar de Snoopy</span><h3>La casita roja</h3>
+          <p id="houseMessage" aria-live="polite">Dicen que aquí se guarda una sorpresa pequeñita…</p>
+          <span class="snoopy-tap" id="houseHint">Toca para descubrir ♡</span>
+        </button>
+        <button class="snoopy-card woodstock-card" id="woodstockButton" type="button">
+          <span class="snoopy-art" aria-hidden="true"><span class="woodstock-art">🐤</span></span>
+          <span class="peanuts-tag">Un recadito de su amiguito</span><h3>Woodstock te escribió</h3>
+          <p id="woodstockMessage" aria-live="polite">¡Pío, pío! Woodstock tiene algo bonito que decirte.</p>
+          <span class="snoopy-tap">Toca para leer ♡</span>
+        </button>
+        <button class="snoopy-card" id="danceButton" type="button" aria-label="Tocar para ver el bailecito de Snoopy">
+          <span class="snoopy-art dance-stage" id="danceStage" aria-hidden="true"><span class="dance-note">♪</span><span class="dancer">🐶</span><span class="dance-note">♫</span></span>
+          <span class="peanuts-tag">Un clásico del buen humor</span><h3>El bailecito de Snoopy</h3>
+          <p>Dale un toquecito y que empiece la mini fiesta en nuestro rinconcito.</p>
+          <span class="snoopy-tap">¡Que suene la alegría! ✦</span>
+        </button>
+      </div>
+    </section>
+
     <section class="closing" aria-labelledby="finalTitulo">
       <p>Mi final favorito</p>
       <h2 id="finalTitulo">Que nunca nos falten abrazos.</h2>
@@ -333,6 +391,40 @@
       });
       document.getElementById('sendHug').addEventListener('click', sendHug);
       document.getElementById('finalHug').addEventListener('click', sendHug);
+      const houseButton = document.getElementById('houseButton');
+      const houseMessage = document.getElementById('houseMessage');
+      const houseHint = document.getElementById('houseHint');
+      const houseSecret = 'Snoopy dice que la casita es aún más bonita cuando se llena de amor… igualito que mi vida desde que estás tú.';
+      houseButton.addEventListener('click', () => {
+        const open = houseButton.getAttribute('aria-expanded') !== 'true';
+        houseButton.setAttribute('aria-expanded', String(open));
+        houseMessage.textContent = open ? houseSecret : 'Dicen que aquí se guarda una sorpresa pequeñita…';
+        houseHint.textContent = open ? 'La casita queda abierta para ti ♡' : 'Toca para descubrir ♡';
+        if (open) { confetti(6); showToast('¡Snoopy te guardó un mensajito en su casita! 🏠'); }
+      });
+      const woodstockNotes = [
+        '¡Pío, pío! Snoopy y yo sabemos que eres la persona más especial de este rinconcito.',
+        '¡Pío! Este pajarito vino a recordarte que te quieren con todo el corazón.',
+        '¡Pío, pío! Te mandamos una lluvia de ternura, patitas y abrazos.'
+      ];
+      let woodstockIndex = -1;
+      document.getElementById('woodstockButton').addEventListener('click', () => {
+        woodstockIndex = (woodstockIndex + 1) % woodstockNotes.length;
+        document.getElementById('woodstockMessage').textContent = woodstockNotes[woodstockIndex];
+        confetti(7);
+        showToast('¡Woodstock dejó otro recadito amarillo! 🐤');
+      });
+      let danceTimer;
+      document.getElementById('danceButton').addEventListener('click', () => {
+        const stage = document.getElementById('danceStage');
+        stage.classList.remove('dancing');
+        void stage.offsetWidth;
+        stage.classList.add('dancing');
+        confetti(12);
+        showToast('¡Snoopy está bailando para ti! 🐾');
+        clearTimeout(danceTimer);
+        danceTimer = setTimeout(() => stage.classList.remove('dancing'), 1900);
+      });
       async function sharePage() {
         const text = 'Te hice una sorpresita con Snoopy y todo mi amor ♡ ' + window.location.href;
         try {
