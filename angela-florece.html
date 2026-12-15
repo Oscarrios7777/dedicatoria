@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08070c">
+  <meta name="description" content="Un florecimiento de partículas hecho para Angela.">
+  <title>Angela florece</title>
+  <style>
+    :root { color-scheme: dark; --pink: #ff91be; --soft-pink: #ffc7df; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #08070c; }
+    body { font-family: Georgia, "Times New Roman", serif; }
+    #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    .vignette {
+      position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 48%, transparent 27%, rgba(6,5,10,.2) 67%, rgba(4,3,7,.83) 130%),
+                  linear-gradient(180deg, rgba(6,5,10,.28), transparent 25%, transparent 76%, rgba(5,4,8,.72));
+    }
+    .start-button {
+      position: fixed;
+      z-index: 3;
+      left: 50%;
+      bottom: max(27px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      min-width: 205px;
+      min-height: 53px;
+      padding: 0 24px;
+      border: 1px solid rgba(255, 192, 217, .63);
+      border-radius: 999px;
+      color: #fff4fa;
+      background: rgba(34, 14, 28, .68);
+      box-shadow: 0 0 28px rgba(245, 103, 165, .22), inset 0 0 16px rgba(255, 190, 219, .08);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      font: 600 .92rem/1 Georgia, "Times New Roman", serif;
+      letter-spacing: .09em;
+      cursor: pointer;
+      transition: background .25s ease, box-shadow .25s ease, transform .25s ease, border-color .25s ease;
+    }
+    .start-button:hover:not(:disabled) {
+      transform: translateX(-50%) translateY(-2px);
+      border-color: #ffe0ed;
+      background: rgba(86, 30, 62, .82);
+      box-shadow: 0 0 38px rgba(245, 103, 165, .4), inset 0 0 19px rgba(255, 190, 219, .13);
+    }
+    .start-button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .start-button:disabled { cursor: default; opacity: .78; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 520px) {
+      .start-button { min-width: 190px; min-height: 50px; font-size: .88rem; bottom: max(21px, env(safe-area-inset-bottom)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .start-button { transition: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <button class="start-button" id="bloomButton" type="button" aria-label="Iniciar el florecimiento para Angela">✧ Hacer florecer ✧</button>
+  <p class="sr-only" id="liveMessage" aria-live="polite">Una sorpresa de flores para Angela.</p>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('scene');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const button = document.getElementById('bloomButton');
+      const liveMessage = document.getElementById('liveMessage');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let particles = [];
+      let stars = [];
+      let branches = [];
+      let bloomStartedAt = 0;
+      let blooming = false;
+      let bloomed = false;
+      let animationFrame = 0;
+      let resizeTimer;
+      let lastTime = 0;
+
+      const rand = (min, max) => min + Math.random() * (max - min);
+      const smooth = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+      const easeOut = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
+
+      function resize() {
+        const oldWidth = width || window.innerWidth;
+        const oldHeight = height || window.innerHeight;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const sx = width / oldWidth;
+        const sy = height / oldHeight;
+        if (particles.length) {
+          for (const p of particles) { p.x *= sx; p.y *= sy; p.tx *= sx; p.ty *= sy; }
+        }
+        createStars();
+        branches = makeBranches();
+      }
+
+      function createStars() {
+        const amount = Math.min(100, Math.floor(width * height / 9000));
+        stars = Array.from({ length: amount }, () => ({
+          x: Math.random() * width, y: Math.random() * height,
+          r: rand(.35, 1.35), phase: rand(0, Math.PI * 2), alpha: rand(.12, .55)
+        }));
+      }
+
+      function makeBranches() {
+        const cx = width * .5;
+        const ground = height * .79;
+        const branchList = [];
+        const vertical = Math.min(height * .31, width * .64);
+        function grow(x, y, length, angle, depth, thickness) {
+          if (depth <= 0 || length < 5) return;
+          const jitter = rand(-.12, .12);
+          const a = angle + jitter;
+          const ex = x + Math.cos(a) * length;
+          const ey = y + Math.sin(a) * length;
+          branchList.push({ x1: x, y1: y, x2: ex, y2: ey, depth, thickness });
+          if (depth > 1) {
+            const spread = depth > 4 ? .48 : .66;
+            grow(ex, ey, length * rand(.67, .78), a - spread * rand(.75, 1.12), depth - 1, thickness * .72);
+            grow(ex, ey, length * rand(.65, .78), a + spread * rand(.75, 1.12), depth - 1, thickness * .72);
+            if (depth > 4 && Math.random() > .2) grow(ex, ey, length * .53, a + rand(-.18, .18), depth - 2, thickness * .55);
+          }
+        }
+        grow(cx, ground, vertical * .43, -Math.PI / 2, 7, Math.max(2, Math.min(8, width * .018)));
+        return branchList;
+      }
+
+      function addTarget(tx, ty, color, size, delay, group = 'petal') {
+        const startX = width * .5 + rand(-24, 24);
+        const startY = height * .74 + rand(-18, 18);
+        particles.push({ x: startX, y: startY, sx: startX, sy: startY, tx, ty, color, size, delay, group, drift: rand(-1.6, 1.6), phase: rand(0, 6.28), twinkle: rand(.55, 1) });
+      }
+
+      function makePetalTargets() {
+        const colors = ['#ff83b3', '#ff9ec4', '#ffc2d8', '#ffd5e2', '#eb6caa', '#fff0f5', '#f4a5cf'];
+        const mobile = width < 600;
+        const centerX = width * .5;
+        const centerY = height * (mobile ? .385 : .405);
+        const canopyRx = Math.min(width * (mobile ? .44 : .37), height * .34);
+        const canopyRy = Math.min(height * (mobile ? .235 : .28), width * .64);
+        const clusters = mobile ? 24 : 31;
+        for (let c = 0; c < clusters; c++) {
+          const angle = (c / clusters) * Math.PI * 2 + rand(-.18, .18);
+          const radial = Math.sqrt(Math.random()) * .88;
+          const cx = centerX + Math.cos(angle) * canopyRx * radial;
+          const cy = centerY + Math.sin(angle) * canopyRy * radial;
+          const spreadX = rand(mobile ? 13 : 19, mobile ? 38 : 58);
+          const spreadY = spreadX * rand(.55, .95);
+          const amount = mobile ? rand(42, 82) : rand(55, 105);
+          for (let i = 0; i < amount; i++) {
+            const a = Math.random() * Math.PI * 2;
+            const r = Math.sqrt(Math.random());
+            const tx = cx + Math.cos(a) * spreadX * r;
+            const ty = cy + Math.sin(a) * spreadY * r;
+            const size = rand(.65, 2.45);
+            addTarget(tx, ty, colors[Math.floor(Math.random() * colors.length)], size, rand(0, 2.25));
+          }
+        }
+        // Dispersed glowing specks fill the canopy and give the blossoms their particle-cloud silhouette.
+        const specks = mobile ? 640 : 980;
+        for (let i = 0; i < specks; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const r = Math.sqrt(Math.random()) * .96;
+          const tx = centerX + Math.cos(a) * canopyRx * r;
+          const ty = centerY + Math.sin(a) * canopyRy * r;
+          const edge = Math.pow(r, 2);
+          const color = Math.random() < .16 ? '#fff1f6' : colors[Math.floor(Math.random() * colors.length)];
+          addTarget(tx, ty, color, rand(.45, 1.55), rand(.15, 2.55) + edge * .55, 'speck');
+        }
+        // A few petals float just beyond the crown, as if the bloom has started to drift.
+        const loose = mobile ? 110 : 180;
+        for (let i = 0; i < loose; i++) {
+          const side = Math.random() < .5 ? -1 : 1;
+          const tx = centerX + side * rand(canopyRx * .65, canopyRx * 1.2);
+          const ty = centerY + rand(-canopyRy * .78, canopyRy * 1.18);
+          addTarget(tx, ty, colors[Math.floor(Math.random() * colors.length)], rand(.7, 2.1), rand(.7, 3.1), 'loose');
+        }
+      }
+
+      function makeNameTargets() {
+        const off = document.createElement('canvas');
+        const octx = off.getContext('2d', { willReadFrequently: true });
+        const fontSize = Math.max(48, Math.min(width * .19, height * .095, 96));
+        octx.font = `italic 600 ${fontSize}px Georgia, "Times New Roman", serif`;
+        const textWidth = Math.ceil(octx.measureText('Angela').width) + 32;
+        off.width = textWidth;
+        off.height = Math.ceil(fontSize * 1.65);
+        octx.font = `italic 600 ${fontSize}px Georgia, "Times New Roman", serif`;
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillStyle = '#fff4fa';
+        octx.fillText('Angela', off.width / 2, off.height / 2 + 1);
+        const data = octx.getImageData(0, 0, off.width, off.height).data;
+        const step = Math.max(4, Math.round(fontSize / 14));
+        const nameTargets = [];
+        for (let y = 0; y < off.height; y += step) {
+          for (let x = 0; x < off.width; x += step) {
+            const alpha = data[(y * off.width + x) * 4 + 3];
+            if (alpha > 75 && Math.random() > .12) nameTargets.push({ x, y });
+          }
+        }
+        const centerY = height * (width < 600 ? .415 : .435);
+        const centerX = width / 2;
+        const startX = centerX;
+        const startY = height * .8;
+        for (const point of nameTargets) {
+          addTarget(centerX - off.width / 2 + point.x, centerY - off.height / 2 + point.y, Math.random() < .24 ? '#fff2f7' : '#ffd7e8', rand(1.1, 2.1), rand(1.65, 2.55), 'name');
+        }
+      }
+
+      function triggerBloom() {
+        if (blooming) return;
+        particles = [];
+        makePetalTargets();
+        makeNameTargets();
+        bloomStartedAt = performance.now();
+        blooming = true;
+        bloomed = false;
+        button.disabled = true;
+        button.textContent = 'Floreciendo…';
+        liveMessage.textContent = 'Angela, tu flor está floreciendo.';
+        if (!animationFrame) animationFrame = requestAnimationFrame(render);
+      }
+
+      function drawBackground(now) {
+        ctx.fillStyle = '#08070c';
+        ctx.fillRect(0, 0, width, height);
+        const glow = ctx.createRadialGradient(width * .5, height * .43, 0, width * .5, height * .43, Math.max(width, height) * .67);
+        glow.addColorStop(0, bloomed ? 'rgba(86, 25, 66, .28)' : 'rgba(69, 26, 57, .16)');
+        glow.addColorStop(.42, 'rgba(34, 17, 38, .12)');
+        glow.addColorStop(1, 'rgba(3, 3, 8, .1)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+        for (const star of stars) {
+          const pulse = .55 + .45 * Math.sin(now / 1200 + star.phase);
+          ctx.globalAlpha = star.alpha * pulse;
+          ctx.fillStyle = '#fbe0ec';
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function drawBranches(progress) {
+        if (progress <= .02) return;
+        const treeStartY = height * .79;
+        const treeStartX = width * .5;
+        const grow = smooth(Math.min(1, progress / 1.8));
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        for (const branch of branches) {
+          const branchProgress = Math.max(0, Math.min(1, (grow * 1.15) - (7 - branch.depth) * .11));
+          if (branchProgress <= 0) continue;
+          const gradient = ctx.createLinearGradient(branch.x1, branch.y1, branch.x2, branch.y2);
+          gradient.addColorStop(0, 'rgba(176, 104, 133, .92)');
+          gradient.addColorStop(1, 'rgba(240, 157, 187, .75)');
+          ctx.strokeStyle = gradient;
+          ctx.lineWidth = Math.max(.7, branch.thickness * (width < 600 ? .68 : .82));
+          ctx.shadowColor = 'rgba(255, 123, 177, .3)';
+          ctx.shadowBlur = branch.depth > 4 ? 8 : 4;
+          ctx.beginPath();
+          ctx.moveTo(branch.x1, branch.y1);
+          ctx.lineTo(branch.x1 + (branch.x2 - branch.x1) * branchProgress, branch.y1 + (branch.y2 - branch.y1) * branchProgress);
+          ctx.stroke();
+        }
+        // A softly lit trunk ties the crown together.
+        const trunkHeight = Math.min(height * .27, width * .58) * grow;
+        ctx.shadowBlur = 18;
+        ctx.strokeStyle = 'rgba(220, 151, 175, .42)';
+        ctx.lineWidth = Math.max(2, Math.min(6, width * .012));
+        ctx.beginPath();
+        ctx.moveTo(treeStartX, treeStartY);
+        ctx.bezierCurveTo(treeStartX - width * .025, treeStartY - trunkHeight * .32, treeStartX + width * .035, treeStartY - trunkHeight * .73, treeStartX - width * .004, treeStartY - trunkHeight);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function render(now) {
+        animationFrame = 0;
+        if (!lastTime) lastTime = now;
+        lastTime = now;
+        drawBackground(now);
+        let elapsed = blooming ? (now - bloomStartedAt) / 1000 : 0;
+        if (blooming || bloomed) drawBranches(bloomed ? 5.3 : elapsed);
+        if (blooming || bloomed) {
+          const t = blooming ? elapsed : 6;
+          for (const p of particles) {
+            const localT = (t - p.delay) / (p.group === 'name' ? .9 : 1.35);
+            const mix = easeOut(localT);
+            const flutter = t > p.delay ? Math.sin(t * 1.6 + p.phase) * (p.group === 'name' ? .25 : p.group === 'loose' ? 2.4 : .65) : 0;
+            p.x = p.sx + (p.tx - p.sx) * mix + flutter;
+            p.y = p.sy + (p.ty - p.sy) * mix + (p.group === 'loose' ? Math.sin(t * .8 + p.phase) * 2 : 0);
+            const fadeIn = Math.min(1, Math.max(0, localT * 1.7));
+            const flicker = .76 + .24 * Math.sin(now / 280 + p.phase);
+            ctx.globalAlpha = fadeIn * flicker * p.twinkle;
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = p.group === 'name' ? 11 : p.group === 'speck' ? 4 : 7;
+            const size = p.size * (p.group === 'name' ? 1 : .85 + .15 * flicker);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          const nameProgress = smooth((t - 2.25) / 1.2);
+          if (nameProgress > 0) {
+            const fontSize = Math.max(48, Math.min(width * .19, height * .095, 96));
+            ctx.globalAlpha = nameProgress * .9;
+            ctx.font = `italic 600 ${fontSize}px Georgia, "Times New Roman", serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#fff3f8';
+            ctx.shadowColor = '#ff83bd';
+            ctx.shadowBlur = 18;
+            ctx.fillText('Angela', width / 2, height * (width < 600 ? .415 : .435));
+          }
+          ctx.globalAlpha = 1;
+          ctx.shadowBlur = 0;
+          // A few large, soft sakura petals drift at the edges after the crown has settled.
+          if (t > 2.6) {
+            for (let i = 0; i < 9; i++) {
+              const phase = now / (2100 + i * 90) + i * 2.7;
+              const x = width * (.12 + ((i * .213 + .12) % .76)) + Math.sin(phase) * 14;
+              const y = height * (.27 + ((phase * .19 + i * .17) % .43));
+              drawFloatingPetal(x, y, 3 + (i % 3), phase);
+            }
+          }
+        }
+        if (blooming && elapsed >= 5.3) {
+          blooming = false;
+          bloomed = true;
+          button.disabled = false;
+          button.textContent = '✧ Volver a florecer ✧';
+          liveMessage.textContent = 'Angela, la flor ya floreció con tu nombre.';
+        }
+        if (blooming || bloomed || !reducedMotion) animationFrame = requestAnimationFrame(render);
+      }
+
+      function drawFloatingPetal(x, y, size, angle) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle * .4);
+        ctx.globalAlpha = .38;
+        ctx.fillStyle = '#ff9ec4';
+        ctx.shadowColor = '#ff81b5';
+        ctx.shadowBlur = 9;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, size * .65, size * 1.45, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      button.addEventListener('click', triggerBloom);
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 100);
+      });
+      resize();
+      animationFrame = requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
