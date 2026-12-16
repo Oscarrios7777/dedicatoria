@@ -106,7 +106,13 @@
     .art-svg { position: relative; width: 100%; max-width: 250px; filter: drop-shadow(0 18px 28px rgba(0,0,0,.23)); animation: art-breathe 5s ease-in-out infinite; }
     .art-card.snoopy-scene { padding: 9px; }
     .art-card.snoopy-scene .art-svg { max-width: 300px; }
-    .snoopy-image { display: block; width: 100%; height: auto; }
+    .snoopy-image, .theme-image { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 35px; }
+    .theme-image { aspect-ratio: 1; filter: saturate(1.04) contrast(1.03); }
+    .gift-scene { position: relative; width: 92%; aspect-ratio: 1; display: grid; place-items: center; perspective: 850px; filter: drop-shadow(0 22px 20px rgba(0,0,0,.3)); }
+    .gift-scene::before { content: ""; position: absolute; width: 63%; height: 42%; bottom: 15%; border-radius: 10px 10px 17px 17px; background: linear-gradient(135deg, #fffaf1 0 44%, #f3d5dc 45% 56%, #fff6ef 57%); box-shadow: inset -18px -18px 24px rgba(160,75,93,.14), inset 12px 12px 20px rgba(255,255,255,.65), 0 18px 20px rgba(0,0,0,.25); transform: rotateX(8deg) rotateZ(-5deg); }
+    .gift-scene::after { content: ""; position: absolute; width: 55%; height: 12%; bottom: 52%; border-radius: 8px; background: linear-gradient(90deg, #b93d6b, #f08faf 50%, #b93d6b); box-shadow: 0 5px 12px rgba(0,0,0,.2); transform: rotateZ(-5deg); }
+    .gift-bow { position: absolute; z-index: 2; bottom: 54%; width: 22%; height: 22%; border-radius: 70% 20% 70% 20%; background: linear-gradient(135deg, #ffb3c7, #bd3e6f); box-shadow: 16px 2px 0 -2px #e47799, -16px 2px 0 -2px #e47799, 0 6px 12px rgba(0,0,0,.2); transform: rotate(45deg); }
+    .gift-scene span { position: absolute; z-index: 3; bottom: 45%; width: 13px; height: 13px; border-radius: 50%; background: #f8d891; box-shadow: 0 0 14px #f8d891; }
     @keyframes art-breathe { 50% { transform: translateY(-7px) rotate(-1deg); } }
     .art-caption { position: absolute; z-index: 2; bottom: 3px; left: 50%; width: max-content; max-width: 85%; transform: translateX(-50%); padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: rgba(8,17,13,.72); backdrop-filter: blur(10px); font: 600 .65rem/1 Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
     .art-caption b { color: var(--accent); font-weight: 700; }
@@ -147,6 +153,10 @@
     .month-card.active { border-color: color-mix(in srgb, var(--accent) 72%, transparent); background: color-mix(in srgb, var(--accent) 11%, rgba(255,255,255,.03)); box-shadow: inset 0 0 18px color-mix(in srgb, var(--accent) 6%, transparent), 0 0 24px var(--glow); }
     .month-number { display: flex; align-items: center; justify-content: space-between; color: var(--accent); font: 700 .58rem/1 Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
     .month-number span:last-child { font-size: .82rem; letter-spacing: 0; }
+    .month-thumb { display: block; width: 28px; height: 28px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent); border-radius: 9px; background: rgba(255,255,255,.08); }
+    .month-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .thumb-gift { background: radial-gradient(circle at 50% 35%, #ffd1dd 0 18%, transparent 19%), linear-gradient(135deg, #fff5f1 0 44%, #d85c81 45% 57%, #fff5f1 58%); box-shadow: inset -4px -4px 7px rgba(120,35,67,.25); }
+
     .month-name { margin-top: 13px; color: var(--ink); font-size: .97rem; line-height: 1.2; }
     .month-theme { margin-top: 6px; color: var(--muted); font: .65rem/1.35 Arial, sans-serif; }
     .month-date { position: absolute; right: 12px; bottom: 11px; color: rgba(244,233,211,.46); font: .58rem/1 Arial, sans-serif; letter-spacing: .08em; }
@@ -303,18 +313,18 @@
       const startYear = 2026, startMonth = 10, anniversaryDay = 22;
       const startDate = new Date(startYear, startMonth, anniversaryDay, 0, 0, 0);
       const themes = [
-        { id:'snoopy', name:'Snoopy en invierno', short:'Snoopy', icon:'❄', color:'#e6c17d', second:'#d96456', glow:'rgba(227,190,119,.22)', particle:'❄', dateLabel:'22 de diciembre', caption:'el comienzo de lo nuestro', note:'Nuestro primer capítulo llega con nieve, una casita calentita y la promesa de seguir eligiéndonos.' },
-        { id:'kitty', name:'Hello Kitty y su lazo', short:'Hello Kitty', icon:'🎀', color:'#f1a8bd', second:'#df7191', glow:'rgba(244,140,176,.22)', particle:'♡', dateLabel:'22 de enero', caption:'un lazo para nuestro segundo mes', note:'Dos meses de nosotros: un lazo rosado para guardar todo el cariño que haces crecer en mí.' },
-        { id:'roses', name:'Rosas y cartas', short:'Rosas', icon:'🌹', color:'#ed9a91', second:'#bd415b', glow:'rgba(226,100,115,.2)', particle:'✿', dateLabel:'22 de febrero', caption:'palabras que florecen', note:'Tres meses, y todavía me emociona pensar en todo lo bonito que podemos seguir diciéndonos.' },
-        { id:'sakura', name:'Jardín de sakura', short:'Sakura', icon:'🌸', color:'#f4b2c8', second:'#c881aa', glow:'rgba(237,151,194,.2)', particle:'❀', dateLabel:'22 de marzo', caption:'primavera para los dos', note:'Cuatro meses: que nunca nos falten ternura, paciencia y motivos para florecer juntitos.' },
-        { id:'train', name:'Trencito de aventuras', short:'Aventuras', icon:'🚂', color:'#e8be7a', second:'#b86b52', glow:'rgba(230,180,108,.2)', particle:'✦', dateLabel:'22 de abril', caption:'rumbo a nuevos recuerdos', note:'Cinco meses y una ruta entera por descubrir. Me encanta que el viaje sea contigo.' },
-        { id:'cinema', name:'Noche de cine', short:'Cine', icon:'🎞️', color:'#e9c77e', second:'#9c7ad5', glow:'rgba(222,191,122,.2)', particle:'✧', dateLabel:'22 de mayo', caption:'mi escena favorita eres tú', note:'Seis meses: de todas las historias, la que más quiero ver crecer es la nuestra.' },
-        { id:'ocean', name:'Atardecer junto al mar', short:'Atardecer', icon:'🌊', color:'#82d6c4', second:'#e99a79', glow:'rgba(95,209,192,.2)', particle:'○', dateLabel:'22 de junio', caption:'dos corazones y el horizonte', note:'Siete meses de calma, risas y olitas de cariño. Qué suerte la mía de compartir la orilla contigo.' },
-        { id:'fireflies', name:'Picnic de luciérnagas', short:'Luciérnagas', icon:'✨', color:'#d7e78c', second:'#75c8a2', glow:'rgba(193,221,113,.18)', particle:'✦', dateLabel:'22 de julio', caption:'pequeñas luces, gran amor', note:'Ocho meses: hasta los días sencillos brillan más cuando estás cerquita de mi corazón.' },
-        { id:'sunflowers', name:'Campo de girasoles', short:'Girasoles', icon:'🌻', color:'#f3cb73', second:'#78b578', glow:'rgba(242,191,88,.21)', particle:'✿', dateLabel:'22 de agosto', caption:'siempre buscando tu luz', note:'Nueve meses siguiéndote la luz, agradecido por cada sonrisa y cada gesto tuyo.' },
-        { id:'autumn', name:'Otoño de cartas', short:'Otoño', icon:'🍂', color:'#e9ae75', second:'#c76853', glow:'rgba(223,135,91,.21)', particle:'❧', dateLabel:'22 de septiembre', caption:'cada hoja, un recuerdo', note:'Diez meses: guardo los días contigo como hojitas bonitas entre las páginas de mi vida.' },
-        { id:'mooncat', name:'Gatita bajo la luna', short:'Luna', icon:'🌙', color:'#cbb2f0', second:'#9479d3', glow:'rgba(165,142,229,.21)', particle:'✧', dateLabel:'22 de octubre', caption:'mi luz favorita de noche', note:'Once meses: hasta la noche más oscura se siente amable cuando sé que existes en mi mundo.' },
-        { id:'aurora', name:'Aurora boreal', short:'Aurora', icon:'🌌', color:'#8fdfc4', second:'#a985d8', glow:'rgba(104,214,194,.2)', particle:'✦', dateLabel:'22 de noviembre', caption:'un año de elegirnos', note:'Doce meses, un año entero de lo nuestro. Gracias por este comienzo que quiero seguir cuidando.' }
+        { id:'snoopy', name:'Snoopy en invierno', short:'Snoopy', icon:'❄', image:'./snoopy-invierno-realista.webp', color:'#e6c17d', second:'#d96456', glow:'rgba(227,190,119,.22)', particle:'❄', dateLabel:'22 de diciembre', caption:'el comienzo de lo nuestro', note:'Nuestro primer capítulo llega con nieve, una casita calentita y la promesa de seguir eligiéndonos.' },
+        { id:'kitty', name:'Regalo rosado en 3D', short:'Regalo rosado', icon:'✦', image:'gift', color:'#f1a8bd', second:'#df7191', glow:'rgba(244,140,176,.22)', particle:'♡', dateLabel:'22 de enero', caption:'un lazo para nuestro segundo mes', note:'Dos meses de nosotros: un lazo rosado para guardar todo el cariño que haces crecer en mí.' },
+        { id:'roses', name:'Rosas y cartas', short:'Rosas', icon:'✦', image:'./assets/themes-3d/roses.webp', color:'#ed9a91', second:'#bd415b', glow:'rgba(226,100,115,.2)', particle:'✿', dateLabel:'22 de febrero', caption:'palabras que florecen', note:'Tres meses, y todavía me emociona pensar en todo lo bonito que podemos seguir diciéndonos.' },
+        { id:'sakura', name:'Jardín de sakura', short:'Sakura', icon:'✦', image:'./assets/themes-3d/sakura.webp', color:'#f4b2c8', second:'#c881aa', glow:'rgba(237,151,194,.2)', particle:'❀', dateLabel:'22 de marzo', caption:'primavera para los dos', note:'Cuatro meses: que nunca nos falten ternura, paciencia y motivos para florecer juntitos.' },
+        { id:'train', name:'Trencito de aventuras', short:'Aventuras', icon:'✦', image:'./assets/themes-3d/train.webp', color:'#e8be7a', second:'#b86b52', glow:'rgba(230,180,108,.2)', particle:'✦', dateLabel:'22 de abril', caption:'rumbo a nuevos recuerdos', note:'Cinco meses y una ruta entera por descubrir. Me encanta que el viaje sea contigo.' },
+        { id:'cinema', name:'Noche de cine', short:'Cine', icon:'✦', image:'./assets/themes-3d/cinema.webp', color:'#e9c77e', second:'#9c7ad5', glow:'rgba(222,191,122,.2)', particle:'✧', dateLabel:'22 de mayo', caption:'mi escena favorita eres tú', note:'Seis meses: de todas las historias, la que más quiero ver crecer es la nuestra.' },
+        { id:'ocean', name:'Atardecer junto al mar', short:'Atardecer', icon:'✦', image:'./assets/themes-3d/ocean.webp', color:'#82d6c4', second:'#e99a79', glow:'rgba(95,209,192,.2)', particle:'○', dateLabel:'22 de junio', caption:'dos corazones y el horizonte', note:'Siete meses de calma, risas y olitas de cariño. Qué suerte la mía de compartir la orilla contigo.' },
+        { id:'fireflies', name:'Picnic de luciérnagas', short:'Luciérnagas', icon:'✦', image:'./assets/themes-3d/fireflies.webp', color:'#d7e78c', second:'#75c8a2', glow:'rgba(193,221,113,.18)', particle:'✦', dateLabel:'22 de julio', caption:'pequeñas luces, gran amor', note:'Ocho meses: hasta los días sencillos brillan más cuando estás cerquita de mi corazón.' },
+        { id:'sunflowers', name:'Campo de girasoles', short:'Girasoles', icon:'✦', image:'./assets/themes-3d/sunflowers.webp', color:'#f3cb73', second:'#78b578', glow:'rgba(242,191,88,.21)', particle:'✿', dateLabel:'22 de agosto', caption:'siempre buscando tu luz', note:'Nueve meses siguiéndote la luz, agradecido por cada sonrisa y cada gesto tuyo.' },
+        { id:'autumn', name:'Otoño de cartas', short:'Otoño', icon:'✦', image:'./assets/themes-3d/autumn.webp', color:'#e9ae75', second:'#c76853', glow:'rgba(223,135,91,.21)', particle:'❧', dateLabel:'22 de septiembre', caption:'cada hoja, un recuerdo', note:'Diez meses: guardo los días contigo como hojitas bonitas entre las páginas de mi vida.' },
+        { id:'mooncat', name:'Gatita bajo la luna', short:'Luna', icon:'✦', image:'./assets/themes-3d/mooncat.webp', color:'#cbb2f0', second:'#9479d3', glow:'rgba(165,142,229,.21)', particle:'✧', dateLabel:'22 de octubre', caption:'mi luz favorita de noche', note:'Once meses: hasta la noche más oscura se siente amable cuando sé que existes en mi mundo.' },
+        { id:'aurora', name:'Aurora boreal', short:'Aurora', icon:'✦', image:'./assets/themes-3d/aurora.webp', color:'#8fdfc4', second:'#a985d8', glow:'rgba(104,214,194,.2)', particle:'✦', dateLabel:'22 de noviembre', caption:'un año de elegirnos', note:'Doce meses, un año entero de lo nuestro. Gracias por este comienzo que quiero seguir cuidando.' }
       ];
       const reasons = [
         'Porque hasta un día normal se siente más bonito si puedo compartirlo contigo.',
@@ -352,29 +362,11 @@
       function beagleArt() {
         return `<img class="snoopy-image" src="./snoopy-invierno-realista.webp" width="1200" height="1200" decoding="async" alt="Snoopy y Woodstock descansan sobre una casita roja cubierta de nieve">`;
       }
-      function kittyArt() {
-        return `<svg viewBox="0 0 240 220" role="img" aria-label="Carita de gatita con un lazo rosado">
-          <circle cx="120" cy="110" r="91" fill="rgba(255,255,255,.1)"/>
-          <path d="M54 130 45 53 96 77q24-11 48 0l51-24-9 77c-4 42-28 61-67 61s-64-19-70-61z" fill="#fff9ed" stroke="#e8d7cf" stroke-width="3" stroke-linejoin="round"/>
-          <ellipse cx="91" cy="119" rx="5" ry="8" fill="#332729"/><ellipse cx="153" cy="119" rx="5" ry="8" fill="#332729"/>
-          <ellipse cx="122" cy="137" rx="5" ry="3.5" fill="#e7bf6e"/>
-          <g fill="none" stroke="#605052" stroke-width="2.2" stroke-linecap="round"><path d="M74 136 44 131m31 12-30 2m120-9 30-5m-30 12 30 3"/></g>
-          <path d="M156 61c-5-21 10-34 27-24 6-17 28-12 28 5 20-1 24 20 7 29 7 17-10 31-25 20-12 13-33 1-28-16-17-1-21-10-9-14z" fill="#ed8faa" stroke="#be5d7e" stroke-width="2"/>
-          <circle cx="189" cy="58" r="4" fill="#fff1dd"/><path d="M183 55q6-10 13 0" fill="none" stroke="#fff1dd" stroke-width="2"/>
-          <path d="M62 182q58 27 116 0" fill="none" stroke="#e7a8bc" stroke-width="2" opacity=".75"/>
-          <g fill="#e6c17d"><path d="m42 90 4 8 8 1-6 5 2 8-8-4-7 4 1-8-6-5 8-1z"/><path d="m191 151 3 6 7 1-5 4 1 7-6-3-6 3 1-7-5-4 7-1z"/></g>
-        </svg>`;
+      function giftArt() {
+        return `<div class="gift-scene" role="img" aria-label="Regalo de porcelana blanco con lazo rosado"><i class="gift-bow"></i><span></span></div>`;
       }
-      function genericArt(theme) {
-        return `<svg viewBox="0 0 240 220" role="img" aria-label="Ilustración temática: ${theme.name}">
-          <defs><radialGradient id="orbGlow"><stop stop-color="${theme.color}" stop-opacity=".45"/><stop offset="1" stop-color="${theme.color}" stop-opacity="0"/></radialGradient></defs>
-          <circle cx="120" cy="108" r="90" fill="rgba(255,255,255,.07)"/>
-          <circle cx="120" cy="108" r="74" fill="url(#orbGlow)"/>
-          <circle cx="120" cy="108" r="62" fill="rgba(255,255,255,.055)" stroke="rgba(255,255,255,.22)" stroke-width="1.4"/>
-          <ellipse cx="120" cy="188" rx="58" ry="9" fill="rgba(0,0,0,.18)"/>
-          <text x="120" y="143" text-anchor="middle" font-size="88" font-family="serif">${theme.icon}</text>
-          <g fill="${theme.color}" opacity=".88"><path d="m57 68 3 7 7 1-5 4 1 7-6-3-6 3 1-7-5-4 7-1z"/><path d="m186 77 2 5 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z"/><circle cx="71" cy="147" r="3"/><circle cx="177" cy="151" r="2.7"/></g>
-        </svg>`;
+      function imageArt(theme) {
+        return `<img class="theme-image" src="${theme.image}" width="1200" height="1200" decoding="async" loading="eager" alt="Escena 3D realista: ${theme.name}">`;
       }
 
       function renderLetter(count, theme) {
@@ -398,7 +390,8 @@
           card.className = `month-card${i === activeIndex ? ' active' : ''}`;
           if (count > 0 && i < activeIndex) card.classList.add('past');
           const state = i === activeIndex ? (count === 0 ? 'PRÓXIMO' : 'AHORA') : i < activeIndex ? 'YA VIVIDO' : 'CAPÍTULO';
-          card.innerHTML = `<div class="month-number"><span>${state}</span><span>${theme.icon}</span></div><div class="month-name">${pad(i + 1)} · ${theme.short}</div><div class="month-theme">${theme.name}</div><div class="month-date">22 ${monthNames[date.getMonth()].slice(0,3)} ${date.getFullYear()}</div>`;
+          const thumb = theme.id === 'snoopy' ? `<img src="./snoopy-invierno-realista.webp" alt="" loading="lazy">` : theme.id === 'kitty' ? `<span class="thumb-gift" aria-hidden="true"></span>` : `<img src="${theme.image}" alt="" loading="lazy">`;
+          card.innerHTML = `<div class="month-number"><span>${state}</span><span class="month-thumb">${thumb}</span></div><div class="month-name">${pad(i + 1)} · ${theme.short}</div><div class="month-theme">${theme.name}</div><div class="month-date">22 ${monthNames[date.getMonth()].slice(0,3)} ${date.getFullYear()}</div>`;
           timeline.appendChild(card);
         });
       }
@@ -434,7 +427,7 @@
         $('artCaption').textContent = `${pad(chapterAnniversary.getDate())} · ${pad(chapterAnniversary.getMonth() + 1)} · ${chapterAnniversary.getFullYear()}`;
         $('artCaptionText').textContent = theme.caption;
         $('artCard').classList.toggle('snoopy-scene', theme.id === 'snoopy');
-        $('artSvg').innerHTML = theme.id === 'snoopy' ? beagleArt() : theme.id === 'kitty' ? kittyArt() : genericArt(theme);
+        $('artSvg').innerHTML = theme.id === 'snoopy' ? beagleArt() : theme.id === 'kitty' ? giftArt() : imageArt(theme);
         renderLetter(count, theme);
         renderTimeline(index, count);
         updateCountdown(upcoming, count, now);
