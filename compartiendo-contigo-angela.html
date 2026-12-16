@@ -92,6 +92,9 @@
     .art-card { position: relative; z-index: 1; display: grid; place-items: center; width: min(80%, 318px); aspect-ratio: 1 / 1.07; padding: 20px; border: 1px solid rgba(247,228,194,.35); border-radius: 46% 46% 42% 42% / 39% 39% 50% 50%; background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.025) 52%, rgba(0,0,0,.11)); box-shadow: 0 30px 80px rgba(0,0,0,.32), inset 0 0 26px rgba(255,255,255,.045); transform: rotateY(var(--tilt-y, 0deg)) rotateX(var(--tilt-x, 0deg)); transition: transform .25s ease, border-color .6s ease; backdrop-filter: blur(5px); }
     .art-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,.08); border-radius: inherit; pointer-events: none; }
     .art-svg { position: relative; width: 100%; max-width: 250px; filter: drop-shadow(0 18px 28px rgba(0,0,0,.23)); animation: art-breathe 5s ease-in-out infinite; }
+    .art-card.snoopy-scene { padding: 9px; }
+    .art-card.snoopy-scene .art-svg { max-width: 300px; }
+    .snoopy-image { display: block; width: 100%; height: auto; }
     @keyframes art-breathe { 50% { transform: translateY(-7px) rotate(-1deg); } }
     .art-caption { position: absolute; z-index: 2; bottom: 3px; left: 50%; width: max-content; max-width: 85%; transform: translateX(-50%); padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: rgba(8,17,13,.72); backdrop-filter: blur(10px); font: 600 .65rem/1 Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
     .art-caption b { color: var(--accent); font-weight: 700; }
@@ -335,23 +338,7 @@
       }
 
       function beagleArt() {
-        return `<svg viewBox="0 0 240 220" role="img" aria-label="Un perrito de orejas negras junto a una casita bajo la nieve">
-          <defs><linearGradient id="dogGlow" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff6dc"/><stop offset="1" stop-color="#e9d6b6"/></linearGradient></defs>
-          <circle cx="120" cy="109" r="91" fill="rgba(255,255,255,.08)"/>
-          <g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"><path d="M42 44v18m-9-9h18m-13-7 9 14m0-14-9 14"/><path d="M187 37v14m-7-7h14m-10-5 10 10m0-10-10 10"/><path d="M190 101v13m-6-6h12m-9-5 9 10m0-10-9 10"/></g>
-          <path d="M27 174 86 129l58 45v31H27z" fill="#9d3d39" stroke="#f0c986" stroke-width="3"/>
-          <path d="m17 177 69-55 68 55" fill="none" stroke="#e8bb79" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M100 204v-36a16 16 0 0 1 32 0v36" fill="#211b18"/>
-          <ellipse cx="142" cy="162" rx="42" ry="31" fill="url(#dogGlow)"/>
-          <path d="M114 113c-7-27 2-49 26-57 23-8 48 3 54 25 5 20-6 40-27 51-14 8-38 3-53-19z" fill="url(#dogGlow)"/>
-          <path d="M163 63c22-14 36-2 33 19-3 17-16 31-31 29-8-1-10-11-7-22z" fill="#171615"/>
-          <ellipse cx="138" cy="87" rx="4.1" ry="5.3" fill="#171615"/><ellipse cx="176" cy="96" rx="5.7" ry="4.6" fill="#171615"/>
-          <path d="M175 109c-13 12-28 13-42 5" fill="none" stroke="#6d5244" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M110 127c14 11 34 14 52 8l-8 19c-19 8-39 3-53-10z" fill="#c94e48"/>
-          <path d="m151 143 10 29-17-8" fill="#c94e48" stroke="#f2d490" stroke-width="1.5"/>
-          <path d="M20 207c43-7 67-2 92 2 32 5 65-7 110-3" fill="none" stroke="#fff7e6" stroke-width="4" stroke-linecap="round" opacity=".75"/>
-          <circle cx="77" cy="83" r="3" fill="#e7c47e"/><circle cx="203" cy="60" r="2.5" fill="#e7c47e"/>
-        </svg>`;
+        return `<img class="snoopy-image" src="./snoopy-invierno-realista.webp" width="1200" height="1200" decoding="async" alt="Snoopy y Woodstock descansan sobre una casita roja cubierta de nieve">`;
       }
       function kittyArt() {
         return `<svg viewBox="0 0 240 220" role="img" aria-label="Carita de gatita con un lazo rosado">
@@ -434,6 +421,7 @@
         $('nextThemeText').textContent = `Después nos espera: ${nextTheme.name} · 22 de ${monthNames[nextThemeDate.getMonth()]}`;
         $('artCaption').textContent = `${pad(chapterAnniversary.getDate())} · ${pad(chapterAnniversary.getMonth() + 1)} · ${chapterAnniversary.getFullYear()}`;
         $('artCaptionText').textContent = theme.caption;
+        $('artCard').classList.toggle('snoopy-scene', theme.id === 'snoopy');
         $('artSvg').innerHTML = theme.id === 'snoopy' ? beagleArt() : theme.id === 'kitty' ? kittyArt() : genericArt(theme);
         renderLetter(count, theme);
         renderTimeline(index, count);
