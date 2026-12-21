@@ -44,7 +44,7 @@
     .sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
     .sky::before { content: ""; position: absolute; inset: 0; opacity: .13; background-image: radial-gradient(rgba(255,255,255,.8) .6px, transparent .9px); background-size: 8px 8px; mix-blend-mode: screen; }
     .star { position: absolute; left: var(--x); top: var(--y); color: var(--gold); font-size: var(--s); opacity: .5; animation: twinkle var(--t) ease-in-out var(--d) infinite alternate; }
-    .flake { position: absolute; top: -16px; left: var(--x); color: rgba(255,255,255,.7); font-size: var(--s); opacity: var(--o); animation: fall var(--t) linear var(--d) infinite; }
+    .flake { position: absolute; top: -16px; left: var(--x); padding: 0; border: 0; color: rgba(255,255,255,.7); background: transparent; cursor: pointer; font-size: var(--s); opacity: var(--o); animation: fall var(--t) linear var(--d) infinite; }
     .page { position: relative; z-index: 1; width: min(100% - 30px, 1060px); margin: auto; padding: 24px 0 40px; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
     .brand { display: flex; align-items: center; color: rgba(255,247,229,.78); font-size: 10px; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
@@ -98,6 +98,31 @@
     .message-count { position: relative; margin: 15px 0 0; color: rgba(189,208,194,.68); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
     .progress { position: relative; width: min(100%, 420px); height: 4px; margin: 12px auto 0; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.1); }
     .progress span { display: block; width: 1%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--gold)); transition: width .35s ease; }
+    .gift-game { padding: 8px 0 72px; }
+    .game-card { position: relative; overflow: hidden; padding: clamp(28px, 5vw, 50px); border: 1px solid color-mix(in srgb, var(--rose) 42%, transparent); border-radius: 31px; background: linear-gradient(135deg, color-mix(in srgb, var(--rose) 12%, transparent), rgba(255,255,255,.035) 58%), rgba(8,27,22,.52); box-shadow: var(--shadow); text-align: center; }
+    .game-card::after { content: "✦  ✧  ✦"; position: absolute; right: 22px; top: 18px; color: color-mix(in srgb, var(--gold) 65%, transparent); font-size: 12px; letter-spacing: .45em; }
+    .game-kicker { margin: 0 0 12px; color: var(--rose); font-size: 10px; font-weight: 850; letter-spacing: .23em; text-transform: uppercase; }
+    .game-card h2 { margin: 0; font: 400 clamp(31px, 5vw, 52px)/1 var(--serif); letter-spacing: -.055em; }
+    .game-card h2 em { color: var(--gold); font-style: italic; }
+    .game-intro { max-width: 590px; margin: 15px auto 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .gift-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(8px, 2vw, 17px); max-width: 790px; margin: 32px auto 0; }
+    .gift-choice { min-width: 0; padding: 0; border: 0; color: var(--cream); background: transparent; cursor: pointer; }
+    .gift-choice:focus-visible { outline-offset: 8px; }
+    .gift-box { position: relative; display: block; aspect-ratio: .9; border-radius: 12px 12px 16px 16px; background: linear-gradient(135deg, var(--gift-light), var(--gift) 52%, var(--gift-dark)); box-shadow: inset -10px -12px 16px rgba(0,0,0,.22), inset 8px 7px 12px rgba(255,255,255,.18), 0 13px 22px rgba(0,0,0,.2); transition: transform .25s ease, filter .25s ease; }
+    .gift-choice:hover .gift-box { transform: translateY(-9px) rotate(-2deg); filter: brightness(1.13); }
+    .gift-box::before { content: ""; position: absolute; left: 43%; top: 0; width: 16%; height: 100%; background: color-mix(in srgb, var(--gold) 88%, white); box-shadow: 2px 0 4px rgba(0,0,0,.1); }
+    .gift-box::after { content: ""; position: absolute; left: 50%; top: -9px; width: 47%; height: 22%; border: 6px solid color-mix(in srgb, var(--gold) 88%, white); border-bottom: 0; border-radius: 55% 55% 0 0; transform: translateX(-50%); }
+    .gift-lid { position: absolute; z-index: 1; left: -5%; top: 17%; width: 110%; height: 18%; border-radius: 7px; background: linear-gradient(90deg, var(--gift-dark), var(--gift-light), var(--gift-dark)); box-shadow: 0 4px 7px rgba(0,0,0,.2); }
+    .gift-number { position: absolute; z-index: 2; right: 8px; bottom: 6px; color: rgba(255,255,255,.74); font: 700 10px var(--sans); }
+    .gift-choice.opened .gift-box { animation: gift-open .55s ease both; filter: saturate(.72); }
+    .gift-choice.opened .gift-lid { transform: translateY(-18px) rotate(-5deg); transition: transform .35s ease; }
+    .gift-caption { display: block; margin-top: 10px; color: rgba(255,247,229,.64); font-size: 10px; }
+    .gift-reveal { min-height: 34px; margin: 25px auto 0; color: var(--gold); font: italic 18px/1.45 var(--serif); }
+    .snow-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+    .draw-mode .sky { pointer-events: auto; cursor: crosshair; }
+    .draw-mode .sky .flake { pointer-events: none; }
+    .draw-dot { position: fixed; z-index: 8; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 13px 4px var(--gold); pointer-events: none; animation: draw-fade .8s ease-out forwards; }
+    .burst { position: fixed; z-index: 8; color: var(--gold); font-size: 17px; pointer-events: none; animation: burst .6s ease-out forwards; }
     .footer { padding: 30px 0 0; border-top: 1px solid rgba(255,255,255,.09); color: rgba(255,247,229,.5); font-size: 11px; letter-spacing: .08em; text-align: center; }
     .footer strong { color: var(--rose); font-weight: 700; }
     .toast { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 10; max-width: calc(100% - 32px); padding: 12px 16px; border: 1px solid rgba(244,202,114,.4); border-radius: 14px; color: var(--cream); background: #0d241e; box-shadow: 0 13px 38px rgba(0,0,0,.3); font-size: 12px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
@@ -108,6 +133,9 @@
     @keyframes tree-float { 50% { transform: translateY(-8px) rotateY(3deg); } }
     @keyframes light-pulse { from { opacity: .42; transform: scale(.72); } to { opacity: 1; transform: scale(1.18); } }
     @keyframes message-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+    @keyframes gift-open { 0% { transform: translateY(0) rotate(0); } 45% { transform: translateY(-12px) rotate(3deg); } 100% { transform: translateY(-4px) rotate(0); } }
+    @keyframes draw-fade { to { opacity: 0; transform: scale(2.6) translateY(-10px); } }
+    @keyframes burst { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.45) rotate(120deg); } }
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; gap: 15px; padding-top: 48px; text-align: center; }
       .hero-copy > p:not(.eyebrow) { margin-inline: auto; }
@@ -128,6 +156,7 @@
       .message-card { padding: 28px 17px; border-radius: 23px; }
       .message-card::before { inset: 9px; border-radius: 16px; }
       .message { min-height: 135px; padding-inline: 5px; }
+      .gift-grid { grid-template-columns: repeat(3, 1fr); max-width: 330px; row-gap: 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -183,6 +212,27 @@
         </div>
         <p class="message-count" id="messageCount">0 de 100 mensajes abiertos</p>
         <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+      </div>
+    </section>
+
+    <section class="gift-game" id="giftGame" aria-labelledby="gift-title">
+      <div class="game-card">
+        <p class="game-kicker">Minijuego navideño</p>
+        <h2 id="gift-title">Abre un regalo <em>sorpresa.</em></h2>
+        <p class="game-intro">Hay seis regalos escondidos. Elige uno, ábrelo y descubre el mensaje especial que guardé dentro.</p>
+        <div class="gift-grid" role="group" aria-label="Seis regalos sorpresa">
+          <button class="gift-choice" type="button" data-gift="0" aria-label="Abrir regalo 1"><span class="gift-box" style="--gift:#bd4b57;--gift-light:#e9817a;--gift-dark:#702d3a"><i class="gift-lid"></i><b class="gift-number">01</b></span><span class="gift-caption">Elige este</span></button>
+          <button class="gift-choice" type="button" data-gift="1" aria-label="Abrir regalo 2"><span class="gift-box" style="--gift:#3d8e78;--gift-light:#6cc4a1;--gift-dark:#175545"><i class="gift-lid"></i><b class="gift-number">02</b></span><span class="gift-caption">Puede ser</span></button>
+          <button class="gift-choice" type="button" data-gift="2" aria-label="Abrir regalo 3"><span class="gift-box" style="--gift:#7663b4;--gift-light:#b59de7;--gift-dark:#3c2e72"><i class="gift-lid"></i><b class="gift-number">03</b></span><span class="gift-caption">Una pista</span></button>
+          <button class="gift-choice" type="button" data-gift="3" aria-label="Abrir regalo 4"><span class="gift-box" style="--gift:#c48a42;--gift-light:#f0c76f;--gift-dark:#805322"><i class="gift-lid"></i><b class="gift-number">04</b></span><span class="gift-caption">Ábreme</span></button>
+          <button class="gift-choice" type="button" data-gift="4" aria-label="Abrir regalo 5"><span class="gift-box" style="--gift:#d36c9d;--gift-light:#f2a9c5;--gift-dark:#84345e"><i class="gift-lid"></i><b class="gift-number">05</b></span><span class="gift-caption">Casi, casi</span></button>
+          <button class="gift-choice" type="button" data-gift="5" aria-label="Abrir regalo 6"><span class="gift-box" style="--gift:#4580ae;--gift-light:#81c7e8;--gift-dark:#224c78"><i class="gift-lid"></i><b class="gift-number">06</b></span><span class="gift-caption">El último</span></button>
+        </div>
+        <p class="gift-reveal" id="giftReveal" aria-live="polite">Tu sorpresa está esperando una mano curiosa.</p>
+        <div class="snow-tools">
+          <button class="button button-primary" id="drawSnow" type="button" aria-pressed="false"><span aria-hidden="true">✎</span> Dibujar nieve</button>
+          <button class="button button-quiet" id="clearSnow" type="button"><span aria-hidden="true">∼</span> Limpiar dibujo</button>
+        </div>
       </div>
     </section>
 
@@ -307,6 +357,26 @@
         index = 0;
       }
       function say(text) { toast.textContent = text; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); }
+      const giftMessages = [
+        'Que nunca te falten motivos para sonreír y personas que te quieran bonito.',
+        'Tu presencia es un regalo que hace más cálido cualquier diciembre.',
+        'Este año puede terminar, pero las cosas lindas todavía están comenzando.',
+        'Mereces una Navidad llena de calma, abrazos sinceros y sueños cumplidos.',
+        'Que la magia de hoy te acompañe mucho después de guardar los adornos.',
+        'Hay alguien que se alegra muchísimo de que existas. Nunca lo olvides.'
+      ];
+      function burstSnow(x, y) {
+        for (let i = 0; i < 7; i++) {
+          const bit = document.createElement('span'); bit.className = 'burst'; bit.textContent = i % 2 ? '✦' : '·';
+          const angle = Math.random() * Math.PI * 2, distance = 18 + Math.random() * 32;
+          bit.style.left = `${x}px`; bit.style.top = `${y}px`; bit.style.setProperty('--dx', `${Math.cos(angle) * distance}px`); bit.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+          document.body.appendChild(bit); bit.addEventListener('animationend', () => bit.remove(), { once: true });
+        }
+      }
+      function drawDot(x, y) {
+        const dot = document.createElement('span'); dot.className = 'draw-dot'; dot.style.left = `${x}px`; dot.style.top = `${y}px`; document.body.appendChild(dot);
+        dot.addEventListener('animationend', () => dot.remove(), { once: true });
+      }
       function showMessage() {
         if (index >= order.length) { shuffle(); say('Comenzamos otra vuelta: todavía quedan muchos motivos para sonreír.'); }
         current = messages[order[index]]; index++;
@@ -318,7 +388,7 @@
       function makeSky() {
         const sky = $('sky');
         for (let i = 0; i < 18; i++) { const el = document.createElement('i'); el.className = 'star'; el.textContent = i % 3 ? '✦' : '✧'; el.style.cssText = `--x:${Math.random()*100}%;--y:${Math.random()*92}%;--s:${5+Math.random()*10}px;--t:${2.2+Math.random()*3.5}s;--d:-${Math.random()*4}s`; sky.appendChild(el); }
-        for (let i = 0; i < 26; i++) { const el = document.createElement('i'); el.className = 'flake'; el.textContent = i % 4 ? '·' : '❄'; el.style.cssText = `--x:${Math.random()*100}%;--s:${5+Math.random()*11}px;--o:${.25+Math.random()*.55};--t:${11+Math.random()*15}s;--d:-${Math.random()*18}s;--drift:${-40+Math.random()*80}px`; sky.appendChild(el); }
+        for (let i = 0; i < 26; i++) { const el = document.createElement('button'); el.type = 'button'; el.className = 'flake'; el.setAttribute('aria-label', 'Copito de nieve'); el.textContent = i % 4 ? '·' : '❄'; el.style.cssText = `--x:${Math.random()*100}%;--s:${5+Math.random()*11}px;--o:${.25+Math.random()*.55};--t:${11+Math.random()*15}s;--d:-${Math.random()*18}s;--drift:${-40+Math.random()*80}px`; el.addEventListener('pointerdown', event => { event.stopPropagation(); burstSnow(event.clientX, event.clientY); el.remove(); }); sky.appendChild(el); }
       }
       function setTheme(theme, announce = true) {
         const button = document.querySelector(`.theme-button[data-theme="${theme}"]`) || document.querySelector('.theme-button[data-theme="classic"]');
@@ -333,6 +403,26 @@
       try { savedTheme = localStorage.getItem('navidad-theme') || 'classic'; } catch {}
       setTheme(savedTheme, false);
       document.querySelectorAll('.theme-button').forEach(button => button.addEventListener('click', () => setTheme(button.dataset.theme)));
+      const giftReveal = $('giftReveal');
+      document.querySelectorAll('.gift-choice').forEach(choice => choice.addEventListener('click', () => {
+        const alreadyOpened = choice.classList.contains('opened');
+        choice.classList.add('opened');
+        giftReveal.textContent = alreadyOpened ? 'Ese regalo ya dejó salir su secreto; puedes descubrir otro.' : giftMessages[Number(choice.dataset.gift)];
+        if (!alreadyOpened) say('¡Regalo abierto! Hay más sorpresas esperando.');
+      }));
+      const drawButton = $('drawSnow');
+      const sky = $('sky');
+      let drawing = false, painting = false, lastDrawAt = 0;
+      drawButton.addEventListener('click', () => {
+        drawing = !drawing; document.body.classList.toggle('draw-mode', drawing); drawButton.setAttribute('aria-pressed', String(drawing));
+        drawButton.innerHTML = drawing ? '<span aria-hidden="true">✎</span> Terminar dibujo' : '<span aria-hidden="true">✎</span> Dibujar nieve';
+        say(drawing ? 'Modo dibujo activado: arrastra por el fondo para dibujar nieve.' : 'Dibujo terminado.');
+      });
+      sky.addEventListener('pointerdown', event => { if (!drawing) return; painting = true; sky.setPointerCapture?.(event.pointerId); drawDot(event.clientX, event.clientY); });
+      sky.addEventListener('pointermove', event => { if (!drawing || !painting) return; const now = performance.now(); if (now - lastDrawAt > 24) { drawDot(event.clientX, event.clientY); lastDrawAt = now; } });
+      const stopDrawing = () => { painting = false; };
+      sky.addEventListener('pointerup', stopDrawing); sky.addEventListener('pointercancel', stopDrawing);
+      $('clearSnow').addEventListener('click', () => { document.querySelectorAll('.draw-dot').forEach(dot => dot.remove()); say('La pista quedó limpia para dibujar otra vez.'); });
       $('openMessages').addEventListener('click', () => { $('messageZone').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); setTimeout(showMessage, reduced ? 0 : 380); });
       $('newMessage').addEventListener('click', showMessage);
       $('copyMessage').addEventListener('click', async () => { if (!current) return say('Primero abre un mensajito.'); try { await navigator.clipboard.writeText(current); say('Mensaje copiado para que lo guardes donde quieras.'); } catch { say(current); } });
