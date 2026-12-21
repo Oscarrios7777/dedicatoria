@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1f1c">
+  <meta name="description" content="Una tarjeta navideña interactiva para Angela, hecha con todo el amor de Oscar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Una Navidad contigo, Angela">
+  <meta property="og:description" content="Una tarjeta navideña llena de luces, nieve y 100 mensajitos para ti.">
+  <meta property="og:url" content="https://oscarrios7777.github.io/dedicatoria/tarjeta-navidena-para-angela.html">
+  <title>Una Navidad contigo, Angela</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #071714;
+      --deep: #0e2a23;
+      --pine: #174338;
+      --pine-2: #20594a;
+      --cream: #fff7e5;
+      --muted: #bdd0c2;
+      --gold: #f4ca72;
+      --red: #d95c5f;
+      --rose: #f2a9a4;
+      --line: rgba(255,247,229,.18);
+      --glass: rgba(13, 38, 31, .72);
+      --shadow: 0 28px 90px rgba(0,0,0,.38);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: ui-rounded, "Trebuchet MS", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; scroll-behavior: smooth; background: var(--night); }
+    body { margin: 0; min-height: 100svh; overflow-x: hidden; color: var(--cream); font-family: var(--sans); background:
+      radial-gradient(ellipse at 50% -10%, rgba(55,142,111,.38), transparent 42rem),
+      radial-gradient(ellipse at 8% 72%, rgba(210,71,73,.14), transparent 25rem),
+      linear-gradient(155deg, #071714, #0e2a23 53%, #07110f); }
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .sky::before { content: ""; position: absolute; inset: 0; opacity: .13; background-image: radial-gradient(rgba(255,255,255,.8) .6px, transparent .9px); background-size: 8px 8px; mix-blend-mode: screen; }
+    .star { position: absolute; left: var(--x); top: var(--y); color: var(--gold); font-size: var(--s); opacity: .5; animation: twinkle var(--t) ease-in-out var(--d) infinite alternate; }
+    .flake { position: absolute; top: -16px; left: var(--x); color: rgba(255,255,255,.7); font-size: var(--s); opacity: var(--o); animation: fall var(--t) linear var(--d) infinite; }
+    .page { position: relative; z-index: 1; width: min(100% - 30px, 1060px); margin: auto; padding: 24px 0 40px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: rgba(255,247,229,.78); font-size: 10px; font-weight: 850; letter-spacing: .2em; text-transform: uppercase; }
+    .seal { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(244,202,114,.65); border-radius: 50%; color: var(--rose); font: 20px var(--serif); box-shadow: 0 0 28px rgba(244,202,114,.13); }
+    .season { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: rgba(255,247,229,.68); font-size: 10px; letter-spacing: .09em; }
+    .hero { display: grid; grid-template-columns: 1fr .86fr; align-items: center; gap: clamp(30px, 7vw, 90px); min-height: 640px; padding: 55px 10px 45px; }
+    .eyebrow { margin: 0 0 17px; color: var(--gold); font-size: 10px; font-weight: 850; letter-spacing: .24em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 0; font: 400 clamp(53px, 8.2vw, 98px)/.91 var(--serif); letter-spacing: -.07em; }
+    h1 em { display: block; color: var(--rose); font-style: italic; }
+    .hero-copy > p:not(.eyebrow) { max-width: 530px; margin: 25px 0 0; color: var(--muted); font-size: clamp(15px, 2vw, 18px); line-height: 1.75; }
+    .hero-copy strong { color: var(--cream); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 29px; }
+    .button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 9px; padding: 0 19px; border: 0; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 850; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+    .button:hover { transform: translateY(-3px); }
+    .button:active { transform: scale(.97); }
+    .button-primary { color: #1d251e; background: linear-gradient(135deg, #ffe2a0, var(--gold)); box-shadow: 0 9px 30px rgba(244,202,114,.2); }
+    .button-primary:hover { background: #ffecc2; }
+    .button-quiet { color: var(--cream); border: 1px solid var(--line); background: rgba(255,255,255,.05); }
+    .button-quiet:hover { background: rgba(255,255,255,.12); }
+    .tree-stage { position: relative; display: grid; min-height: 510px; place-items: center; perspective: 950px; }
+    .tree-glow { position: absolute; width: 88%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(245,201,108,.18), transparent 65%); filter: blur(12px); }
+    .tree-shadow { position: absolute; bottom: 32px; width: 72%; height: 32px; border-radius: 50%; background: rgba(0,0,0,.3); filter: blur(12px); }
+    .tree { position: relative; z-index: 1; width: 300px; height: 430px; transform-style: preserve-3d; animation: tree-float 5s ease-in-out infinite; }
+    .star-top { position: absolute; z-index: 6; top: 0; left: 50%; width: 50px; height: 50px; color: var(--gold); transform: translateX(-50%); filter: drop-shadow(0 0 15px var(--gold)); }
+    .star-top::before { content: "✦"; position: absolute; inset: 0; font: 52px/1 var(--serif); text-align: center; }
+    .tier { position: absolute; left: 50%; border-radius: 50% 50% 10% 10%; transform: translateX(-50%) perspective(400px) rotateX(8deg); box-shadow: inset 0 18px 25px rgba(255,255,255,.07), inset -20px -15px 25px rgba(0,0,0,.23), 0 12px 25px rgba(0,0,0,.2); }
+    .tier.one { top: 46px; width: 145px; height: 135px; background: linear-gradient(145deg, #2d8068, #0c3028); }
+    .tier.two { top: 112px; width: 220px; height: 158px; background: linear-gradient(145deg, #2b765e, #0b2c25); }
+    .tier.three { top: 192px; width: 292px; height: 173px; background: linear-gradient(145deg, #286b55, #0a2821); }
+    .trunk { position: absolute; z-index: 0; bottom: 15px; left: 50%; width: 48px; height: 86px; border-radius: 8px 8px 13px 13px; background: linear-gradient(90deg, #593b28, #a06b3c 48%, #40291f); transform: translateX(-50%); box-shadow: inset -9px 0 10px rgba(0,0,0,.25); }
+    .pot { position: absolute; z-index: 3; bottom: 3px; left: 50%; width: 90px; height: 48px; border-radius: 8px 8px 19px 19px; background: linear-gradient(90deg, #9d3036, #df6d61 48%, #832b34); transform: translateX(-50%); box-shadow: inset -12px -5px 11px rgba(0,0,0,.2), 0 12px 18px rgba(0,0,0,.24); }
+    .pot::before { content: ""; position: absolute; top: -7px; left: -5px; width: 100px; height: 15px; border-radius: 50%; background: #6f292d; box-shadow: inset 0 3px 5px rgba(0,0,0,.35); }
+    .light { position: absolute; z-index: 5; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 14px 4px var(--c); animation: light-pulse 1.8s ease-in-out var(--d) infinite alternate; }
+    .ornament { position: absolute; z-index: 5; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #fff7d2, var(--c) 28%, #771d2a); box-shadow: inset -4px -4px 5px rgba(0,0,0,.3), 0 3px 8px rgba(0,0,0,.25); }
+    .ribbon { position: absolute; z-index: 4; left: 7%; right: 7%; top: 53%; height: 11px; border-radius: 99px; background: linear-gradient(90deg, transparent, rgba(244,202,114,.85) 12%, #f4ca72 50%, rgba(244,202,114,.85) 88%, transparent); transform: rotate(-9deg); opacity: .8; }
+    .message-zone { padding: 20px 0 72px; }
+    .message-card { position: relative; overflow: hidden; padding: clamp(28px, 6vw, 57px); border: 1px solid rgba(244,202,114,.44); border-radius: 31px; background: linear-gradient(125deg, rgba(255,255,255,.09), rgba(255,255,255,.025) 60%), rgba(8,27,22,.48); box-shadow: var(--shadow); text-align: center; }
+    .message-card::before { content: ""; position: absolute; inset: 13px; border: 1px solid rgba(255,247,229,.08); border-radius: 22px; pointer-events: none; }
+    .message-kicker { position: relative; margin: 0 0 13px; color: var(--gold); font-size: 10px; font-weight: 850; letter-spacing: .23em; text-transform: uppercase; }
+    .message-card h2 { position: relative; margin: 0; font: 400 clamp(33px, 5vw, 56px)/1 var(--serif); letter-spacing: -.055em; }
+    .message-card h2 em { color: var(--rose); font-style: italic; }
+    .message { position: relative; display: grid; min-height: 108px; place-items: center; max-width: 700px; margin: 28px auto 0; padding: 23px 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #fff4de; font: italic clamp(20px, 3.3vw, 31px)/1.35 var(--serif); animation: message-in .45s ease both; }
+    .message small { display: block; margin-top: 12px; color: var(--muted); font: 10px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+    .message-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+    .message-count { position: relative; margin: 15px 0 0; color: rgba(189,208,194,.68); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .progress { position: relative; width: min(100%, 420px); height: 4px; margin: 12px auto 0; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.1); }
+    .progress span { display: block; width: 1%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--red), var(--gold)); transition: width .35s ease; }
+    .footer { padding: 30px 0 0; border-top: 1px solid rgba(255,255,255,.09); color: rgba(255,247,229,.5); font-size: 11px; letter-spacing: .08em; text-align: center; }
+    .footer strong { color: var(--rose); font-weight: 700; }
+    .toast { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 10; max-width: calc(100% - 32px); padding: 12px 16px; border: 1px solid rgba(244,202,114,.4); border-radius: 14px; color: var(--cream); background: #0d241e; box-shadow: 0 13px 38px rgba(0,0,0,.3); font-size: 12px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .lights-off .light { animation-play-state: paused; opacity: .25; box-shadow: none; }
+    @keyframes twinkle { from { opacity: .2; transform: scale(.7); } to { opacity: .95; transform: scale(1.2); } }
+    @keyframes fall { to { transform: translate3d(var(--drift), 108vh, 0) rotate(300deg); } }
+    @keyframes tree-float { 50% { transform: translateY(-8px) rotateY(3deg); } }
+    @keyframes light-pulse { from { opacity: .42; transform: scale(.72); } to { opacity: 1; transform: scale(1.18); } }
+    @keyframes message-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 15px; padding-top: 48px; text-align: center; }
+      .hero-copy > p:not(.eyebrow) { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .tree-stage { min-height: 445px; order: -1; }
+      .tree { transform: scale(.88); animation: tree-float-small 5s ease-in-out infinite; }
+      .tree-shadow { bottom: 20px; }
+      @keyframes tree-float-small { 50% { transform: scale(.88) translateY(-8px) rotateY(3deg); } }
+    }
+    @media (max-width: 480px) {
+      .page { width: min(100% - 24px, 680px); padding-top: 16px; }
+      .brand { gap: 7px; font-size: 8px; letter-spacing: .13em; }
+      .seal { width: 31px; height: 31px; font-size: 16px; }
+      .season { padding: 7px 9px; font-size: 8px; }
+      .hero { min-height: auto; padding: 45px 2px 28px; }
+      h1 { font-size: clamp(49px, 15vw, 72px); }
+      .tree-stage { min-height: 390px; transform: scale(.82); margin: -35px 0; }
+      .button { min-height: 46px; padding-inline: 15px; font-size: 11px; }
+      .message-card { padding: 28px 17px; border-radius: 23px; }
+      .message-card::before { inset: 9px; border-radius: 16px; }
+      .message { min-height: 135px; padding-inline: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true" id="sky"></div>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="seal" aria-hidden="true">A</span><span>Una noche para nosotros</span></div>
+      <span class="season">Navidad · con amor</span>
+    </header>
+
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">Una sorpresa para mi persona favorita</p>
+        <h1 id="title">Angela, <em>mi Navidad bonita.</em></h1>
+        <p>Entre todas las luces de diciembre, hay una que siempre ilumina más bonito mi mundo: <strong>tú</strong>. Preparé este rinconcito para recordarte cuánto te amo, un mensajito a la vez.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="openMessages" type="button"><span aria-hidden="true">✦</span> Abrir mis mensajes</button>
+          <button class="button button-quiet" id="lightsToggle" type="button" aria-pressed="false"><span aria-hidden="true">◉</span> Apagar luces</button>
+        </div>
+      </div>
+      <div class="tree-stage" aria-label="Árbol de Navidad animado">
+        <div class="tree-glow"></div><div class="tree-shadow"></div>
+        <div class="tree">
+          <div class="star-top"></div><div class="tier one"></div><div class="tier two"></div><div class="tier three"></div><div class="ribbon"></div><div class="trunk"></div><div class="pot"></div>
+          <i class="light" style="--c:#f4ca72;--d:-.2s;left:42%;top:25%"></i><i class="light" style="--c:#e96d6f;--d:-1.1s;left:63%;top:42%"></i><i class="light" style="--c:#8fe0b4;--d:-.8s;left:29%;top:49%"></i><i class="light" style="--c:#f4ca72;--d:-1.7s;left:76%;top:62%"></i><i class="light" style="--c:#e96d6f;--d:-.4s;left:17%;top:70%"></i><i class="light" style="--c:#8fe0b4;--d:-1.3s;left:51%;top:75%"></i>
+          <i class="ornament" style="--c:#c94d55;left:35%;top:35%"></i><i class="ornament" style="--c:#e8bd64;left:67%;top:55%"></i><i class="ornament" style="--c:#bf4453;left:27%;top:63%"></i><i class="ornament" style="--c:#e8bd64;left:58%;top:81%"></i><i class="ornament" style="--c:#8fcfa9;left:78%;top:73%"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="message-zone" id="messageZone" aria-labelledby="message-title">
+      <div class="message-card">
+        <p class="message-kicker">El regalo que no se acaba</p>
+        <h2 id="message-title">100 mensajitos <em>para ti.</em></h2>
+        <div class="message" id="message" aria-live="polite">Presiona el botón y déjame regalarte una razón más para sonreír esta Navidad.<small>Tu primer mensaje te está esperando</small></div>
+        <div class="message-actions">
+          <button class="button button-primary" id="newMessage" type="button"><span aria-hidden="true">🎁</span> Dame un mensaje</button>
+          <button class="button button-quiet" id="copyMessage" type="button"><span aria-hidden="true">⌁</span> Copiar</button>
+          <button class="button button-quiet" id="sharePage" type="button"><span aria-hidden="true">↗</span> Compartir</button>
+        </div>
+        <p class="message-count" id="messageCount">0 de 100 mensajes abiertos</p>
+        <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+      </div>
+    </section>
+
+    <footer class="footer">Hecho con nieve, luces y mucho amor para <strong>Angela</strong> · Oscar</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const messages = [
+        'Eres mi lugar favorito, incluso cuando estamos lejos.',
+        'Contigo, hasta el día más frío encuentra una manera de sentirse cálido.',
+        'Mi deseo navideño siempre termina teniendo tu nombre.',
+        'Gracias por existir justo de la forma tan bonita en que existes.',
+        'Tu sonrisa es la lucecita que más quiero cuidar.',
+        'Si pudiera envolverte un regalo, te regalaría todos mis días.',
+        'Me encanta la paz que siento cuando pienso en nosotros.',
+        'Eres mi coincidencia favorita y mi elección de todos los días.',
+        'No necesito muchas luces: contigo mi mundo ya brilla.',
+        'Me haces ilusión en diciembre y en cada mes del año.',
+        'Tu forma de ser convierte lo sencillo en algo inolvidable.',
+        'Gracias por hacerme sentir tan afortunado de caminar a tu lado.',
+        'Mi corazón se pone contento cada vez que escucha tu nombre.',
+        'Quiero seguir juntando recuerdos contigo hasta llenar toda una vida.',
+        'Eres la parte más bonita de todas mis historias.',
+        'A tu lado aprendí que el amor también puede sentirse como hogar.',
+        'Te elegiría en esta Navidad, en la siguiente y en todas las que vengan.',
+        'Me encanta ser ese alguien que puede decir: ella es mi Angela.',
+        'Ojalá pudieras verte con mis ojos para saber lo especial que eres.',
+        'Tu cariño es mi regalo favorito, incluso cuando no hay moño ni caja.',
+        'Cada conversación contigo se queda un ratito más en mi corazón.',
+        'Eres mi pensamiento bonito cuando empieza y termina el día.',
+        'Mi vida tiene más color desde que tú formas parte de ella.',
+        'Gracias por cada risa que me has regalado sin darte cuenta.',
+        'Si el amor tuviera una canción, la nuestra tendría tu sonrisa de coro.',
+        'Me gusta imaginar todas las Navidades que todavía nos faltan por vivir.',
+        'Eres mi persona favorita para celebrar lo grande y lo pequeñito.',
+        'Contigo quiero una historia real, imperfecta, bonita y larguísima.',
+        'Tu presencia hace que cualquier lugar se sienta un poquito más mío.',
+        'Me haces querer ser mejor sin pedirme que deje de ser yo.',
+        'Lo que siento por ti no cabe debajo de ningún árbol.',
+        'Hay abrazos que duran segundos y se quedan años; los tuyos son así.',
+        'Tu nombre tiene algo que hace sonreír a mi corazón.',
+        'Gracias por darme momentos que guardo como tesoros.',
+        'Eres la sorpresa más linda que la vida me ha preparado.',
+        'Cuando pienso en el futuro, me gusta encontrarme contigo en él.',
+        'No hay estrella más bonita para mí que la que aparece en tus ojos.',
+        'Me gusta quererte en los días fáciles y aprender a cuidarte en los difíciles.',
+        'Tú haces que la palabra nosotros suene como mi lugar preferido.',
+        'Mi corazón te reconoce incluso en medio de cualquier multitud.',
+        'Tenerte en mi vida es una fortuna que agradezco más de lo que digo.',
+        'Eres ese detalle que hace que todo el día cambie de color.',
+        'Quiero que nunca dudes de lo importante que eres para mí.',
+        'Tus pequeños gestos hacen un ruido enorme dentro de mi corazón.',
+        'Me gusta la versión de mí que aparece cuando está contigo.',
+        'Si pudiera pedir una sola cosa, pediría mucho tiempo a tu lado.',
+        'Eres mi calma después de un día largo y mi alegría al despertar.',
+        'Lo bonito de diciembre es tener una razón más para decirte que te amo.',
+        'Tu amor me abriga mejor que cualquier cobija en una noche fría.',
+        'Me quedaría contigo en cada estación, no solo en Navidad.',
+        'Cada día contigo es una página que me alegra haber empezado.',
+        'A veces te miro y todavía me parece increíble poder llamarte mi amor.',
+        'Me encanta cómo haces que un momento normal se vuelva nuestro.',
+        'Tu ternura tiene una forma silenciosa de arreglar mis días.',
+        'Gracias por la confianza, la paciencia y todo el cariño que me das.',
+        'Te amo en voz alta, en silencio, en los detalles y en mis planes.',
+        'Eres mi buena noticia favorita.',
+        'No hay distancia que consiga hacer pequeño lo que siento por ti.',
+        'Quiero cuidar tu corazón con la misma ternura con la que tú cuidas el mío.',
+        'Tu risa es una de mis formas favoritas de celebrar la vida.',
+        'Me haces sentir que el amor puede ser bonito, tranquilo y emocionante a la vez.',
+        'Eres el mensaje que siempre quiero volver a leer.',
+        'Gracias por ser tú, sin filtros y con esa magia tan tuya.',
+        'Me gusta que contigo no tengo que fingir que todo es perfecto.',
+        'Tu existencia le puso una fecha especial a muchos de mis días.',
+        'Si mi corazón tuviera una dirección, llevaría tu nombre.',
+        'Eres mi plan favorito incluso cuando no tenemos ningún plan.',
+        'Lo que más quiero esta Navidad es seguir construyendo momentos contigo.',
+        'Tu cariño llegó suavecito y terminó ocupando un lugar enorme en mí.',
+        'Me gusta pensar que entre millones de personas, la vida nos hizo encontrarnos.',
+        'Te escogería otra vez, con la misma emoción y todavía más amor.',
+        'Mi mundo se siente menos pesado cuando puedo compartirlo contigo.',
+        'Eres mi pequeña gran razón para mirar el mañana con ilusión.',
+        'Gracias por hacer espacio para mí en tu vida y en tu corazón.',
+        'Tu manera de quererme es uno de los regalos más bonitos que he recibido.',
+        'Me encanta tener recuerdos contigo que nadie más puede contar igual.',
+        'Eres una luz que no necesita apagarse para que yo siga brillando.',
+        'No sé qué traerá cada Navidad, pero sé con quién quiero vivirlas.',
+        'Tu amor convirtió muchos días comunes en fechas importantes.',
+        'Me dan ganas de abrazarte cada vez que recuerdo lo mucho que te amo.',
+        'Eres mi persona favorita para volver a empezar.',
+        'Ojalá todas las cartas terminaran con una sonrisa como la tuya.',
+        'Me gusta llamarte mi amor porque se siente exactamente como lo que eres.',
+        'Tú haces que mi corazón tenga ganas de celebrar sin esperar una fecha.',
+        'Gracias por cada “aquí estoy” que me has regalado.',
+        'Contigo entendí que la felicidad también puede ser una conversación tranquila.',
+        'Eres mi rincón seguro en un mundo que a veces corre demasiado.',
+        'Quiero que esta Navidad te encuentre sabiendo que eres profundamente amada.',
+        'Me gusta quererte sin prisa, con cuidado y con ganas de quedarme.',
+        'Tu mirada tiene una forma preciosa de hacerme sentir visto.',
+        'Eres la parte de mi año que más ganas tengo de repetir.',
+        'Si pudiera guardar un momento para siempre, elegiría uno contigo.',
+        'Te amo por todo lo que eres y también por todo lo que todavía vamos a descubrir.',
+        'Mi corazón tiene muchas palabras, pero todas terminan diciendo Angela.',
+        'Gracias por hacerme sentir que amar y ser amado puede ser algo tan bonito.',
+        'Quiero que cada diciembre nos encuentre con más historias y más abrazos.',
+        'Eres mi alegría inesperada, mi compañía elegida y mi amor más bonito.',
+        'Aunque el mundo se llene de luces, ninguna me importa tanto como tú.',
+        'Te amo hoy, con este frío, estas luces y todas mis ganas de hacerte feliz.',
+        'Feliz Navidad, mi amor; que nunca nos falten motivos para escogernos.'
+      ];
+      const $ = id => document.getElementById(id);
+      const messageBox = $('message');
+      const countBox = $('messageCount');
+      const progress = $('progress');
+      const toast = $('toast');
+      let order = [], index = 0, current = '';
+      let toastTimer;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function shuffle() {
+        order = messages.map((_, i) => i);
+        for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+        index = 0;
+      }
+      function say(text) { toast.textContent = text; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); }
+      function showMessage() {
+        if (index >= order.length) { shuffle(); say('Comenzamos otra vuelta: todavía quedan muchos motivos para sonreír.'); }
+        current = messages[order[index]]; index++;
+        messageBox.innerHTML = `${current}<small>Mensaje ${index} de ${messages.length} · solo para ti</small>`;
+        messageBox.style.animation = 'none'; void messageBox.offsetWidth; messageBox.style.animation = reduced ? 'none' : 'message-in .45s ease both';
+        countBox.textContent = `${index} de ${messages.length} mensajes abiertos`;
+        progress.style.width = `${Math.max(1, (index / messages.length) * 100)}%`;
+      }
+      function makeSky() {
+        const sky = $('sky');
+        for (let i = 0; i < 18; i++) { const el = document.createElement('i'); el.className = 'star'; el.textContent = i % 3 ? '✦' : '✧'; el.style.cssText = `--x:${Math.random()*100}%;--y:${Math.random()*92}%;--s:${5+Math.random()*10}px;--t:${2.2+Math.random()*3.5}s;--d:-${Math.random()*4}s`; sky.appendChild(el); }
+        for (let i = 0; i < 26; i++) { const el = document.createElement('i'); el.className = 'flake'; el.textContent = i % 4 ? '·' : '❄'; el.style.cssText = `--x:${Math.random()*100}%;--s:${5+Math.random()*11}px;--o:${.25+Math.random()*.55};--t:${11+Math.random()*15}s;--d:-${Math.random()*18}s;--drift:${-40+Math.random()*80}px`; sky.appendChild(el); }
+      }
+      shuffle(); makeSky();
+      $('openMessages').addEventListener('click', () => { $('messageZone').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); setTimeout(showMessage, reduced ? 0 : 380); });
+      $('newMessage').addEventListener('click', showMessage);
+      $('copyMessage').addEventListener('click', async () => { if (!current) return say('Primero abre un mensajito, mi amor.'); try { await navigator.clipboard.writeText(current); say('Mensaje copiado para que lo guardes donde quieras.'); } catch { say(current); } });
+      $('sharePage').addEventListener('click', async () => { const data = { title: 'Una Navidad contigo, Angela', text: current || 'Te preparé una tarjeta navideña llena de amor.', url: location.href }; try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); say('Link copiado; ya puedes compartirlo.'); } } catch (e) { if (e.name !== 'AbortError') say('Copia el link de esta tarjeta y mándaselo.'); } });
+      $('lightsToggle').addEventListener('click', e => { const off = document.body.classList.toggle('lights-off'); e.currentTarget.setAttribute('aria-pressed', String(off)); e.currentTarget.innerHTML = off ? '<span aria-hidden="true">◌</span> Encender luces' : '<span aria-hidden="true">◉</span> Apagar luces'; });
+    })();
+  </script>
+</body>
+</html>
