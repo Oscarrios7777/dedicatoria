@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d1f1c">
-  <meta name="description" content="Una tarjeta navideña interactiva para Angela, hecha con todo el amor de Oscar.">
+  <meta name="description" content="Una tarjeta navideña interactiva para compartir con alguien especial.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Una Navidad contigo, Angela">
+  <meta property="og:title" content="Una Navidad para ti">
   <meta property="og:description" content="Una tarjeta navideña llena de luces, nieve y 100 mensajitos para ti.">
-  <meta property="og:url" content="https://oscarrios7777.github.io/dedicatoria/tarjeta-navidena-para-angela.html">
-  <title>Una Navidad contigo, Angela</title>
+  <meta property="og:url" content="https://oscarrios7777.github.io/dedicatoria/tarjeta-navidena.html">
+  <title>Una Navidad para ti</title>
   <style>
     :root {
       color-scheme: dark;
@@ -128,14 +128,14 @@
   <div class="sky" aria-hidden="true" id="sky"></div>
   <main class="page">
     <header class="topbar">
-      <div class="brand"><span class="seal" aria-hidden="true">A</span><span>Una noche para nosotros</span></div>
+      <div class="brand"><span class="seal" aria-hidden="true">A</span><span>Una noche para celebrar</span></div>
       <span class="season">Navidad · con amor</span>
     </header>
 
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
-        <p class="eyebrow">Una sorpresa para mi persona favorita</p>
-        <h1 id="title">Angela, <em>mi Navidad bonita.</em></h1>
+        <p class="eyebrow">Una sorpresa para alguien especial</p>
+        <h1 id="title">Una Navidad <em>llena de buenos deseos.</em></h1>
         <p>Entre todas las luces de diciembre, hay una que siempre ilumina más bonito mi mundo: <strong>tú</strong>. Preparé este rinconcito para recordarte cuánto te amo, un mensajito a la vez.</p>
         <div class="hero-actions">
           <button class="button button-primary" id="openMessages" type="button"><span aria-hidden="true">✦</span> Abrir mis mensajes</button>
@@ -167,7 +167,7 @@
       </div>
     </section>
 
-    <footer class="footer">Hecho con nieve, luces y mucho amor para <strong>Angela</strong> · Oscar</footer>
+    <footer class="footer">Hecho con nieve, luces y buenos deseos para compartir</footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
@@ -190,7 +190,7 @@
         'Eres la parte más bonita de todas mis historias.',
         'A tu lado aprendí que el amor también puede sentirse como hogar.',
         'Te elegiría en esta Navidad, en la siguiente y en todas las que vengan.',
-        'Me encanta ser ese alguien que puede decir: ella es mi Angela.',
+        'Me encanta que existan personas capaces de hacer especial cualquier día.',
         'Ojalá pudieras verte con mis ojos para saber lo especial que eres.',
         'Tu cariño es mi regalo favorito, incluso cuando no hay moño ni caja.',
         'Cada conversación contigo se queda un ratito más en mi corazón.',
@@ -266,13 +266,13 @@
         'Eres la parte de mi año que más ganas tengo de repetir.',
         'Si pudiera guardar un momento para siempre, elegiría uno contigo.',
         'Te amo por todo lo que eres y también por todo lo que todavía vamos a descubrir.',
-        'Mi corazón tiene muchas palabras, pero todas terminan diciendo Angela.',
+        'Mi corazón tiene muchas palabras, pero todas terminan diciendo gracias.',
         'Gracias por hacerme sentir que amar y ser amado puede ser algo tan bonito.',
         'Quiero que cada diciembre nos encuentre con más historias y más abrazos.',
         'Eres mi alegría inesperada, mi compañía elegida y mi amor más bonito.',
         'Aunque el mundo se llene de luces, ninguna me importa tanto como tú.',
         'Te amo hoy, con este frío, estas luces y todas mis ganas de hacerte feliz.',
-        'Feliz Navidad, mi amor; que nunca nos falten motivos para escogernos.'
+        'Feliz Navidad; que nunca falten motivos para sonreír y compartir.'
       ];
       const $ = id => document.getElementById(id);
       const messageBox = $('message');
@@ -304,8 +304,8 @@
       shuffle(); makeSky();
       $('openMessages').addEventListener('click', () => { $('messageZone').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); setTimeout(showMessage, reduced ? 0 : 380); });
       $('newMessage').addEventListener('click', showMessage);
-      $('copyMessage').addEventListener('click', async () => { if (!current) return say('Primero abre un mensajito, mi amor.'); try { await navigator.clipboard.writeText(current); say('Mensaje copiado para que lo guardes donde quieras.'); } catch { say(current); } });
-      $('sharePage').addEventListener('click', async () => { const data = { title: 'Una Navidad contigo, Angela', text: current || 'Te preparé una tarjeta navideña llena de amor.', url: location.href }; try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); say('Link copiado; ya puedes compartirlo.'); } } catch (e) { if (e.name !== 'AbortError') say('Copia el link de esta tarjeta y mándaselo.'); } });
+      $('copyMessage').addEventListener('click', async () => { if (!current) return say('Primero abre un mensajito.'); try { await navigator.clipboard.writeText(current); say('Mensaje copiado para que lo guardes donde quieras.'); } catch { say(current); } });
+      $('sharePage').addEventListener('click', async () => { const data = { title: 'Una Navidad para ti', text: current || 'Te preparé una tarjeta navideña llena de amor.', url: location.href }; try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); say('Link copiado; ya puedes compartirlo.'); } } catch (e) { if (e.name !== 'AbortError') say('Copia el link de esta tarjeta y compártelo con alguien especial.'); } });
       $('lightsToggle').addEventListener('click', e => { const off = document.body.classList.toggle('lights-off'); e.currentTarget.setAttribute('aria-pressed', String(off)); e.currentTarget.innerHTML = off ? '<span aria-hidden="true">◌</span> Encender luces' : '<span aria-hidden="true">◉</span> Apagar luces'; });
     })();
   </script>
