@@ -85,6 +85,8 @@
     .track-list { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 8px; margin-top: 1px; }
     .track-button { padding: 9px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.035); cursor: pointer; font-size: 11px; }
     .track-button:hover, .track-button.active { color: #1d251e; border-color: transparent; background: linear-gradient(135deg, var(--gold), var(--rose)); }
+    .youtube-player { grid-column: 1 / -1; overflow: hidden; aspect-ratio: 16 / 9; margin-top: 5px; border: 1px solid var(--line); border-radius: 16px; background: #000; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+    .youtube-player iframe { display: block; width: 100%; height: 100%; border: 0; }
     .tree-stage { position: relative; display: grid; min-height: 510px; place-items: center; perspective: 950px; }
     .tree-glow { position: absolute; width: 88%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(245,201,108,.18), transparent 65%); filter: blur(12px); }
     .tree-shadow { position: absolute; bottom: 32px; width: 72%; height: 32px; border-radius: 50%; background: rgba(0,0,0,.3); filter: blur(12px); }
@@ -244,7 +246,7 @@
         <div>
           <p class="music-kicker">Música para acompañar</p>
           <h2 id="music-title">Una Navidad <em>con melodía.</em></h2>
-          <p class="music-now" id="musicNow">Selecciona una pista original para comenzar.</p>
+          <p class="music-now" id="musicNow">Selecciona una canción navideña de YouTube para comenzar.</p>
         </div>
         <div class="music-controls">
           <button class="music-control" id="musicPrevious" type="button" aria-label="Canción anterior">‹</button>
@@ -253,6 +255,7 @@
           <label class="music-volume" aria-label="Volumen"><span>♫</span><input id="musicVolume" type="range" min="0" max="1" value=".32" step=".01"></label>
         </div>
         <div class="track-list" id="trackList" role="list" aria-label="Playlist navideña"></div>
+        <div class="youtube-player"><iframe id="youtubePlayer" title="Reproductor de música navideña en YouTube" src="https://www.youtube-nocookie.com/embed/4YBGRGBj7_w?enablejsapi=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
       </div>
     </section>
 
@@ -489,36 +492,16 @@
         });
       }
       const tracks = [
-        { name: 'Jingle Bells', mood: 'alegre y festiva', tempo: 340, notes: [659,659,659,659,659,659,659,784,523,587,659,0,698,698,698,698,698,659,659,659,659,587,587,659,587,784], bass: [165,0,165,0,196,0,196,0,131,0,147,0,165,0,165,0], wave: 'triangle' },
-        { name: 'Noche de paz', mood: 'serena y luminosa', tempo: 520, notes: [784,880,784,659,784,880,784,659,988,988,784,880,880,784,0,0], bass: [196,0,0,0,165,0,0,0,147,0,0,0,131,0,0,0], wave: 'sine' },
-        { name: 'We Wish You a Merry Christmas', mood: 'cálida y celebratoria', tempo: 360, notes: [523,698,698,784,698,659,587,587,587,784,784,880,784,698,659,523,523,880,880,988,880,784,698,587], bass: [131,0,0,0,175,0,0,0,147,0,0,0,165,0,0,0], wave: 'sine' }
+        { name: 'Jingle Bells', mood: 'alegre y festiva', youtube: '4YBGRGBj7_w' },
+        { name: 'Noche de paz', mood: 'serena y luminosa', youtube: 'nEH7_2c644Q' },
+        { name: 'We Wish You a Merry Christmas', mood: 'cálida y celebratoria', youtube: 'g-OF7KGyDis' }
       ];
-      let musicContext, musicGain, musicTimer, musicPlaying = false, musicStep = 0, musicTrackIndex = 0;
+      let musicPlaying = false, musicTrackIndex = 0;
       const musicNow = $('musicNow');
       const musicPlay = $('musicPlay');
       const trackList = $('trackList');
-      function ensureMusicContext() {
-        musicContext ||= new (window.AudioContext || window.webkitAudioContext)();
-        musicGain ||= musicContext.createGain();
-        musicGain.gain.value = Number($('musicVolume').value);
-        musicGain.connect(musicContext.destination);
-        return musicContext;
-      }
-      function scheduleMusicNote(frequency, delay, duration, type, volume) {
-        if (!frequency) return;
-        const oscillator = musicContext.createOscillator(), gain = musicContext.createGain();
-        oscillator.type = type; oscillator.frequency.value = frequency;
-        gain.gain.setValueAtTime(.0001, musicContext.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(volume, musicContext.currentTime + delay + .02);
-        gain.gain.exponentialRampToValueAtTime(.0001, musicContext.currentTime + delay + duration);
-        oscillator.connect(gain).connect(musicGain); oscillator.start(musicContext.currentTime + delay); oscillator.stop(musicContext.currentTime + delay + duration + .04);
-      }
-      function playMusicStep() {
-        const track = tracks[musicTrackIndex], beat = track.tempo / 1000;
-        scheduleMusicNote(track.notes[musicStep % track.notes.length], .02, beat * .82, track.wave, .12);
-        scheduleMusicNote(track.bass[musicStep % track.bass.length], .02, beat * 1.45, 'sine', .035);
-        musicStep++;
-      }
+      const youtubePlayer = $('youtubePlayer');
+      function sendYoutubeCommand(command, args = []) { youtubePlayer.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: command, args }), '*'); }
       function updateMusicUI() {
         const track = tracks[musicTrackIndex];
         musicNow.textContent = `${track.name} · ${track.mood}${musicPlaying ? ' · sonando' : ''}`;
@@ -530,11 +513,11 @@
         tracks.forEach((track, index) => { const button = document.createElement('button'); button.type = 'button'; button.className = 'track-button'; button.textContent = `${index + 1}. ${track.name}`; button.addEventListener('click', () => selectTrack(index)); trackList.appendChild(button); });
         updateMusicUI();
       }
-      function stopMusic() { clearInterval(musicTimer); musicTimer = null; musicPlaying = false; updateMusicUI(); }
+      function stopMusic() { sendYoutubeCommand('pauseVideo'); musicPlaying = false; updateMusicUI(); }
       async function startMusic() {
-        ensureMusicContext(); await musicContext.resume(); musicPlaying = true; musicStep = 0; playMusicStep(); clearInterval(musicTimer); musicTimer = setInterval(playMusicStep, tracks[musicTrackIndex].tempo); updateMusicUI();
+        sendYoutubeCommand('playVideo'); musicPlaying = true; updateMusicUI();
       }
-      function selectTrack(index) { const wasPlaying = musicPlaying; stopMusic(); musicTrackIndex = (index + tracks.length) % tracks.length; renderTracks(); if (wasPlaying) startMusic(); }
+      function selectTrack(index) { const wasPlaying = musicPlaying; stopMusic(); musicTrackIndex = (index + tracks.length) % tracks.length; youtubePlayer.src = `https://www.youtube-nocookie.com/embed/${tracks[musicTrackIndex].youtube}?enablejsapi=1&playsinline=1&rel=0`; renderTracks(); if (wasPlaying) setTimeout(startMusic, 250); }
       const shareUrl = window.location.href;
       const shareText = 'Te preparé una tarjeta navideña interactiva llena de buenos deseos.';
       const whatsappShare = $('whatsappShare');
@@ -603,7 +586,7 @@
       musicPlay.addEventListener('click', () => { if (musicPlaying) stopMusic(); else startMusic(); });
       $('musicPrevious').addEventListener('click', () => selectTrack(musicTrackIndex - 1));
       $('musicNext').addEventListener('click', () => selectTrack(musicTrackIndex + 1));
-      $('musicVolume').addEventListener('input', event => { if (musicGain) musicGain.gain.value = Number(event.target.value); });
+      $('musicVolume').addEventListener('input', event => sendYoutubeCommand('setVolume', [Number(event.target.value) * 100]));
       $('openMessages').addEventListener('click', () => { $('messageZone').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); setTimeout(showMessage, reduced ? 0 : 380); });
       $('newMessage').addEventListener('click', showMessage);
       $('copyMessage').addEventListener('click', async () => { if (!current) return say('Primero abre un mensajito.'); try { await navigator.clipboard.writeText(current); say('Mensaje copiado para que lo guardes donde quieras.'); } catch { say(current); } });
