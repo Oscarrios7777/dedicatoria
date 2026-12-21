@@ -147,6 +147,18 @@
     .saved-item { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 13px; color: var(--cream); background: rgba(255,255,255,.045); font: 14px/1.45 var(--serif); }
     .delete-message { flex: 0 0 auto; width: 29px; height: 29px; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); background: transparent; cursor: pointer; }
     .delete-message:hover { color: var(--cream); border-color: var(--rose); }
+    .share-section { padding: 0 0 72px; }
+    .share-card { padding: clamp(27px, 5vw, 43px); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); border-radius: 27px; background: linear-gradient(130deg, rgba(244,202,114,.09), rgba(255,255,255,.035)); text-align: center; }
+    .share-card h2 { margin: 0; font: 400 clamp(29px, 5vw, 46px)/1 var(--serif); letter-spacing: -.05em; }
+    .share-card h2 em { color: var(--rose); font-style: italic; }
+    .share-text { max-width: 580px; margin: 13px auto 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .share-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 23px; }
+    .share-button { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--cream); background: rgba(255,255,255,.055); cursor: pointer; font-size: 12px; font-weight: 800; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+    .share-button:hover { transform: translateY(-2px); background: rgba(255,255,255,.13); }
+    .share-button.whatsapp { border-color: rgba(104,211,137,.5); }
+    .share-button.facebook { border-color: rgba(112,161,235,.55); }
+    .share-button.native { border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+    .share-link { max-width: 100%; margin: 17px auto 0; overflow: hidden; color: rgba(189,208,194,.55); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
     .burst { position: fixed; z-index: 8; color: var(--gold); font-size: 17px; pointer-events: none; animation: burst .6s ease-out forwards; }
     .footer { padding: 30px 0 0; border-top: 1px solid rgba(255,255,255,.09); color: rgba(255,247,229,.5); font-size: 11px; letter-spacing: .08em; text-align: center; }
     .footer strong { color: var(--rose); font-weight: 700; }
@@ -287,6 +299,21 @@
         </form>
         <p class="saved-title">Mis mensajes guardados</p>
         <ul class="saved-list" id="savedList" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <section class="share-section" aria-labelledby="share-title">
+      <div class="share-card">
+        <p class="game-kicker">Para compartir la magia</p>
+        <h2 id="share-title">Mándala a alguien <em>especial.</em></h2>
+        <p class="share-text">Comparte esta tarjeta directamente por WhatsApp, Facebook o desde el menú de tu celular.</p>
+        <div class="share-actions">
+          <a class="share-button whatsapp" id="whatsappShare" href="#" target="_blank" rel="noopener"><span aria-hidden="true">◉</span> WhatsApp</a>
+          <a class="share-button facebook" id="facebookShare" href="#" target="_blank" rel="noopener"><span aria-hidden="true">f</span> Facebook</a>
+          <button class="share-button native" id="nativeShare" type="button"><span aria-hidden="true">↗</span> Compartir</button>
+          <button class="share-button" id="copyPageLink" type="button"><span aria-hidden="true">⌁</span> Copiar enlace</button>
+        </div>
+        <p class="share-link" id="shareLink" aria-live="polite"></p>
       </div>
     </section>
 
@@ -508,6 +535,31 @@
         ensureMusicContext(); await musicContext.resume(); musicPlaying = true; musicStep = 0; playMusicStep(); clearInterval(musicTimer); musicTimer = setInterval(playMusicStep, tracks[musicTrackIndex].tempo); updateMusicUI();
       }
       function selectTrack(index) { const wasPlaying = musicPlaying; stopMusic(); musicTrackIndex = (index + tracks.length) % tracks.length; renderTracks(); if (wasPlaying) startMusic(); }
+      const shareUrl = window.location.href;
+      const shareText = 'Te preparé una tarjeta navideña interactiva llena de buenos deseos.';
+      const whatsappShare = $('whatsappShare');
+      const facebookShare = $('facebookShare');
+      const nativeShare = $('nativeShare');
+      const copyPageLink = $('copyPageLink');
+      const shareLink = $('shareLink');
+      whatsappShare.href = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
+      facebookShare.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+      shareLink.textContent = shareUrl;
+      nativeShare.addEventListener('click', async () => {
+        const data = { title: 'Una Navidad para ti', text: shareText, url: shareUrl };
+        try {
+          if (navigator.share) await navigator.share(data);
+          else if (navigator.clipboard) { await navigator.clipboard.writeText(shareUrl); say('Enlace copiado; ya puedes compartirlo.'); }
+          else say('Copia el enlace visible y compártelo con quien quieras.');
+        } catch (error) { if (error.name !== 'AbortError') say('No se pudo abrir el menú de compartir.'); }
+      });
+      copyPageLink.addEventListener('click', async () => {
+        try {
+          if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(shareUrl);
+          say('Enlace copiado; ya puedes compartir la tarjeta.');
+        } catch { say('Selecciona y copia manualmente el enlace mostrado arriba.'); }
+      });
       function showMessage() {
         if (index >= order.length) { shuffle(); say('Comenzamos otra vuelta: todavía quedan muchos motivos para sonreír.'); }
         current = messages[order[index]]; index++;
