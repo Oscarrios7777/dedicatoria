@@ -123,6 +123,20 @@ function render(){
 const YT={"Die For You":["uPD0QOGTmMI"],"Call Out My Name":["M4ZoCHID9GI"],"The Hills":["yzTuBuRdAyA"],"Earned It":["UmLB8Smjcyk","waU75jdUnYw"],"Kiss Land":["JKWmlhmj-4I","Wq6V9YpE1aE"],"Sidewalks":["sK-T-cmznY8"],"Hardest to Love":["pM3nIOYF2W8"],"House of Balloons":["3nMW5InzjGQ"],"The Birds Pt. 1":["cXbmyPjJmz0"],"The Birds Pt. 2":["3JIuQ52eTx0"],"Less Than Zero":["DgBAiYGJ6zs"],"Trust Issues":["8gpmSzcJIl0"],"Six Feet Under":["Yu7kHJqKRW8"],"Red Terror":["9GFQCDz2Jr8","UxzKSHLqdfo"],"As You Are":["8CWy_-afIpY"],"Too Late":["nl71vFvVOvw"],"My Only Vice":["oNlYYSJPcTI"],"The Knowing":["uxsoB8vwR8c","vPp5Ty9EE6k"],"Thursday":["A3sRDCMSfG8"],"Or Nah":["ZYVQAsQ6QmI"],"Wicked Games":["lcWZtYB_-ZM","O1OTWCd40bc"],"Blinding Lights":["4NRXx6U8ABQ"],"Save Your Tears":["XXYlFuWEuKI"],"Starboy":["34Na4j8AVgA"]};
 const IDS=new Map(Object.entries(YT).map(([t,v])=>[key(t),v]));
 let ytReady;
+// Pega aquí tu clave de YouTube Data API v3 (restringida a oscarrios7777.github.io)
+const API_KEY="";
+async function findVideo(who,name,kind){
+ const k="yt|"+who+"|"+key(name)+"|"+kind;
+ try{const v=localStorage.getItem(k);if(v)return v}catch{}
+ if(!API_KEY)return null;
+ try{
+  const q=who+" "+name+(kind==="song"?" official audio":" official video");
+  const r=await fetch("https://www.googleapis.com/youtube/v3/search?"+new URLSearchParams({part:"snippet",type:"video",videoEmbeddable:"true",maxResults:1,q,key:API_KEY}));
+  const id=(await r.json()).items?.[0]?.id?.videoId;
+  if(id)try{localStorage.setItem(k,id)}catch{}
+  return id||null;
+ }catch{return null}
+}
 function youtube(){
  return ytReady||=new Promise((ok,fail)=>{
   if(window.YT&&window.YT.Player)return ok();
@@ -149,7 +163,8 @@ async function play(name,b){
  [["Anterior",-1],["Siguiente",1]].forEach(([text,step])=>{const x=document.createElement("button");x.textContent=text;x.onclick=()=>skip(step);nav.append(x)});
  $("now").append(title,note,nav,links);$("now").hidden=false;
  $("disc").scrollIntoView({behavior:"smooth",block:"start"});
- const ids=who==="The Weeknd"&&IDS.get(key(name));
+ let ids=who==="The Weeknd"&&IDS.get(key(name));
+ if(!ids){const found=await findVideo(who,name,kind);if(my!==pick)return;if(found)ids=[found]}
  if(ids){
   const id=kind==="song"?ids[0]:ids[1]||ids[0],box=document.createElement("div");
   box.className="yt";
