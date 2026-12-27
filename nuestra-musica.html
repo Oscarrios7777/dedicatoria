@@ -32,10 +32,11 @@ input::placeholder{color:var(--soft)}
 #now video,#now audio{width:100%;margin-top:10px;border-radius:10px}
 .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
 a{color:var(--hot);font-weight:600}
+.seg[hidden]{display:none}
+#now p{color:var(--soft);margin-top:6px}
 #msg{color:var(--soft);margin:16px 0 4px;min-height:1.5em}
 ul{list-style:none;padding:0}
-li button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--panel);padding:10px 0;cursor:pointer}
-li img{width:52px;height:52px;border-radius:8px;object-fit:cover}
+li button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--panel);padding:13px 0;cursor:pointer}
 li span{min-width:0}
 li b,li small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 li small{color:var(--soft)}
@@ -57,6 +58,10 @@ footer{color:var(--soft);font-size:14px;margin-top:28px;text-align:center}
  <button data-v="song" aria-pressed="true">MP3 · escuchar</button>
  <button data-v="musicVideo" aria-pressed="false">MP4 · ver video</button>
 </div>
+<div class="seg" id="views" aria-label="Lista">
+ <button data-v="fav" aria-pressed="false">Mis favoritas</button>
+ <button data-v="all" aria-pressed="true">Todas</button>
+</div>
 <input id="q" type="search" placeholder="Nombre de la canción" aria-label="Nombre de la canción" autocomplete="off">
 <p id="msg" role="status"></p>
 <section id="now" hidden></section>
@@ -65,67 +70,86 @@ footer{color:var(--soft);font-size:14px;margin-top:28px;text-align:center}
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let artist="The Weeknd",mode="song",ticket=0,timer,n=0;
-const cache={};
+const FAV='Die For You|Call Out My Name|The Hills|Earned It|Kiss Land|Sidewalks|Hardest to Love|House of Balloons|The Birds Pt. 1|The Birds Pt. 2|Less Than Zero|Trust Issues|Six Feet Under|Red Terror|As You Are|Too Late|My Only Vice|The Knowing|Thursday|Or Nah|Wicked Games'.split("|");
+const BASE="Starboy|Blinding Lights|Popular|Save Your Tears|Timeless|São Paulo|Heartless|Cry For Me|One Of The Girls|After Hours|Can't Feel My Face|I Feel It Coming|Take My Breath|In Your Eyes|Often|Out Of Time|Sacrifice|Reminder|I Was Never There|Stargirl Interlude|Is There Someone Else?|Party Monster|Open Hearts|Odd Look|Wake Me Up|How Do I Make You Love Me?|The Morning|Take Me Back To LA|Baptized In Fear|Try Me|Ordinary Life|Given Up On Me|Hurt You|Drive|A Lonely Night|Coming Down|Lonely Star|Secrets|Professional|Gasoline|Without A Warning|Alone Again|Reflections Laughing|In The Night|Belong To The World|I Heard You're Married|Faith|The Abyss|Scared To Live|House Of Balloons|Niagara Falls|Give Me Mercy|Starry Eyes|Privilege|The Town|Shameless|The Party & The After Party|Loft Music|D.D.|Big Sleep|Don't Break My Heart|Prisoner|What You Need|False Alarm|Adaptation|Tears In The Rain|Pretty|High For This|Wanderlust|Next|Enjoy The Show|Echoes Of Silence|Twenty Eight|The Zone|Love In The Sky".split("|");
+let artist="The Weeknd",mode="song",view="all",pick=0,n=0;
+const catalog={"The Weeknd":new Map(),Deftones:new Map()},loaded={},failed={};
 // JSONP: la API de iTunes se puede usar así desde GitHub Pages
-function itunes(term,entity){
+function itunes(path,params){
  return new Promise((ok,fail)=>{
   const cb="it"+(++n),s=document.createElement("script");
   const done=()=>{clearTimeout(t);s.remove();window[cb]=()=>{}};
-  const t=setTimeout(()=>{done();fail()},10000);
+  const t=setTimeout(()=>{done();fail()},12000);
   window[cb]=d=>{done();ok(d.results||[])};
   s.onerror=()=>{done();fail()};
-  s.src="https://itunes.apple.com/search?"+new URLSearchParams({term,entity,media:entity==="song"?"music":"musicVideo",limit:200,callback:cb});
+  s.src="https://itunes.apple.com/"+path+"?"+new URLSearchParams({...params,callback:cb});
   document.head.append(s);
  });
 }
 const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-async function search(){
- const my=++ticket,q=$("q").value.trim(),key=[artist,mode,q].join("|");
- $("msg").textContent="Buscando…";$("list").replaceChildren();
+const key=s=>plain(s).replace(/[([](feat|with)[^)\]]*[)\]]/g,"").replace(/[^a-z0-9]/g,"");
+function keep(who,title){const k=key(title);if(!catalog[who].has(k))catalog[who].set(k,title)}
+FAV.concat(BASE).forEach(t=>keep("The Weeknd",t));
+// Trae la discografía completa: artista, luego álbumes, luego canciones
+async function load(who){
+ if(loaded[who])return;loaded[who]=true;failed[who]=false;
  try{
-  const raw=cache[key]||await itunes((artist+" "+q).trim(),mode);
-  if(my!==ticket)return;
-  cache[key]=raw;
-  const seen=new Set();
-  const res=raw.filter(r=>{
-   const name=plain(r.trackName||"");
-   if(!r.previewUrl||!plain(r.artistName).includes(plain(artist))||!name.includes(plain(q))||seen.has(name))return false;
-   return seen.add(name);
-  }).slice(0,30);
-  $("msg").textContent=res.length?(q?"Toca una canción":"Para empezar, toca una"):"No encontré esa. Prueba con otro nombre o cambia de artista o modo.";
-  res.forEach(add);
- }catch{if(my===ticket)$("msg").textContent="No se pudo buscar. Revisa tu internet y vuelve a escribir."}
+  const found=await itunes("search",{term:who,entity:"musicArtist",limit:10});
+  const me=found.find(r=>plain(r.artistName)===plain(who));
+  if(!me)throw 0;
+  const albums=(await itunes("lookup",{id:me.artistId,entity:"album",limit:200})).filter(r=>r.collectionId).map(r=>r.collectionId);
+  for(let i=0;i<albums.length;i+=8){
+   const songs=await itunes("lookup",{id:albums.slice(i,i+8).join(","),entity:"song",limit:200});
+   songs.filter(r=>r.wrapperType==="track"&&plain(r.artistName).includes(plain(who))).forEach(r=>keep(who,r.trackName));
+   if(artist===who)render();
+  }
+ }catch{loaded[who]=false;failed[who]=true;if(artist===who)render()}
 }
-function add(r){
- const li=document.createElement("li"),b=document.createElement("button"),img=new Image(),s=document.createElement("span"),t=document.createElement("b"),a=document.createElement("small");
- img.src=r.artworkUrl100;img.alt="";img.loading="lazy";t.textContent=r.trackName;a.textContent=r.collectionName||r.artistName;
- s.append(t,a);b.append(img,s);b.onclick=()=>play(r,b);li.append(b);$("list").append(li);
+function render(){
+ const q=key($("q").value),weeknd=artist==="The Weeknd";
+ $("views").hidden=!weeknd;
+ let titles=weeknd&&view==="fav"?FAV:[...catalog[artist].values()].sort((a,b)=>a.localeCompare(b));
+ titles=titles.filter(t=>key(t).includes(q));
+ $("list").replaceChildren(...titles.map(t=>{
+  const li=document.createElement("li"),b=document.createElement("button");
+  b.textContent=t;b.onclick=()=>play(t,b);li.append(b);return li}));
+ $("msg").textContent=titles.length?titles.length+" canciones. Toca una.":failed[artist]?"No se pudo cargar la lista. Revisa tu internet y recarga la página.":q?"No encontré esa canción.":"Cargando canciones…";
 }
-function stop(){$("now").hidden=true;$("now").replaceChildren();$("disc").classList.remove("on");$("label").style.backgroundImage=""}
-function play(r,b){
- stop();
+function stop(){pick++;$("now").hidden=true;$("now").replaceChildren();$("disc").classList.remove("on");$("label").style.backgroundImage=""}
+async function play(name,b){
+ stop();const my=pick,who=artist,kind=mode;
  document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
- const title=document.createElement("b"),m=document.createElement(mode==="song"?"audio":"video"),links=document.createElement("div");
- title.textContent=r.trackName;m.src=r.previewUrl;m.controls=true;m.playsInline=true;links.className="links";
- const q=encodeURIComponent(artist+" "+r.trackName);
+ const title=document.createElement("b"),note=document.createElement("p"),links=document.createElement("div");
+ title.textContent=name;note.textContent="Buscando la vista previa…";links.className="links";
+ const q=encodeURIComponent(who+" "+name);
  [["Completa en YouTube","https://www.youtube.com/results?search_query="+q],["Completa en Spotify","https://open.spotify.com/search/"+q]].forEach(([text,href])=>{
   const a=document.createElement("a");a.textContent=text;a.href=href;a.target="_blank";a.rel="noopener";links.append(a)});
+ $("now").append(title,note,links);$("now").hidden=false;
+ $("disc").scrollIntoView({behavior:"smooth",block:"start"});
+ let r;
+ try{
+  const res=await itunes("search",{term:who+" "+name,entity:kind,media:kind==="song"?"music":"musicVideo",limit:25});
+  const ok=res.filter(x=>x.previewUrl&&plain(x.artistName).includes(plain(who)));
+  r=ok.find(x=>key(x.trackName)===key(name))||ok.find(x=>key(x.trackName).startsWith(key(name)));
+ }catch{}
+ if(my!==pick)return;
+ if(!r){note.textContent="No hay vista previa de esta. Ábrela en YouTube o Spotify.";return}
+ const m=document.createElement(kind==="song"?"audio":"video");
+ m.src=r.previewUrl;m.controls=true;m.playsInline=true;
  m.onplay=()=>$("disc").classList.add("on");
  m.onpause=m.onended=()=>$("disc").classList.remove("on");
  $("label").style.backgroundImage=`url("${r.artworkUrl100.replace("100x100","400x400")}")`;
- $("now").append(title,m,links);$("now").hidden=false;
- m.play().catch(()=>{});
- $("disc").scrollIntoView({behavior:"smooth",block:"start"});
+ note.replaceWith(m);m.play().catch(()=>{});
 }
 function seg(id,set){
  $(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;
-  [...$(id).children].forEach(x=>x.setAttribute("aria-pressed",x===b));set(b.dataset.v);stop();search()};
+  [...$(id).children].forEach(x=>x.setAttribute("aria-pressed",x===b));set(b.dataset.v);stop();render()};
 }
-seg("artists",v=>{artist=v;document.body.dataset.a=v});
+seg("artists",v=>{artist=v;document.body.dataset.a=v;load(v)});
 seg("modes",v=>mode=v);
-$("q").oninput=()=>{clearTimeout(timer);ticket++;timer=setTimeout(search,450)};
-search();
+seg("views",v=>view=v);
+$("q").oninput=render;
+render();load(artist);
 </script>
 </body>
 </html>
