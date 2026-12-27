@@ -151,15 +151,20 @@ async function play(name,b){
  $("disc").scrollIntoView({behavior:"smooth",block:"start"});
  const ids=who==="The Weeknd"&&IDS.get(key(name));
  if(ids){
-  const id=kind==="song"?ids[0]:ids[1]||ids[0],box=document.createElement("div"),slot=document.createElement("div");
-  box.className="yt";box.append(slot);note.replaceWith(box);
+  const id=kind==="song"?ids[0]:ids[1]||ids[0],box=document.createElement("div");
+  box.className="yt";
+  // El video se inserta directo: se ve aunque el navegador bloquee el script de control
+  const f=document.createElement("iframe");
+  f.title=name;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
+  f.referrerPolicy="strict-origin-when-cross-origin";
+  f.src="https://www.youtube.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0&enablejsapi=1";
+  box.append(f);note.replaceWith(box);
   links.firstChild.href="https://www.youtube.com/watch?v="+id;
   $("label").style.backgroundImage=`url("https://i.ytimg.com/vi/${id}/hqdefault.jpg")`;
-  try{await youtube()}catch{if(my===pick)box.textContent="No cargó el reproductor. Ábrela en YouTube.";return}
-  if(my!==pick)return;
-  new window.YT.Player(slot,{videoId:id,width:"100%",height:"100%",playerVars:{autoplay:1,playsinline:1,rel:0},events:{
-   onStateChange:e=>{if(my!==pick)return;$("disc").classList.toggle("on",e.data===1);if(e.data===0)skip(1)},
-   onError:()=>{if(my===pick)box.textContent="Este video no se puede reproducir aquí. Ábrelo en YouTube."}}});
+  $("disc").classList.add("on");
+  youtube().then(()=>{if(my!==pick)return;
+   new window.YT.Player(f,{events:{onStateChange:e=>{if(my!==pick)return;$("disc").classList.toggle("on",e.data===1);if(e.data===0)skip(1)}}});
+  }).catch(()=>{});
   return;
  }
  let r;
