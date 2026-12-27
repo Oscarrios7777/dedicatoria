@@ -34,6 +34,10 @@ input::placeholder{color:var(--soft)}
 a{color:var(--hot);font-weight:600}
 .seg[hidden]{display:none}
 #now p{color:var(--soft);margin-top:6px}
+.yt{aspect-ratio:16/9;margin-top:10px;border-radius:10px;overflow:hidden}
+.yt iframe{width:100%;height:100%;border:0}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.nav button{border:1px solid var(--hot);background:none;border-radius:99px;padding:9px;cursor:pointer}
 #msg{color:var(--soft);margin:16px 0 4px;min-height:1.5em}
 ul{list-style:none;padding:0}
 li button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--panel);padding:13px 0;cursor:pointer}
@@ -66,7 +70,7 @@ footer{color:var(--soft);font-size:14px;margin-top:28px;text-align:center}
 <p id="msg" role="status"></p>
 <section id="now" hidden></section>
 <ul id="list"></ul>
-<footer>Hecha con cariño para Angela 💗<br>Vistas previas cortas de iTunes.</footer>
+<footer>Hecha con cariño para Angela 💗<br>Canciones completas desde YouTube; las demás, vista previa de iTunes.</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -115,6 +119,23 @@ function render(){
   b.textContent=t;b.onclick=()=>play(t,b);li.append(b);return li}));
  $("msg").textContent=titles.length?titles.length+" canciones. Toca una.":failed[artist]?"No se pudo cargar la lista. Revisa tu internet y recarga la página.":q?"No encontré esa canción.":"Cargando canciones…";
 }
+// Videos de YouTube ya identificados: [audio (MP3), video (MP4)]
+const YT={"Die For You":["uPD0QOGTmMI"],"Call Out My Name":["M4ZoCHID9GI"],"The Hills":["yzTuBuRdAyA"],"Earned It":["UmLB8Smjcyk","waU75jdUnYw"],"Kiss Land":["JKWmlhmj-4I","Wq6V9YpE1aE"],"Sidewalks":["sK-T-cmznY8"],"Hardest to Love":["pM3nIOYF2W8"],"House of Balloons":["3nMW5InzjGQ"],"The Birds Pt. 1":["cXbmyPjJmz0"],"The Birds Pt. 2":["3JIuQ52eTx0"],"Less Than Zero":["DgBAiYGJ6zs"],"Trust Issues":["8gpmSzcJIl0"],"Six Feet Under":["Yu7kHJqKRW8"],"Red Terror":["9GFQCDz2Jr8","UxzKSHLqdfo"],"As You Are":["8CWy_-afIpY"],"Too Late":["nl71vFvVOvw"],"My Only Vice":["oNlYYSJPcTI"],"The Knowing":["uxsoB8vwR8c","vPp5Ty9EE6k"],"Thursday":["A3sRDCMSfG8"],"Or Nah":["ZYVQAsQ6QmI"],"Wicked Games":["lcWZtYB_-ZM","O1OTWCd40bc"],"Blinding Lights":["4NRXx6U8ABQ"],"Save Your Tears":["XXYlFuWEuKI"],"Starboy":["34Na4j8AVgA"]};
+const IDS=new Map(Object.entries(YT).map(([t,v])=>[key(t),v]));
+let ytReady;
+function youtube(){
+ return ytReady||=new Promise((ok,fail)=>{
+  if(window.YT&&window.YT.Player)return ok();
+  window.onYouTubeIframeAPIReady=ok;
+  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";
+  s.onerror=()=>{ytReady=null;s.remove();fail()};document.head.append(s);
+ });
+}
+// Canción anterior o siguiente de la lista que se ve
+function skip(step){
+ const all=[...$("list").querySelectorAll("button")],i=all.findIndex(x=>x.classList.contains("sel"));
+ if(all.length)all[(i+step+all.length)%all.length].click();
+}
 function stop(){pick++;$("now").hidden=true;$("now").replaceChildren();$("disc").classList.remove("on");$("label").style.backgroundImage=""}
 async function play(name,b){
  stop();const my=pick,who=artist,kind=mode;
@@ -124,8 +145,23 @@ async function play(name,b){
  const q=encodeURIComponent(who+" "+name);
  [["Completa en YouTube","https://www.youtube.com/results?search_query="+q],["Completa en Spotify","https://open.spotify.com/search/"+q]].forEach(([text,href])=>{
   const a=document.createElement("a");a.textContent=text;a.href=href;a.target="_blank";a.rel="noopener";links.append(a)});
- $("now").append(title,note,links);$("now").hidden=false;
+ const nav=document.createElement("div");nav.className="nav";
+ [["Anterior",-1],["Siguiente",1]].forEach(([text,step])=>{const x=document.createElement("button");x.textContent=text;x.onclick=()=>skip(step);nav.append(x)});
+ $("now").append(title,note,nav,links);$("now").hidden=false;
  $("disc").scrollIntoView({behavior:"smooth",block:"start"});
+ const ids=who==="The Weeknd"&&IDS.get(key(name));
+ if(ids){
+  const id=kind==="song"?ids[0]:ids[1]||ids[0],box=document.createElement("div"),slot=document.createElement("div");
+  box.className="yt";box.append(slot);note.replaceWith(box);
+  links.firstChild.href="https://www.youtube.com/watch?v="+id;
+  $("label").style.backgroundImage=`url("https://i.ytimg.com/vi/${id}/hqdefault.jpg")`;
+  try{await youtube()}catch{if(my===pick)box.textContent="No cargó el reproductor. Ábrela en YouTube.";return}
+  if(my!==pick)return;
+  new window.YT.Player(slot,{videoId:id,width:"100%",height:"100%",playerVars:{autoplay:1,playsinline:1,rel:0},events:{
+   onStateChange:e=>{if(my!==pick)return;$("disc").classList.toggle("on",e.data===1);if(e.data===0)skip(1)},
+   onError:()=>{if(my===pick)box.textContent="Este video no se puede reproducir aquí. Ábrelo en YouTube."}}});
+  return;
+ }
  let r;
  try{
   const res=await itunes("search",{term:who+" "+name,entity:kind,media:kind==="song"?"music":"musicVideo",limit:25});
@@ -137,7 +173,8 @@ async function play(name,b){
  const m=document.createElement(kind==="song"?"audio":"video");
  m.src=r.previewUrl;m.controls=true;m.playsInline=true;
  m.onplay=()=>$("disc").classList.add("on");
- m.onpause=m.onended=()=>$("disc").classList.remove("on");
+ m.onpause=()=>$("disc").classList.remove("on");
+ m.onended=()=>{$("disc").classList.remove("on");skip(1)};
  $("label").style.backgroundImage=`url("${r.artworkUrl100.replace("100x100","400x400")}")`;
  note.replaceWith(m);m.play().catch(()=>{});
 }
