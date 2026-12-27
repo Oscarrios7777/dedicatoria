@@ -32,7 +32,8 @@ input::placeholder{color:var(--soft)}
 #now video,#now audio{width:100%;margin-top:10px;border-radius:10px}
 .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
 a{color:var(--hot);font-weight:600}
-.seg[hidden]{display:none}
+.seg[hidden],.seg button[hidden],.nav[hidden]{display:none}
+#views{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:auto}
 #now p{color:var(--soft);margin-top:6px}
 .yt{aspect-ratio:16/9;margin-top:10px;border-radius:10px;overflow:hidden}
 .yt iframe{width:100%;height:100%;border:0}
@@ -65,6 +66,7 @@ footer{color:var(--soft);font-size:14px;margin-top:28px;text-align:center}
 <div class="seg" id="views" aria-label="Lista">
  <button data-v="fav" aria-pressed="false">Mis favoritas</button>
  <button data-v="all" aria-pressed="true">Todas</button>
+ <button data-v="albums" aria-pressed="false">Álbumes</button>
 </div>
 <input id="q" type="search" placeholder="Nombre de la canción" aria-label="Nombre de la canción" autocomplete="off">
 <p id="msg" role="status"></p>
@@ -109,9 +111,37 @@ async function load(who){
   }
  }catch{loaded[who]=false;failed[who]=true;if(artist===who)render()}
 }
+// Álbumes completos (listas de YouTube): [nombre, id de la lista]
+const ALBUMS={"The Weeknd":[["Trilogy","OLAK5uy_kuQZ9ngdh6JYPl9oPgSqno1BUf8Jqt_iU"],["Kiss Land","PLgaFNC_I_ZkkkkA05JVCpDX2gfh8DwUVj"],["Beauty Behind The Madness","PLMQGes0MPmIxh8R_FLv7flzGbZOgw27pD"],["Starboy","OLAK5uy_nl-XrT4Q4vuhtuzHGfIuY5a0Rao4J8LdM"],["After Hours","PLATQ8iWXs4GybTkQL1UWnpZjHF3l7yr7P"],["Dawn FM","PLFAcddgaFN8zk28-ZgEReeyVTMhW7yQFr"],["Hurry Up Tomorrow","PLSwkZYblTUQropz6QTJMO5GvarQZmLC1E"]],
+Deftones:[["Around the Fur","PLNRsYvRgbfmpNF7e3MEPGDs4nYQdb11K_"],["White Pony","OLAK5uy_mJs9B-4grTxcwTJx8vLF10SI5jkzqDrEg"],["Deftones","PLNRsYvRgbfmpHp7IbC3m6YuT9rr47ce7q"],["Diamond Eyes","OLAK5uy_mzdSss7UIV0ZF0wudG1-um8OVrfXGMrkM"],["Koi No Yokan","PLNRsYvRgbfmoYdVRWd1r5wuu9mn438Id9"]]};
+function playAlbum(name,list,b){
+ stop();const my=pick;
+ document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+ const title=document.createElement("b"),box=document.createElement("div"),f=document.createElement("iframe"),nav=document.createElement("div"),a=document.createElement("a");
+ title.textContent=name;box.className="yt";nav.className="nav";nav.hidden=true;
+ f.title=name;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
+ f.src="https://www.youtube.com/embed/videoseries?list="+list+"&autoplay=1&playsinline=1&rel=0&enablejsapi=1";
+ a.textContent="Ver el álbum en YouTube";a.href="https://www.youtube.com/playlist?list="+list;a.target="_blank";a.rel="noopener";
+ box.append(f);$("now").append(title,box,nav,a);$("now").hidden=false;
+ youtube().then(()=>{if(my!==pick)return;
+  const player=new window.YT.Player(f,{events:{
+   onReady:()=>{[["Anterior","previousVideo"],["Siguiente","nextVideo"]].forEach(([text,go])=>{const x=document.createElement("button");x.textContent=text;x.onclick=()=>player[go]();nav.append(x)});nav.hidden=false},
+   onStateChange:e=>{if(my===pick)$("disc").classList.toggle("on",e.data===1)}}});
+ }).catch(()=>{});
+ $("disc").scrollIntoView({behavior:"smooth",block:"start"});
+}
 function render(){
  const q=key($("q").value),weeknd=artist==="The Weeknd";
- $("views").hidden=!weeknd;
+ $("views").firstElementChild.hidden=!weeknd;
+ const shown=!weeknd&&view==="fav"?"all":view;
+ [...$("views").children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===shown));
+ $("q").hidden=shown==="albums";
+ if(shown==="albums"){
+  $("list").replaceChildren(...ALBUMS[artist].map(([name,list])=>{
+   const li=document.createElement("li"),b=document.createElement("button");
+   b.textContent=name;b.onclick=()=>playAlbum(name,list,b);li.append(b);return li}));
+  $("msg").textContent="Toca un álbum y suena completo, canción tras canción.";return;
+ }
  let titles=weeknd&&view==="fav"?FAV:[...catalog[artist].values()].sort((a,b)=>a.localeCompare(b));
  titles=titles.filter(t=>key(t).includes(q));
  $("list").replaceChildren(...titles.map(t=>{
