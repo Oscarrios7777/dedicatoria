@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuestra música · The Weeknd y Deftones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0508;--panel:#2b0a10;--ink:#fbeee9;--soft:#c9a3a0;--hot:#ff3b4e;--on:#1a0508}
+body[data-a="Deftones"]{--bg:#0d1618;--panel:#172629;--ink:#eef5f3;--soft:#98b0b0;--hot:#a9e4da;--on:#0d1618}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif;transition:background .5s,color .5s;padding-bottom:24px}
+main{max-width:560px;margin:auto;padding:20px 16px}
+h1{font:800 clamp(2rem,10vw,3.1rem)/1.05 Unbounded,sans-serif;letter-spacing:-.03em}
+.sub{color:var(--soft);margin-top:8px}
+.stage{display:flex;justify-content:center;margin:24px 0}
+.disc{width:min(68vw,270px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+ background:repeating-radial-gradient(circle,#070707 0 3px,#1c1c1c 4px 5px);box-shadow:0 0 70px -12px var(--hot);animation:spin 5s linear infinite paused}
+.disc.on{animation-play-state:running}
+.label{width:42%;aspect-ratio:1;border-radius:50%;background:var(--hot) center/cover;position:relative}
+.label::after{content:"";position:absolute;inset:45%;border-radius:50%;background:var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);padding:4px;border-radius:99px;margin-bottom:10px}
+button,input{font:inherit;color:inherit}
+.seg button{border:0;background:none;padding:11px;border-radius:99px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--hot);color:var(--on)}
+input{width:100%;background:transparent;border:0;border-bottom:2px solid var(--hot);padding:14px 2px;font-size:18px;border-radius:0}
+input::placeholder{color:var(--soft)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#now{background:var(--panel);border-radius:20px;padding:14px;margin-bottom:16px}
+#now video,#now audio{width:100%;margin-top:10px;border-radius:10px}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+a{color:var(--hot);font-weight:600}
+#msg{color:var(--soft);margin:16px 0 4px;min-height:1.5em}
+ul{list-style:none;padding:0}
+li button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--panel);padding:10px 0;cursor:pointer}
+li img{width:52px;height:52px;border-radius:8px;object-fit:cover}
+li span{min-width:0}
+li b,li small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li small{color:var(--soft)}
+li button.sel b{color:var(--hot)}
+footer{color:var(--soft);font-size:14px;margin-top:28px;text-align:center}
+@media(prefers-reduced-motion:reduce){.disc{animation:none}body{transition:none}}
+</style>
+</head>
+<body data-a="The Weeknd">
+<main>
+<h1>Nuestra<br>música</h1>
+<p class="sub">Solo de las que nos gustan, bb.</p>
+<div class="stage"><div class="disc" id="disc"><div class="label" id="label"></div></div></div>
+<div class="seg" id="artists" aria-label="Artista">
+ <button data-v="The Weeknd" aria-pressed="true">The Weeknd</button>
+ <button data-v="Deftones" aria-pressed="false">Deftones</button>
+</div>
+<div class="seg" id="modes" aria-label="Modo">
+ <button data-v="song" aria-pressed="true">MP3 · escuchar</button>
+ <button data-v="musicVideo" aria-pressed="false">MP4 · ver video</button>
+</div>
+<input id="q" type="search" placeholder="Nombre de la canción" aria-label="Nombre de la canción" autocomplete="off">
+<p id="msg" role="status"></p>
+<section id="now" hidden></section>
+<ul id="list"></ul>
+<footer>Hecha con cariño para Angela 💗<br>Vistas previas cortas de iTunes.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let artist="The Weeknd",mode="song",ticket=0,timer,n=0;
+const cache={};
+// JSONP: la API de iTunes se puede usar así desde GitHub Pages
+function itunes(term,entity){
+ return new Promise((ok,fail)=>{
+  const cb="it"+(++n),s=document.createElement("script");
+  const done=()=>{clearTimeout(t);s.remove();window[cb]=()=>{}};
+  const t=setTimeout(()=>{done();fail()},10000);
+  window[cb]=d=>{done();ok(d.results||[])};
+  s.onerror=()=>{done();fail()};
+  s.src="https://itunes.apple.com/search?"+new URLSearchParams({term,entity,media:entity==="song"?"music":"musicVideo",limit:200,callback:cb});
+  document.head.append(s);
+ });
+}
+const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+async function search(){
+ const my=++ticket,q=$("q").value.trim(),key=[artist,mode,q].join("|");
+ $("msg").textContent="Buscando…";$("list").replaceChildren();
+ try{
+  const raw=cache[key]||await itunes((artist+" "+q).trim(),mode);
+  if(my!==ticket)return;
+  cache[key]=raw;
+  const seen=new Set();
+  const res=raw.filter(r=>{
+   const name=plain(r.trackName||"");
+   if(!r.previewUrl||!plain(r.artistName).includes(plain(artist))||!name.includes(plain(q))||seen.has(name))return false;
+   return seen.add(name);
+  }).slice(0,30);
+  $("msg").textContent=res.length?(q?"Toca una canción":"Para empezar, toca una"):"No encontré esa. Prueba con otro nombre o cambia de artista o modo.";
+  res.forEach(add);
+ }catch{if(my===ticket)$("msg").textContent="No se pudo buscar. Revisa tu internet y vuelve a escribir."}
+}
+function add(r){
+ const li=document.createElement("li"),b=document.createElement("button"),img=new Image(),s=document.createElement("span"),t=document.createElement("b"),a=document.createElement("small");
+ img.src=r.artworkUrl100;img.alt="";img.loading="lazy";t.textContent=r.trackName;a.textContent=r.collectionName||r.artistName;
+ s.append(t,a);b.append(img,s);b.onclick=()=>play(r,b);li.append(b);$("list").append(li);
+}
+function stop(){$("now").hidden=true;$("now").replaceChildren();$("disc").classList.remove("on");$("label").style.backgroundImage=""}
+function play(r,b){
+ stop();
+ document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+ const title=document.createElement("b"),m=document.createElement(mode==="song"?"audio":"video"),links=document.createElement("div");
+ title.textContent=r.trackName;m.src=r.previewUrl;m.controls=true;m.playsInline=true;links.className="links";
+ const q=encodeURIComponent(artist+" "+r.trackName);
+ [["Completa en YouTube","https://www.youtube.com/results?search_query="+q],["Completa en Spotify","https://open.spotify.com/search/"+q]].forEach(([text,href])=>{
+  const a=document.createElement("a");a.textContent=text;a.href=href;a.target="_blank";a.rel="noopener";links.append(a)});
+ m.onplay=()=>$("disc").classList.add("on");
+ m.onpause=m.onended=()=>$("disc").classList.remove("on");
+ $("label").style.backgroundImage=`url("${r.artworkUrl100.replace("100x100","400x400")}")`;
+ $("now").append(title,m,links);$("now").hidden=false;
+ m.play().catch(()=>{});
+ $("disc").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function seg(id,set){
+ $(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  [...$(id).children].forEach(x=>x.setAttribute("aria-pressed",x===b));set(b.dataset.v);stop();search()};
+}
+seg("artists",v=>{artist=v;document.body.dataset.a=v});
+seg("modes",v=>mode=v);
+$("q").oninput=()=>{clearTimeout(timer);ticket++;timer=setTimeout(search,450)};
+search();
+</script>
+</body>
+</html>
