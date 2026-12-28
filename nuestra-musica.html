@@ -38,6 +38,7 @@ a{color:var(--hot);font-weight:600}
 .yt iframe{width:100%;height:100%;border:0}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .nav button{border:1px solid var(--hot);background:none;border-radius:99px;padding:9px;cursor:pointer}
+#full{color:var(--soft);font-size:14px}
 #msg{color:var(--soft);margin:16px 0 4px;min-height:1.5em}
 ul{list-style:none;padding:0}
 li button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--panel);padding:13px 0;cursor:pointer}
@@ -68,6 +69,7 @@ footer{color:var(--soft);font-size:14px;margin-top:28px;text-align:center}
 </div>
 <input id="q" type="search" placeholder="Nombre de la canción" aria-label="Nombre de la canción" autocomplete="off">
 <p id="msg" role="status"></p>
+<p id="full" role="status"></p>
 <section id="now" hidden></section>
 <ul id="list"></ul>
 <footer>Hecha con cariño para Angela 💗<br>Canciones completas desde YouTube; las demás, vista previa de iTunes.</footer>
@@ -150,6 +152,49 @@ function skip(step){
  const all=[...$("list").querySelectorAll("button")],i=all.findIndex(x=>x.classList.contains("sel"));
  if(all.length)all[(i+step+all.length)%all.length].click();
 }
+// Listas de álbumes en YouTube: de aquí sale el video completo de cada canción, sin clave
+const LISTS={"The Weeknd":["OLAK5uy_kuQZ9ngdh6JYPl9oPgSqno1BUf8Jqt_iU","OLAK5uy_nl-XrT4Q4vuhtuzHGfIuY5a0Rao4J8LdM","PLATQ8iWXs4GybTkQL1UWnpZjHF3l7yr7P","PLFAcddgaFN8zk28-ZgEReeyVTMhW7yQFr","PLSwkZYblTUQropz6QTJMO5GvarQZmLC1E","PLMQGes0MPmIxh8R_FLv7flzGbZOgw27pD","PLgaFNC_I_ZkkkkA05JVCpDX2gfh8DwUVj"],
+Deftones:["PLNRsYvRgbfmpNF7e3MEPGDs4nYQdb11K_","OLAK5uy_mJs9B-4grTxcwTJx8vLF10SI5jkzqDrEg","PLNRsYvRgbfmpHp7IbC3m6YuT9rr47ce7q","OLAK5uy_mzdSss7UIV0ZF0wudG1-um8OVrfXGMrkM","PLNRsYvRgbfmoYdVRWd1r5wuu9mn438Id9"]};
+const INDEX=new Map(),indexing={};
+try{JSON.parse(localStorage.getItem("indice")||"[]").forEach(([k,v])=>INDEX.set(k,v))}catch{}
+function idsOf(list){
+ return new Promise(ok=>{
+  const holder=document.createElement("div"),slot=document.createElement("div");
+  holder.style.cssText="position:fixed;left:-9999px;top:0;width:200px;height:200px";holder.setAttribute("aria-hidden","true");
+  holder.append(slot);document.body.append(holder);
+  let player,tries=0;
+  const timer=setInterval(()=>{
+   const ids=player&&player.getPlaylist&&player.getPlaylist();
+   if((ids&&ids.length)||++tries>30){clearInterval(timer);try{player.destroy()}catch{}holder.remove();ok(ids||[])}
+  },400);
+  player=new window.YT.Player(slot,{width:200,height:200,playerVars:{listType:"playlist",list}});
+ });
+}
+const clean=(t,who)=>key(t.replace(new RegExp("^\\s*"+who+"\\s*[-–|:]\\s*","i"),"").replace(/[([][^)\]]*(official|audio|video|lyric|visuali|remaster|explicit|feat|ft\.)[^)\]]*[)\]]/gi,"").replace(/\s(feat|ft)\.? .*$/i,""));
+async function index(who){
+ if(indexing[who])return;indexing[who]=true;
+ try{
+  await youtube();
+  for(const list of LISTS[who]){
+   const ids=await idsOf(list);
+   for(let i=0;i<ids.length;i+=6){
+    await Promise.all(ids.slice(i,i+6).map(async id=>{
+     try{
+      const d=await(await fetch("https://noembed.com/embed?url="+encodeURIComponent("https://www.youtube.com/watch?v="+id))).json();
+      const k=d.title&&who+"|"+clean(d.title,who);
+      if(k&&!INDEX.has(k))INDEX.set(k,id);
+     }catch{}
+    }));
+   }
+   try{localStorage.setItem("indice",JSON.stringify([...INDEX]))}catch{}
+   if(artist===who)count();
+  }
+ }catch{indexing[who]=false}
+}
+function count(){
+ const n=[...catalog[artist].keys()].filter(k=>INDEX.has(artist+"|"+k)||(artist==="The Weeknd"&&IDS.has(k))).length;
+ $("full").textContent=n?n+" suenan completas.":"";
+}
 function stop(){pick++;$("now").hidden=true;$("now").replaceChildren();$("disc").classList.remove("on");$("label").style.backgroundImage=""}
 async function play(name,b){
  stop();const my=pick,who=artist,kind=mode;
@@ -164,6 +209,7 @@ async function play(name,b){
  $("now").append(title,note,nav,links);$("now").hidden=false;
  $("disc").scrollIntoView({behavior:"smooth",block:"start"});
  let ids=who==="The Weeknd"&&IDS.get(key(name));
+ if(!ids&&INDEX.has(who+"|"+key(name)))ids=[INDEX.get(who+"|"+key(name))];
  if(!ids){const found=await findVideo(who,name,kind);if(my!==pick)return;if(found)ids=[found]}
  if(ids){
   const id=kind==="song"?ids[0]:ids[1]||ids[0],box=document.createElement("div");
@@ -202,11 +248,11 @@ function seg(id,set){
  $(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;
   [...$(id).children].forEach(x=>x.setAttribute("aria-pressed",x===b));set(b.dataset.v);stop();render()};
 }
-seg("artists",v=>{artist=v;document.body.dataset.a=v;load(v)});
+seg("artists",v=>{artist=v;document.body.dataset.a=v;load(v);count();index(v)});
 seg("modes",v=>mode=v);
 seg("views",v=>view=v);
 $("q").oninput=render;
-render();load(artist);
+render();load(artist);count();index(artist);
 </script>
 </body>
 </html>
