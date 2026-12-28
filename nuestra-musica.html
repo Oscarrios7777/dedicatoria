@@ -59,10 +59,6 @@ footer{color:var(--soft);font-size:14px;margin-top:28px;text-align:center}
  <button data-v="The Weeknd" aria-pressed="true">The Weeknd</button>
  <button data-v="Deftones" aria-pressed="false">Deftones</button>
 </div>
-<div class="seg" id="modes" aria-label="Modo">
- <button data-v="song" aria-pressed="true">MP3 · escuchar</button>
- <button data-v="musicVideo" aria-pressed="false">MP4 · ver video</button>
-</div>
 <div class="seg" id="views" aria-label="Lista">
  <button data-v="fav" aria-pressed="false">Mis favoritas</button>
  <button data-v="all" aria-pressed="true">Todas</button>
@@ -122,7 +118,7 @@ function render(){
  $("msg").textContent=titles.length?titles.length+" canciones. Toca una.":failed[artist]?"No se pudo cargar la lista. Revisa tu internet y recarga la página.":q?"No encontré esa canción.":"Cargando canciones…";
 }
 // Videos de YouTube ya identificados: [audio (MP3), video (MP4)]
-const YT={"Die For You":["uPD0QOGTmMI"],"Call Out My Name":["M4ZoCHID9GI"],"The Hills":["yzTuBuRdAyA"],"Earned It":["UmLB8Smjcyk","waU75jdUnYw"],"Kiss Land":["JKWmlhmj-4I","Wq6V9YpE1aE"],"Sidewalks":["sK-T-cmznY8"],"Hardest to Love":["pM3nIOYF2W8"],"House of Balloons":["3nMW5InzjGQ"],"The Birds Pt. 1":["cXbmyPjJmz0"],"The Birds Pt. 2":["3JIuQ52eTx0"],"Less Than Zero":["DgBAiYGJ6zs"],"Trust Issues":["8gpmSzcJIl0"],"Six Feet Under":["Yu7kHJqKRW8"],"Red Terror":["9GFQCDz2Jr8","UxzKSHLqdfo"],"As You Are":["8CWy_-afIpY"],"Too Late":["nl71vFvVOvw"],"My Only Vice":["oNlYYSJPcTI"],"The Knowing":["uxsoB8vwR8c","vPp5Ty9EE6k"],"Thursday":["A3sRDCMSfG8"],"Or Nah":["ZYVQAsQ6QmI"],"Wicked Games":["lcWZtYB_-ZM","O1OTWCd40bc"],"Blinding Lights":["4NRXx6U8ABQ"],"Save Your Tears":["XXYlFuWEuKI"],"Starboy":["34Na4j8AVgA"]};
+const YT={"Die For You":["CVw7iulcI98"],"Call Out My Name":["1xda50Ije_Q"],"The Hills":["kSPWipwI4A8"],"Earned It":["UmLB8Smjcyk","waU75jdUnYw"],"Kiss Land":["JKWmlhmj-4I","Wq6V9YpE1aE"],"Sidewalks":["sK-T-cmznY8"],"Hardest to Love":["pM3nIOYF2W8"],"House of Balloons":["3nMW5InzjGQ"],"The Birds Pt. 1":["cXbmyPjJmz0"],"The Birds Pt. 2":["3JIuQ52eTx0"],"Less Than Zero":["DgBAiYGJ6zs"],"Trust Issues":["8gpmSzcJIl0"],"Six Feet Under":["Yu7kHJqKRW8"],"Red Terror":["9GFQCDz2Jr8","UxzKSHLqdfo"],"As You Are":["8CWy_-afIpY"],"Too Late":["nl71vFvVOvw"],"My Only Vice":["oNlYYSJPcTI"],"The Knowing":["uxsoB8vwR8c","vPp5Ty9EE6k"],"Thursday":["A3sRDCMSfG8"],"Or Nah":["yOLR3f4zuI4"],"Wicked Games":["lcWZtYB_-ZM","O1OTWCd40bc"],"Blinding Lights":["zzVdhkGBTcA"],"Save Your Tears":["3o4ug07qJBI"],"Starboy":["4JxIrAbbuwU"]};
 const IDS=new Map(Object.entries(YT).map(([t,v])=>[key(t),v]));
 let ytReady;
 // Pega aquí tu clave de YouTube Data API v3 (restringida a oscarrios7777.github.io)
@@ -132,7 +128,7 @@ async function findVideo(who,name,kind){
  try{const v=localStorage.getItem(k);if(v)return v}catch{}
  if(!API_KEY)return null;
  try{
-  const q=who+" "+name+(kind==="song"?" official audio":" official video");
+  const q=who+" "+name+" lyrics";
   const r=await fetch("https://www.googleapis.com/youtube/v3/search?"+new URLSearchParams({part:"snippet",type:"video",videoEmbeddable:"true",maxResults:1,q,key:API_KEY}));
   const id=(await r.json()).items?.[0]?.id?.videoId;
   if(id)try{localStorage.setItem(k,id)}catch{}
@@ -200,9 +196,9 @@ async function play(name,b){
  stop();const my=pick,who=artist,kind=mode;
  document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
  const title=document.createElement("b"),note=document.createElement("p"),links=document.createElement("div");
- title.textContent=name;note.textContent="Buscando la vista previa…";links.className="links";
- const q=encodeURIComponent(who+" "+name);
- [["Completa en YouTube","https://www.youtube.com/results?search_query="+q],["Completa en Spotify","https://open.spotify.com/search/"+q]].forEach(([text,href])=>{
+ title.textContent=name;note.textContent="Buscando el video…";links.className="links";
+ const q=encodeURIComponent(who+" "+name+" lyrics");
+ [["Ver en YouTube","https://www.youtube.com/results?search_query="+q]].forEach(([text,href])=>{
   const a=document.createElement("a");a.textContent=text;a.href=href;a.target="_blank";a.rel="noopener";links.append(a)});
  const nav=document.createElement("div");nav.className="nav";
  [["Anterior",-1],["Siguiente",1]].forEach(([text,step])=>{const x=document.createElement("button");x.textContent=text;x.onclick=()=>skip(step);nav.append(x)});
@@ -212,7 +208,7 @@ async function play(name,b){
  if(!ids&&INDEX.has(who+"|"+key(name)))ids=[INDEX.get(who+"|"+key(name))];
  if(!ids){const found=await findVideo(who,name,kind);if(my!==pick)return;if(found)ids=[found]}
  if(ids){
-  const id=kind==="song"?ids[0]:ids[1]||ids[0],box=document.createElement("div");
+  const id=ids[0],box=document.createElement("div");
   box.className="yt";
   // El video se inserta directo: se ve aunque el navegador bloquee el script de control
   const f=document.createElement("iframe");
@@ -228,28 +224,13 @@ async function play(name,b){
   }).catch(()=>{});
   return;
  }
- let r;
- try{
-  const res=await itunes("search",{term:who+" "+name,entity:kind,media:kind==="song"?"music":"musicVideo",limit:25});
-  const ok=res.filter(x=>x.previewUrl&&plain(x.artistName).includes(plain(who)));
-  r=ok.find(x=>key(x.trackName)===key(name))||ok.find(x=>key(x.trackName).startsWith(key(name)));
- }catch{}
- if(my!==pick)return;
- if(!r){note.textContent="No hay vista previa de esta. Ábrela en YouTube o Spotify.";return}
- const m=document.createElement(kind==="song"?"audio":"video");
- m.src=r.previewUrl;m.controls=true;m.playsInline=true;
- m.onplay=()=>$("disc").classList.add("on");
- m.onpause=()=>$("disc").classList.remove("on");
- m.onended=()=>{$("disc").classList.remove("on");skip(1)};
- $("label").style.backgroundImage=`url("${r.artworkUrl100.replace("100x100","400x400")}")`;
- note.replaceWith(m);m.play().catch(()=>{});
+ note.textContent="Todavía no tengo su video. Ábrela en YouTube.";
 }
 function seg(id,set){
  $(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;
   [...$(id).children].forEach(x=>x.setAttribute("aria-pressed",x===b));set(b.dataset.v);stop();render()};
 }
 seg("artists",v=>{artist=v;document.body.dataset.a=v;load(v);count();index(v)});
-seg("modes",v=>mode=v);
 seg("views",v=>view=v);
 $("q").oninput=render;
 render();load(artist);count();index(artist);
