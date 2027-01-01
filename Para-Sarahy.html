@@ -13,7 +13,7 @@ canvas{width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;disp
 </style>
 </head>
 <body>
-<canvas id="c" width="720" height="1280" role="img" aria-label="Flores que se llenan de color bajo la lluvia. Mami Sarahy: la quiero mushooo y estoy agradecido de que sea mi mamii. La amo. Toca para repetir."></canvas>
+<canvas id="c" width="720" height="1280" role="img" aria-label="Flores que se llenan de color bajo la lluvia. Mami Sarahy: te quiero mushooo y estoy agradecido de que seas mi mamii. Te amo. Toca para repetir."></canvas>
 <script>
 const out=document.getElementById("c"),g=out.getContext("2d");
 const W=720,H=1280,S=3,w=240,h=427,TAU=Math.PI*2;
@@ -137,8 +137,8 @@ function cuadro(t){
   velo.addColorStop(0,"rgba(3,4,8,0)");velo.addColorStop(1,"rgba(3,4,8,.94)");
   g.fillStyle=velo;g.fillRect(0,930,W,350);
   linea("Mami Sarahy ♥",1070,"92px Firma,cursive","#ffc2cc",(t-9.2)/1);
-  linea("La quiero mushooo y estoy agradecido",1132,"36px Carta,serif","#fff3e0",(t-10.4)/1);
-  linea("de que sea mi mamii. ¡La amo! 💗",1176,"36px Carta,serif","#fff3e0",(t-11.2)/1);
+  linea("Te quiero mushooo y estoy agradecido",1132,"36px Carta,serif","#fff3e0",(t-10.4)/1);
+  linea("de que seas mi mamii. ¡Te amo! 💗",1176,"36px Carta,serif","#fff3e0",(t-11.2)/1);
   g.font="18px ui-monospace,monospace";g.textAlign="center";g.fillStyle="rgba(255,255,255,.5)";
   g.fillText("Hecha por Oscar_rios777",W/2,H-28);
 }
