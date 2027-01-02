@@ -82,7 +82,7 @@ footer{position:fixed;left:10px;bottom:max(8px,env(safe-area-inset-bottom));font
 </section>
 <section class="escena" id="cuatro"><div id="mesa"></div></section>
 
-<div class="musica"><div><span>♫ The Weeknd, Die For You</span><button id="play" aria-label="Poner canción">▶</button></div><div id="video"></div></div>
+<div class="musica"><div><span>♫ The Weeknd, Six Feet Under</span><button id="play" aria-label="Poner canción">▶</button></div><div id="video"></div></div>
 <dialog id="ventana"></dialog>
 <div class="tela"></div>
 <footer>Hecha por Oscar_rios777</footer>
@@ -204,7 +204,7 @@ function ir(id){document.querySelectorAll(".escena").forEach(e=>e.classList.togg
 function ajustar(){const k=Math.min(innerWidth/390,(innerHeight-70)/690,1.5);$("#mesa").style.transform=`translate(-50%,calc(-50% + 22px)) scale(${k})`}
 addEventListener("resize",ajustar);
 function poner(si){
-  $("#video").innerHTML=si?'<iframe src="https://www.youtube.com/embed/CVw7iulcI98?autoplay=1&playsinline=1" title="Die For You, The Weeknd" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>':"";
+  $("#video").innerHTML=si?'<iframe src="https://www.youtube.com/embed/Yu7kHJqKRW8?autoplay=1&playsinline=1" title="Six Feet Under, The Weeknd" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>':"";
   $("#play").textContent=si?"■":"▶";$("#play").setAttribute("aria-label",si?"Quitar canción":"Poner canción");
   clearTimeout(poner.t);
 }
