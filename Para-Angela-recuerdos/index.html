@@ -5,175 +5,211 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Para Angela 🌼</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Fraunces,Georgia,serif;font-weight:500;color:#3d2a22;background:#0b0d0a;min-height:100vh}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-button:focus-visible{outline:3px solid #f3b21b;outline-offset:3px}
-section{display:none;min-height:100vh;min-height:100dvh;position:relative;overflow:hidden}
-section.ver{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:entra .9s ease}
-@keyframes entra{from{opacity:0;transform:scale(1.04)}}
-.mano{font-family:Caveat,cursive;font-weight:600}
-.jardin{position:absolute;inset:0;pointer-events:none}
-.jardin svg{position:absolute;animation:mece 5s ease-in-out infinite alternate}
-@keyframes mece{from{rotate:-5deg}to{rotate:6deg}}
-#uno,#dos{color:#fff}
-.rojo{position:relative;z-index:1;width:min(78vw,320px);aspect-ratio:4/3;background:#b4202c;border-radius:8px;box-shadow:0 20px 50px #000c;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9%;color:#fff;font-size:2rem;line-height:1.05;animation:flota 3.5s ease-in-out infinite}
-.rojo::before{content:"";position:absolute;inset:0;background:#8f1621;clip-path:polygon(0 0,100% 0,50% 55%);border-radius:8px}
-.rojo span{position:relative;max-width:11em}
-@keyframes flota{50%{translate:0 -10px}}
-.nota{position:relative;z-index:1;margin-top:26px;font-size:1.5rem;text-shadow:0 2px 8px #000;text-align:center;padding:0 20px}
-#flor{position:relative;width:min(92vw,420px);aspect-ratio:1}
-#flor svg{width:100%;height:100%;overflow:visible}
-.petalo{cursor:pointer;transition:transform 1.1s cubic-bezier(.3,.6,.6,1),opacity 1.1s}
-.petalo:focus-visible path{stroke:#f3b21b;stroke-width:4}
-.cae{opacity:0;pointer-events:none}
-#frase{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;background:#fffdf6;color:#b4143c;border-radius:99px;padding:12px 26px;font-size:1.7rem;white-space:nowrap;box-shadow:0 10px 30px #0009;pointer-events:none;opacity:0}
-#frase.sale{animation:sale 1.5s ease forwards}
-@keyframes sale{0%{opacity:0;scale:.5}18%{opacity:1;scale:1.06}80%{opacity:1}100%{opacity:0}}
-.seguir{position:relative;z-index:2;margin-top:18px;background:#fffdf6;color:#8f1621;border-radius:99px;padding:13px 28px;font-size:1.15rem}
-.seguir[hidden]{display:none}
-#tres,#cuatro{background:radial-gradient(ellipse at 50% 30%,#fbf1dc,#e8d2ac)}
-.crema{width:min(80vw,330px);aspect-ratio:3/2;position:relative;background:#f7ead0;box-shadow:0 18px 40px #6b4a2055;border-radius:6px;animation:flota 3.5s ease-in-out infinite}
-.crema::before{content:"";position:absolute;inset:0;background:#efddba;clip-path:polygon(0 0,100% 0,50% 60%)}
-.crema svg{position:absolute;width:38%;left:31%;top:30%}
-.de{font-size:1.9rem;margin:26px 0}
-#cuatro.ver{justify-content:flex-start;padding:28px 18px 60px;gap:34px;overflow:visible}
-.tarjeta{width:min(100%,460px);background:#fffdf7;border-radius:12px;padding:28px 24px;box-shadow:0 14px 34px #6b4a2040;rotate:-1deg}
-h1{font-size:clamp(2.4rem,11vw,3.2rem);line-height:1.05;color:#1f4d3a;text-align:center;margin-bottom:18px;text-wrap:balance}
-.tarjeta p{font-size:1.1rem;line-height:1.6;margin-bottom:12px}
-.firma{text-align:right;font-size:1.8rem;color:#b4143c}
-h2{font-size:1.7rem;color:#1f4d3a;text-align:center}
-.fotos{width:min(100%,460px);display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
-.polaroid{background:#fff;padding:8px 8px 6px;box-shadow:0 8px 20px #5a3c1844;rotate:-3deg;transition:rotate .25s,scale .25s}
-.polaroid:nth-child(even){rotate:3deg;translate:0 16px}
-.polaroid:hover{rotate:0deg;scale:1.03}
-.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.polaroid span{display:block;font-size:1.3rem;padding-top:4px}
-dialog{border:0;background:#fff;padding:10px 10px 6px;max-width:92vw;margin:auto;text-align:center;box-shadow:0 20px 60px #000a}
-dialog::backdrop{background:#1a1008dd}
-dialog img{display:block;max-width:calc(92vw - 20px);max-height:74vh}
-dialog p{font-size:1.6rem;padding-top:6px}
-.razones{width:min(100%,460px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.razones button{aspect-ratio:1;border-radius:14px;background:#1f4d3a;color:#fffdf7;font-size:2rem;padding:6px;box-shadow:0 6px 14px #5a3c1840}
-.razones button.abierta{background:#fffdf7;color:#b4143c;font-size:1.25rem;line-height:1.1}
-.cancion{width:min(100%,460px);background:#4a3320;color:#fdf3df;border-radius:14px;padding:16px;text-align:center}
-.cancion iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin-top:12px;display:block}
-.cancion button{margin-top:12px;background:#fdf3df;color:#4a3320;border-radius:99px;padding:11px 24px}
-footer{font:12px ui-monospace,monospace;opacity:.6}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#frase.sale{opacity:1}}
+html,body{height:100%;overflow:hidden;background:#050604}
+body{font-family:Newsreader,Georgia,serif;font-weight:500;color:#3a2a24}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #f3b21b;outline-offset:3px}
+.mono{font-family:"Space Mono",ui-monospace,monospace;font-weight:700}
+.escena{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+.escena.ver{opacity:1;visibility:visible}
+/* tela: la textura que cubre todo */
+.tela{position:fixed;inset:0;pointer-events:none;z-index:20;background:repeating-linear-gradient(0deg,#0000 0 2px,#0003 2px 3px),repeating-linear-gradient(90deg,#0000 0 2px,#0002 2px 3px);mix-blend-mode:multiply}
+.lienzo{width:100%;height:100%;display:block}
+.petalo-btn,#sobre{cursor:pointer}
+#sobre{animation:flota 3.6s ease-in-out infinite}
+@keyframes flota{50%{translate:0 -8px}}
+.mece{animation:mece 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes mece{from{rotate:-4deg}to{rotate:4deg}}
+.suelto{cursor:pointer;transition:transform .8s cubic-bezier(.3,.8,.3,1),opacity .6s}
+#aviso{position:absolute;right:14px;bottom:34px;background:#000b;color:#fff;border-radius:99px;padding:8px 14px;font-size:.8rem}
+#zoom{position:fixed;inset:-40%;background:#efece8;color:#6d6765;font-size:13px;line-height:1.7;overflow:hidden;z-index:10;transform:scale(0);border-radius:50%;pointer-events:none;transition:transform 1.4s cubic-bezier(.6,0,.4,1),opacity .9s,border-radius 1.4s;word-spacing:3px}
+#zoom.crece{transform:scale(1);border-radius:0}
+#zoom.fuera{opacity:0}
+#tres,#cuatro{background:radial-gradient(ellipse at 50% 40%,#fbf3e0,#e6d3ae 75%,#cdb488)}
+#tres.ver{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.de{font-size:.9rem;color:#8b7a63}
+.de i{font-size:2rem;color:#3a2a24;margin-left:8px}
+#crema{width:min(82vw,340px);animation:flota 3.6s ease-in-out infinite;filter:drop-shadow(0 16px 18px #7a5c2e55)}
+#mesa{position:absolute;left:50%;top:50%;width:390px;height:690px;transform-origin:center}
+.cosa{position:absolute;display:block;box-shadow:0 10px 24px #5a3c1855;transition:scale .25s,translate .25s;animation:llega .8s both cubic-bezier(.2,1.3,.4,1)}
+@keyframes llega{from{opacity:0;scale:.6;translate:0 60px}}
+.cosa:hover{scale:1.04}
+.polaroid{background:#fffdf8;padding:7px 7px 26px}
+.polaroid img{width:100%;height:100%;object-fit:cover;display:block}
+.carta{left:150px;top:18px;width:222px;height:318px;background:#fffefb;rotate:4deg;padding:26px 20px;text-align:center;border-radius:4px}
+.carta h1{font-size:2.7rem;line-height:1.08;color:#1f3d30;font-weight:500}
+.vino{display:block;width:100%;background:#6e1f33;color:#fff;border-radius:99px;padding:10px;font-size:1rem;margin-top:16px;text-align:center}
+.mapa{left:150px;top:428px;width:228px;height:232px;background:#fbf7ec;border-radius:16px;padding:12px;rotate:-2deg;text-align:left}
+.mapa small{font-size:.65rem;color:#8b8577}
+.mapa b{display:block;font-size:1.25rem;color:#16361f;margin-bottom:6px}
+.pegatina{position:absolute;pointer-events:none;filter:drop-shadow(0 6px 6px #5a3c1855);animation:llega .8s .9s both}
+.musica{position:fixed;left:50%;translate:-50%;top:max(10px,env(safe-area-inset-top));z-index:15;width:min(86vw,300px);background:#1d1a14e0;color:#f6efe2;border-radius:24px;padding:7px 8px 7px 16px;font-size:.85rem}
+.musica>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.musica button{width:30px;height:30px;border-radius:50%;background:#f6efe2;color:#1d1a14;flex:none}
+#video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:8px;display:block}
+dialog{border:0;margin:auto;width:min(90vw,370px);max-height:84vh;border-radius:16px;background:#fffdf6;color:#3a2a24;padding:20px;box-shadow:0 30px 70px #000a;overflow:auto}
+dialog[open]{animation:llega .45s cubic-bezier(.2,1.2,.4,1)}
+dialog::backdrop{background:#2a1d10b0;backdrop-filter:blur(6px)}
+dialog h2{text-align:center;font-size:1.4rem;color:#1f3d30;margin-bottom:12px}
+dialog p{font-size:1.05rem;line-height:1.55;margin-bottom:12px;font-style:italic}
+dialog img{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:8px}
+dialog .pie{font-size:1.4rem;color:#16361f;margin:12px 0 0;font-style:normal}
+footer{position:fixed;left:10px;bottom:max(8px,env(safe-area-inset-bottom));font:11px ui-monospace,monospace;color:#fff;mix-blend-mode:difference;opacity:.7;z-index:16}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="blanco" cx="50%" cy="90%" r="95%"><stop offset="0" stop-color="#a9a6bd"/><stop offset=".5" stop-color="#e9e7ee"/><stop offset="1" stop-color="#fff"/></radialGradient>
+    <radialGradient id="oro" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#eda512"/><stop offset="1" stop-color="#8d5602"/></radialGradient>
+    <linearGradient id="hoja" x1="0" x2="1"><stop offset="0" stop-color="#0d3314"/><stop offset="1" stop-color="#4d9a2c"/></linearGradient>
+    <linearGradient id="rojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8353f"/><stop offset="1" stop-color="#8c0f1e"/></linearGradient>
+  </defs>
+</svg>
 
-<section id="uno" class="ver">
-  <div class="jardin" data-flores="22"></div>
-  <button class="rojo mano" data-ir="dos"><span>ábrelo cuando me extrañes</span></button>
-  <div class="nota mano">toca el sobre, mi amor ♡</div>
+<section class="escena ver" id="uno"><svg class="lienzo" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice"></svg></section>
+<section class="escena" id="dos"><svg class="lienzo" viewBox="0 0 390 760" preserveAspectRatio="xMidYMid slice"></svg><div id="aviso" class="mono" aria-live="polite">toca un pétalo</div></section>
+<div id="zoom" class="mono" aria-hidden="true"></div>
+<section class="escena" id="tres">
+  <div class="de">DE <i>Oscar</i></div>
+  <button id="crema" aria-label="Abrir el sobre"></button>
+  <div class="de">PARA <i>Angela</i></div>
+  <div class="de">toca el sobre</div>
 </section>
+<section class="escena" id="cuatro"><div id="mesa"></div></section>
 
-<section id="dos">
-  <div class="jardin" data-flores="12" style="opacity:.45"></div>
-  <div id="flor"></div>
-  <div id="frase" class="mano" aria-live="polite"></div>
-  <div class="nota mano" id="quedan">deshoja la margarita, pétalo por pétalo</div>
-  <button class="seguir" id="seguir" data-ir="tres" hidden>Hay algo más para ti</button>
-</section>
-
-<section id="tres">
-  <div class="de mano">de: Oscar</div>
-  <button class="crema" data-ir="cuatro" aria-label="Abrir el sobre"></button>
-  <div class="de mano">para: Angela</div>
-</section>
-
-<section id="cuatro">
-  <article class="tarjeta">
-    <h1>Amo tu cabecita loca</h1>
-    <p>Mi Angela:</p>
-    <p>Amo cómo me miras, cómo te ríes y hasta las caritas que pones cuando crees que nadie te ve.</p>
-    <p>Contigo los viajes se hacen cortos, los días pesados se vuelven livianos y cualquier lugar se siente como casa.</p>
-    <p>Gracias por quedarte, por tu paciencia y por querer a este loco tal como es. En este 2027 quiero seguir sumando fotos, risas y planes contigo.</p>
-    <p>Eres mi lugar favorito.</p>
-    <p class="firma mano">Te amo mushooo, Oscar ♡</p>
-  </article>
-
-  <h2>Mis fotos favoritas de ti</h2>
-  <div class="fotos"></div>
-
-  <h2>Toca cada florcita</h2>
-  <div class="razones"></div>
-
-  <div class="cancion">
-    <p>Nuestra canción de hoy: <b>Die For You</b>, The Weeknd</p>
-    <div id="video"><button id="poner">▶ Ponerla</button></div>
-  </div>
-
-  <footer>Hecha por Oscar_rios777</footer>
-</section>
-
-<dialog id="grande"><img alt=""><p class="mano"></p></dialog>
+<div class="musica"><div><span>♫ The Weeknd, Die For You</span><button id="play" aria-label="Poner canción">▶</button></div><div id="video"></div></div>
+<dialog id="ventana"></dialog>
+<div class="tela"></div>
+<footer>Hecha por Oscar_rios777</footer>
 
 <script>
-const $=s=>document.querySelector(s),TAU=Math.PI*2;
+const $=s=>document.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+let s=5;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
 
-function margarita(t){
-  let p="";for(let i=0;i<16;i++)p+=`<ellipse cx="50" cy="24" rx="8" ry="22" fill="${i%2?"#fff":"#ecebe4"}" transform="rotate(${i*22.5} 50 50)"/>`;
-  return `<svg viewBox="0 0 100 100" width="${t}" height="${t}" aria-hidden="true">${p}<circle cx="50" cy="50" r="14" fill="#f3b21b"/><circle cx="50" cy="50" r="9" fill="#e39a08"/></svg>`;
+/* ---------- dibujos ---------- */
+const PETALO="M0-10C-17-26-19-74-7-92Q0-100 7-92C19-74 17-26 0-10Z";
+function corazonCentro(r){
+  let d=`<circle r="${r}" fill="url(#oro)"/>`;
+  for(let i=1;i<90;i++){const a=i*2.39996,q=Math.sqrt(i/90)*r*.9;d+=`<circle cx="${Math.cos(a)*q}" cy="${Math.sin(a)*q}" r="${r*.085}" fill="url(#oro)"/>`}
+  return d;
 }
-document.querySelectorAll(".jardin").forEach(j=>{
-  const n=+j.dataset.flores;
-  j.innerHTML=Array.from({length:n},(_,i)=>{
-    const t=60+(i*37)%90,lado=i%2?"right":"left",abajo=i%3===0;
-    const pos=abajo?`bottom:${(i*13)%14-4}%;left:${(i*29)%90-5}%`:`top:${(i*41)%96-4}%;${lado}:${(i*7)%16-9}%`;
-    return margarita(t).replace("<svg",`<svg style="${pos};animation-delay:-${i*.6}s"`);
-  }).join("");
-});
+function margarita(x,y,t,sombra=1,incl=1){
+  let p="";for(let i=0;i<15;i++){const a=i*24+rnd()*9;p+=`<g transform="rotate(${a}) scale(${.88+rnd()*.18})"><path d="${PETALO}" fill="url(#blanco)"/><path d="M-3-30L-4-80M4-30L5-80" stroke="#b9b6c8" fill="none"/></g>`}
+  return `<g transform="translate(${x} ${y}) scale(${t/200} ${t/200*incl})" style="filter:brightness(${sombra})"><g class="mece" style="animation-delay:-${rnd()*4}s">${p}${corazonCentro(27)}</g></g>`;
+}
+const hoja=(x,y,a,l)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0Q${l*.5} ${-l*.22} ${l} 0Q${l*.5} ${l*.22} 0 0Z" fill="url(#hoja)"/><path d="M0 0H${l}" stroke="#7fbf55" opacity=".5"/></g>`;
 
-/* margarita que se deshoja */
-const FRASES=["te quiero","te amo","me encantas","te extraño","eres mi paz","te pienso","me haces feliz","te elijo","mi niña bonita","mi todo","siempre tú","te amo mushooo"];
+/* ---------- escena 1: sobre rojo en el campo ---------- */
+function escenaUno(){
+  let campo="";
+  for(let i=0;i<34;i++){
+    const x=i%2?rnd()*150-20:260+rnd()*150,y=300+rnd()*430,t=34+(y-300)*.13;
+    campo+=`<path d="M${x} ${y}q${rnd()*14-7} 60 0 140" stroke="#1d4a1f" stroke-width="3" fill="none"/>${margarita(x,y,t,.3+(y-300)/900,.8)}`;
+  }
+  $("#uno svg").innerHTML=`<rect width="390" height="760" fill="#060302"/><ellipse cx="195" cy="360" rx="230" ry="260" fill="#5a1016" opacity=".35"/>${campo}
+  <g id="sobre" tabindex="0" role="button" aria-label="Abrir: ábrelo cuando me extrañes">
+    <path d="M45 320L195 205L345 320Z" fill="#9d1b27"/><path d="M62 318L195 222L328 318L195 420Z" fill="#6e0a15"/>
+    <path d="M195 345Q188 280 190 220M204 345Q212 290 205 250" stroke="#3f8a2c" stroke-width="6" fill="none"/>${margarita(192,208,150)}
+    <path d="M45 320L195 430L345 320V520H45Z" fill="url(#rojo)"/><path d="M45 520L170 408M345 520L220 408" stroke="#ffffff22" stroke-width="2"/>
+    <path d="M292 268c-22-26-52 8-6 38c44-14 40-52 6-38c-26 14-6 34 10 22" stroke="#e6b73a" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g class="mono" fill="#fff" font-size="25" text-anchor="middle"><text x="195" y="462">ábrelo cuando</text><text x="195" y="494">me extrañes</text></g>
+  </g>
+  <text class="mono" x="195" y="585" fill="#f6d9d9" font-size="13" text-anchor="middle">toca el sobre ♡</text>`;
+  const b=$("#sobre"),abrir=()=>{ir("dos");poner(true)};
+  b.onclick=abrir;b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();abrir()}};
+}
+
+/* ---------- escena 2: la margarita que se deshoja ---------- */
+const FRASES=["me quiere","no me quiere","me quiere","no me quiere","me quiere","no me quiere","me quiere"];
 let quitados=0;
-const N=FRASES.length;
-$("#flor").innerHTML=`<svg viewBox="-200 -200 400 400">${
-  Array.from({length:N},(_,i)=>`<g class="petalo" tabindex="0" role="button" aria-label="Quitar pétalo" data-a="${i*360/N}" style="transform:rotate(${i*360/N}deg)"><path d="M0-40C-44-72-40-168 0-182C40-168 44-72 0-40Z" fill="#fffdf6" stroke="#d9d5c4" stroke-width="2"/><path d="M0-56V-150M-9-70L-14-135M9-70L14-135" stroke="#d9d5c4" fill="none"/></g>`).join("")
-}<circle r="54" fill="#f3b21b"/><circle r="40" fill="#e39a08" stroke="#f7c94a" stroke-width="5" stroke-dasharray="3 7"/></svg>`;
-function quitar(e){
-  const p=e.target.closest(".petalo");if(!p||p.classList.contains("cae"))return;
-  const a=+p.dataset.a,r=a*Math.PI/180;
-  p.style.transform=`translate(${Math.sin(r)*90}px,${320}px) rotate(${a+160}deg)`;
-  p.classList.add("cae");p.removeAttribute("tabindex");
-  const f=$("#frase");f.textContent=FRASES[quitados++];
-  f.classList.remove("sale");void f.offsetWidth;f.classList.add("sale");
-  $("#quedan").textContent=quitados<N?`quedan ${N-quitados} pétalos`:"y así, hasta el último: te amo ♡";
-  if(quitados>=4)$("#seguir").hidden=false;
+function escenaDos(){
+  let f="";
+  for(let i=0;i<46;i++)f+=hoja(195+rnd()*60-30,430+rnd()*120,-180+rnd()*180+(i%5?0:180),110+rnd()*130);
+  [[40,190,130],[345,170,150],[190,120,120],[55,350,190],[345,340,200],[110,245,160],[285,240,165],[60,505,170],[330,500,180],[130,560,150],[265,570,150],[25,90,90],[360,70,90]]
+    .forEach(([x,y,t])=>f+=margarita(x,y,t,y>520?.75:.95,.86));
+  let sueltos="";
+  for(let i=0;i<7;i++){const a=i*360/7+25;sueltos+=`<g class="suelto petalo-btn" tabindex="0" role="button" aria-label="Quitar pétalo" style="transform:translate(195px,335px) rotate(${a}deg)"><path d="M0-22C-52-48-56-148-18-172Q0-184 18-172C56-148 52-48 0-22Z" fill="url(#blanco)"/><path d="M-12-60L-18-140M12-60L18-140M0-70V-155" stroke="#c4c1d2" fill="none"/></g>`}
+  $("#dos svg").innerHTML=`<rect width="390" height="760" fill="#040603"/>${f}
+  <path d="M0 590L195 690L390 590V760H0Z" fill="url(#rojo)"/>
+  ${sueltos}<g transform="translate(195 335)" style="pointer-events:none">${corazonCentro(52)}</g><g id="grandes"></g>`;
+  const quitar=e=>{
+    const p=e.target.closest(".suelto");if(!p||p.dataset.fuera||quitados>=7)return;
+    p.dataset.fuera=1;p.style.opacity=0;p.style.transform="translate(195px,760px) rotate(200deg)";
+    const txt=FRASES[quitados++],g=document.createElementNS(NS,"g");
+    g.setAttribute("class","suelto");g.style.pointerEvents="none";g.style.transform="translate(195px,335px) scale(.2)";
+    g.innerHTML=`<path d="M-160 8C-170-40-90-62 0-56C80-70 165-36 160 10C150 58 60 66-10 56C-80 70-152 52-160 8Z" fill="#f4f1ee" style="filter:drop-shadow(0 10px 8px #0009)"/><text class="mono" y="12" text-anchor="middle" font-size="${txt.length>9?31:40}" fill="#a80f38">${txt}</text>`;
+    $("#grandes").replaceChildren(g);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>g.style.transform=`translate(195px,505px) rotate(${quitados%2?-7:7}deg) scale(1)`));
+    const q=7-quitados;$("#aviso").textContent=q>1?`quedan ${q} pétalos`:q?"queda un pétalo":"me quiere ♡";
+    if(!q)setTimeout(transicion,1600);
+  };
+  $("#dos svg").onclick=quitar;
+  $("#dos svg").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();quitar(e)}};
 }
-$("#flor").addEventListener("click",quitar);
-$("#flor").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();quitar(e)}});
+function transicion(){
+  const z=$("#zoom");
+  z.textContent="te extraño cuando sales del cuarto. te extraño en el carro, antes de dormir, a media frase. vuelve pronto, te amo. me quiere. ".repeat(140);
+  z.classList.add("crece");
+  setTimeout(()=>{ir("tres");z.classList.add("fuera")},1900);
+}
 
-$(".crema").innerHTML=margarita("100%");
-document.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>{
-  document.querySelector("section.ver").classList.remove("ver");
-  $("#"+b.dataset.ir).classList.add("ver");
-  document.body.style.background=b.dataset.ir==="dos"?"#0b0d0a":"#e8d2ac";
-  scrollTo(0,0);
-});
+/* ---------- escena 3: sobre pintado ---------- */
+function flores(){
+  let d="";
+  [[150,60,-28,"#9a7bb0"],[182,48,-4,"#d9788f"],[214,62,26,"#7fa08a"]].forEach(([x,y,a,c])=>{
+    d+=`<path d="M190 150Q${(x+190)/2} 100 ${x} ${y}" stroke="#6f8a5c" stroke-width="2.5" fill="none"/>`;
+    for(let i=0;i<7;i++){const px=x+(190-x)*i/12+(i%2?9:-9),py=y+i*9;d+=c==="#7fa08a"?`<ellipse cx="${px}" cy="${py}" rx="10" ry="4" transform="rotate(${i%2?-35:35} ${px} ${py})" fill="${c}"/>`:`<circle cx="${px}" cy="${py}" r="${6-i*.4}" fill="${c}" opacity=".85"/>`}
+  });
+  return d;
+}
+$("#crema").innerHTML=`<svg viewBox="0 0 380 250" width="100%"><rect x="10" y="40" width="360" height="200" rx="6" fill="#f3e4c4"/><path d="M10 240L160 135M370 240L220 135" stroke="#d3bb8c" stroke-width="2"/><path d="M10 40L190 178L370 40Z" fill="#ecdab2" stroke="#d3bb8c" stroke-width="2"/>${flores()}<circle cx="190" cy="168" r="19" fill="#9a7bb0"/><circle cx="190" cy="168" r="13" fill="#b397c7"/><text x="190" y="174" text-anchor="middle" font-size="17" fill="#fff">♥</text></svg>`;
+$("#crema").onclick=()=>{ir("cuatro");ajustar()};
 
-/* fotos */
-["esa sonrisita","mi favorita","esos ojitos","mi friolenta","concentrada y linda","mírame siempre así"].forEach((texto,i)=>{
-  const b=document.createElement("button");b.className="polaroid";
-  b.innerHTML=`<img src="foto${i+1}.jpg" alt="Angela, foto ${i+1}" loading="lazy"><span class="mano">${texto}</span>`;
-  b.onclick=()=>{$("#grande img").src=`foto${i+1}.jpg`;$("#grande img").alt=texto;$("#grande p").textContent=texto;$("#grande").showModal()};
-  $(".fotos").append(b);
-});
-$("#grande").onclick=()=>$("#grande").close();
+/* ---------- escena 4: el escritorio ---------- */
+const CARTA=`<h2>Una notita</h2><p>Mi Angela:</p><p>Si abriste esto es porque me extrañas. Qué bueno, porque yo te extraño desde el minuto en que te vas.</p><p>Amo cómo me miras, cómo te ríes y las caritas que pones cuando crees que nadie te ve.</p><p>Gracias por quedarte, por tu paciencia y por querer a este loco tal como es. En este 2027 quiero seguir sumando fotos, risas y planes contigo.</p><p>Mira las fotos dos veces, pon la canción y piensa en mí.</p><p>Te amo mushooo,<br>Oscar ♡</p>`;
+const FOTOS=["esa sonrisita","mi favorita","esos ojitos","mi friolenta","concentrada y linda","mírame siempre así"];
+function abrir(html){const v=$("#ventana");v.innerHTML=html+`<button class="vino" autofocus>Cerrar</button>`;v.querySelector(".vino").onclick=()=>v.close();v.showModal();v.scrollTop=0}
+$("#ventana").onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
+const ver=i=>abrir(`<img src="foto${i+1}.jpg" alt="Angela"><p class="pie">${FOTOS[i]}</p>`);
+function ramo(){
+  let d="";for(let i=0;i<9;i++)d+=hoja(75,95,-160+i*18,62);
+  [[45,55,26],[85,38,28],[118,70,24],[70,80,27],[35,92,20]].forEach(([x,y,r])=>{
+    d+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#e98aa0"/>`;
+    for(let k=1;k<4;k++)d+=`<path d="M${x-r+k*6} ${y}a${r-k*6} ${r-k*6} 0 1 1 ${(r-k*6)*1.6} ${k*2}" stroke="#c4506c" stroke-width="2.5" fill="none"/>`;
+  });
+  return d+`<path d="M50 105L100 105L82 165H68Z" fill="#d9b276"/><path d="M62 122h28" stroke="#a8123a" stroke-width="7"/>`;
+}
+const alien=(x,c,g)=>`<g transform="translate(${x} 0) rotate(${g} 30 60)"><path d="M12 62Q2 130 30 130T48 62Z" fill="${c}"/><ellipse cx="30" cy="38" rx="28" ry="36" fill="${c}"/><ellipse cx="19" cy="40" rx="7" ry="12" transform="rotate(-30 19 40)" fill="#181020"/><ellipse cx="41" cy="40" rx="7" ry="12" transform="rotate(30 41 40)" fill="#181020"/></g>`;
 
-["tu risa","tus ojitos","tu forma de abrazar","tu voz","tus caritas","tu paciencia","tu cariño","tu locura","todo de ti"].forEach(t=>{
-  const b=document.createElement("button");b.textContent="✿";b.className="mano";b.setAttribute("aria-label","Descubrir");
-  b.onclick=()=>{b.textContent=t;b.classList.add("abierta");b.removeAttribute("aria-label")};
-  $(".razones").append(b);
-});
+function escritorio(){
+  const m=$("#mesa");
+  const add=(cls,estilo,html,fn,nombre,retraso)=>{const b=document.createElement("button");b.className="cosa "+cls;b.style.cssText=estilo+`;animation-delay:${retraso}s`;b.innerHTML=html;b.setAttribute("aria-label",nombre);b.onclick=fn;m.append(b)};
+  [[12,40,118,150,-7],[34,196,132,166,5],[6,352,112,140,-9],[112,300,120,148,6],[244,316,122,150,8],[64,520,104,128,-5]].forEach(([x,y,w,h,r],i)=>
+    add("polaroid",`left:${x}px;top:${y}px;width:${w}px;height:${h}px;rotate:${r}deg;z-index:${i>2?3:1}`,`<img src="foto${i+1}.jpg" alt="">`,()=>ver(i),"Ver foto: "+FOTOS[i],.12*i));
+  add("carta","z-index:2",`<h1>Amo tu cabecita loca</h1><span class="vino">Leer mi notita</span>`,()=>abrir(CARTA),"Leer mi notita",.7);
+  const pin=(x,y,n)=>`<image href="foto${n}.jpg" x="${x}" y="${y}" width="36" height="36" preserveAspectRatio="xMidYMid slice"/><rect x="${x}" y="${y}" width="36" height="36" rx="5" fill="none" stroke="#fff" stroke-width="4"/>`;
+  add("mapa","z-index:4",`<small class="mono">NUESTRO MAPITA</small><b>Mapa de recuerdos</b><svg viewBox="0 0 204 150" width="100%"><rect width="204" height="150" rx="8" fill="#cfe0e4"/><path d="M0 30Q50 5 90 35T170 40Q204 60 204 95V150H60Q20 130 35 95T0 60Z" fill="#f4eedb"/><path d="M40 55Q90 110 110 75T172 110" stroke="#b4143c" stroke-width="2.5" stroke-dasharray="5 5" fill="none"/>${pin(22,30,2)}${pin(92,62,4)}${pin(155,95,5)}</svg>`,
+    ()=>abrir(`<h2>Mapa de recuerdos</h2><img src="foto2.jpg" alt=""><p class="pie">Donde sea, pero contigo</p><p>Aquí van todos los lugares que nos faltan por conocer juntos.</p>`),"Abrir mapa de recuerdos",.9);
+  m.insertAdjacentHTML("beforeend",`<svg class="pegatina" style="left:-14px;top:560px;z-index:5" width="130" viewBox="0 0 150 170">${ramo()}</svg><svg class="pegatina" style="left:322px;top:606px;z-index:6;rotate:8deg" width="66" viewBox="0 0 110 132">${alien(0,"#a58ad6",8)}${alien(46,"#3f6f8f",-14)}</svg>`);
+}
 
-$("#poner").onclick=()=>{$("#video").innerHTML='<iframe src="https://www.youtube.com/embed/CVw7iulcI98?autoplay=1&playsinline=1" title="Die For You, The Weeknd" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'};
+/* ---------- navegación y música ---------- */
+function ir(id){document.querySelectorAll(".escena").forEach(e=>e.classList.toggle("ver",e.id===id))}
+function ajustar(){const k=Math.min(innerWidth/390,(innerHeight-70)/690,1.5);$("#mesa").style.transform=`translate(-50%,calc(-50% + 22px)) scale(${k})`}
+addEventListener("resize",ajustar);
+function poner(si){
+  $("#video").innerHTML=si?'<iframe src="https://www.youtube.com/embed/CVw7iulcI98?autoplay=1&playsinline=1" title="Die For You, The Weeknd" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>':"";
+  $("#play").textContent=si?"■":"▶";$("#play").setAttribute("aria-label",si?"Quitar canción":"Poner canción");
+  clearTimeout(poner.t);
+}
+$("#play").onclick=()=>poner(!$("#video").firstChild);
+escenaUno();escenaDos();escritorio();ajustar();
 </script>
 </body>
 </html>
